@@ -860,15 +860,6 @@ textarea {
           render();
           return;
         }
-        if (chk.checked && task.kind === 'vocab') {
-          var v = loadVocab(activeDate);
-          if (v.step !== 5) {
-            chk.checked = false;
-            openTaskId = task.id;
-            render();
-            return;
-          }
-        }
         if (chk.checked && task.kind === 'reading') {
           var r = loadReading(activeDate);
           if (!r.note.trim()) {
@@ -1355,6 +1346,20 @@ textarea {
         render();
       });
       p.appendChild(nextB);
+
+      var quickDoneB = document.createElement('button');
+      quickDoneB.type = 'button';
+      quickDoneB.className = 'btn';
+      quickDoneB.style.width = '100%';
+      quickDoneB.textContent = task.done ? '✓ 영단어 완료됨 (다시 해제)' : '✅ 오늘 영단어 학습 완료 체크하기';
+      quickDoneB.addEventListener('click', function() {
+        stopAudio();
+        task.done = !task.done;
+        saveTasks(activeDate, tasks);
+        if (task.done) openTaskId = null;
+        render();
+      });
+      p.appendChild(quickDoneB);
     } else if (v.step === 2 || v.step === 3) {
       var cur = v.quizQueue[v.quizIdx];
       if (!cur) {
