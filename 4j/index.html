@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>대한검정회 준4급 (5급+준4급 300자) · 교과 어휘 28일 완성</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --card: #FFFFFF;
+    --navy: #0F3D5E;
+    --navy-soft: #EBF3F9;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --green: #15803D;
+    --green-soft: #DCFCE7;
+    --red: #B91C1C;
+    --red-soft: #FEE2E2;
+    --ink: #111827;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 16px 14px 84px; }
+  .hero {
+    background: linear-gradient(135deg, #0F3D5E 0%, #1B5A85 100%);
+    color: #fff; border-radius: 18px; padding: 18px 18px 16px; margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(15,61,94,0.16);
+  }
+  .hero-badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 13px; opacity: 0.88; }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: #FBBF24; border-radius: 999px; transition: width .3s ease; }
+  .prog-txt { font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+  .nav-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #E5E7EB; padding: 4px; border-radius: 14px; margin-bottom: 14px;
+  }
+  .nav-tab {
+    border: 0; background: transparent; padding: 9px 6px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .nav-tab.active { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sec-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 0; }
+  .sec-sub { font-size: 12px; color: var(--muted); margin: 2px 0 10px; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  @media (max-width: 520px) { .week-grid { grid-template-columns: repeat(4, 1fr); } }
+  .day-chip {
+    border: 1px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 8px 4px; text-align: center; cursor: pointer; transition: .15s;
+  }
+  .day-chip .d-num { font-size: 12px; font-weight: 800; color: var(--navy); }
+  .day-chip .d-sub { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day-chip.review { background: var(--amber-soft); border-color: #FCD34D; }
+  .day-chip.done { background: var(--green-soft); border-color: #86EFAC; }
+  .day-chip.active { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+  .hanja-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .hj-pill {
+    display: flex; align-items: center; gap: 6px; background: var(--navy-soft);
+    border: 1px solid #C5DDF0; border-radius: 10px; padding: 6px 10px; cursor: pointer;
+  }
+  .hj-pill .ch { font-size: 20px; font-weight: 800; color: var(--navy); font-family: "Noto Serif KR", serif; }
+  .hj-pill .hm { font-size: 12px; color: #1E3A5F; font-weight: 600; }
+
+  .root-row {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+    background: #FAFBFD;
+  }
+  .root-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .root-ch {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800; font-family: "Noto Serif KR", serif; flex-shrink: 0;
+  }
+  .root-words { flex: 1; min-width: 160px; }
+  .root-words .hm-tag { font-size: 12px; font-weight: 700; color: var(--amber); }
+  .root-words .w-pair { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .root-in {
+    width: 100%; margin-top: 8px; padding: 9px 11px; border: 1px solid #D1D5DB;
+    border-radius: 9px; font-size: 13px; background: #fff;
+  }
+  .ans-box {
+    margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--navy-soft);
+    color: var(--navy); font-size: 12.5px; font-weight: 600;
+  }
+
+  .choices-box {
+    background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px;
+    padding: 9px 12px; font-size: 13px; font-weight: 700; color: #166534; margin-bottom: 10px;
+  }
+  .q-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  .q-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .q-txt { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt-btn {
+    border: 1px solid #D1D5DB; background: #fff; border-radius: 9px; padding: 6px 12px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .opt-btn.sel { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .opt-btn.ok { background: var(--green); color: #fff; border-color: var(--green); }
+  .opt-btn.no { background: var(--red); color: #fff; border-color: var(--red); }
+
+  textarea.essay-in {
+    width: 100%; min-height: 76px; padding: 10px 12px; border: 1px solid #D1D5DB;
+    border-radius: 10px; font-size: 13.5px; font-family: inherit; resize: vertical;
+  }
+
+  .btn {
+    border: 1px solid #D1D5DB; background: #fff; color: var(--ink); border-radius: 10px;
+    padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.small { padding: 5px 10px; font-size: 12px; }
+
+  .check-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+  .chk-lbl {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+    background: #F9FAFB; border: 1px solid var(--line); padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+
+  .pad-modal {
+    margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff;
+  }
+  canvas.write-pad {
+    width: 100%; height: 170px; border: 1px dashed #9CA3AF; border-radius: 10px;
+    touch-action: none; background: #FFFDF7; display: block;
+  }
+
+  .note-pill {
+    display: inline-block; background: #F3F4F6; border-radius: 8px; padding: 4px 8px;
+    margin: 3px; font-size: 13px; font-weight: 600;
+  }
+  .note-pill b { font-size: 16px; color: var(--navy); margin-right: 3px; font-family: "Noto Serif KR", serif; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  .tbl th { background: #F9FAFB; color: var(--navy); font-weight: 800; }
+
+
+  .lock-screen {
+    max-width: 420px; margin: 48px auto; background: #fff; border: 1px solid var(--line);
+    border-radius: 20px; padding: 26px 22px; text-align: center;
+    box-shadow: 0 12px 30px rgba(15,61,94,0.10);
+  }
+  .lock-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--navy-soft); color: var(--navy);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;
+  }
+  .lock-in {
+    width: 100%; padding: 12px 14px; border: 1.5px solid #D1D5DB; border-radius: 12px;
+    font-size: 15px; text-align: center; font-weight: 700; margin: 14px 0 10px;
+  }
+  .lock-in:focus { outline: none; border-color: var(--navy); }
+
+  .hidden { display: none !important; }
+  .muted { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="lockScreen" class="wrap hidden">
+  <div class="lock-screen">
+    <div class="lock-icon">🔒</div>
+    <div class="hero-badge" style="background:var(--navy-soft);color:var(--navy);">책먹는아이들 · 유료 스터디 전용</div>
+    <h2 style="margin:6px 0 6px;font-size:19px;font-weight:800;color:var(--navy);">대한검정회 준4급 (300자) · 28일 완성</h2>
+    <p class="muted" style="margin:0;">안내받으신 입장 비밀번호를 입력하면 학습이 시작돼요.</p>
+    <input id="pwInput" type="password" class="lock-in" placeholder="비밀번호 입력" autocomplete="off" />
+    <div id="pwErr" class="muted hidden" style="color:var(--red);margin-bottom:10px;font-weight:700;">비밀번호가 맞지 않아요. 다시 확인해 주세요.</div>
+    <button id="pwBtn" type="button" class="btn primary" style="width:100%;padding:11px;">입장하기</button>
+  </div>
+</div>
+<div class="wrap" id="appWrap">
+  <div class="hero">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div class="hero-badge" style="margin-bottom:0;">책먹는아이들 · 대한검정회 준4급</div><button id="relockBtn" type="button" class="btn small" style="background:rgba(255,255,255,0.16);color:#fff;border:0;">🔒 잠금</button></div>
+    <h1>신출한자 150자 · 교과 어휘 28일 완성</h1>
+    <p>5급 150자 + 준4급 150자 = 총 300자 (하루 12~13자 · 양 2배 28일 완성)</p>
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <div class="prog-txt" id="progTxt">0 / 28일 완료</div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="study">오늘의 학습</button>
+    <button class="nav-tab" data-tab="plan">28일 진도표</button>
+    <button class="nav-tab" data-tab="notes">준4급 핵심 노트</button>
+  </div>
+
+  <div id="tabStudy"></div>
+  <div id="tabPlan" class="hidden"></div>
+  <div id="tabNotes" class="hidden"></div>
+</div>
+
+<script>
+(function() {
+  var DATA = {"hanjaList": [{"num": 1, "char": "歌", "huneum": "노래 가", "lvl": "5급"}, {"num": 2, "char": "家", "huneum": "집 가", "lvl": "5급"}, {"num": 3, "char": "各", "huneum": "각각 각", "lvl": "5급"}, {"num": 4, "char": "間", "huneum": "사이 간", "lvl": "5급"}, {"num": 5, "char": "强", "huneum": "강할 강", "lvl": "5급"}, {"num": 6, "char": "開", "huneum": "열 개", "lvl": "5급"}, {"num": 7, "char": "去", "huneum": "갈 거", "lvl": "5급"}, {"num": 8, "char": "見", "huneum": "볼 견", "lvl": "5급"}, {"num": 9, "char": "京", "huneum": "서울 경", "lvl": "5급"}, {"num": 10, "char": "計", "huneum": "셀 계", "lvl": "5급"}, {"num": 11, "char": "高", "huneum": "높을 고", "lvl": "5급"}, {"num": 12, "char": "功", "huneum": "공 공", "lvl": "5급"}, {"num": 13, "char": "空", "huneum": "빌 공", "lvl": "5급"}, {"num": 14, "char": "共", "huneum": "함께 공", "lvl": "5급"}, {"num": 15, "char": "科", "huneum": "과목 과", "lvl": "5급"}, {"num": 16, "char": "光", "huneum": "빛 광", "lvl": "5급"}, {"num": 17, "char": "敎", "huneum": "가르칠 교", "lvl": "5급"}, {"num": 18, "char": "交", "huneum": "사귈 교", "lvl": "5급"}, {"num": 19, "char": "校", "huneum": "학교 교", "lvl": "5급"}, {"num": 20, "char": "區", "huneum": "나눌 구", "lvl": "5급"}, {"num": 21, "char": "國", "huneum": "나라 국", "lvl": "5급"}, {"num": 22, "char": "軍", "huneum": "군사 군", "lvl": "5급"}, {"num": 23, "char": "近", "huneum": "가까울 근", "lvl": "5급"}, {"num": 24, "char": "急", "huneum": "급할 급", "lvl": "5급"}, {"num": 25, "char": "旗", "huneum": "기 기", "lvl": "5급"}, {"num": 26, "char": "記", "huneum": "기록할 기", "lvl": "5급"}, {"num": 27, "char": "氣", "huneum": "기운 기", "lvl": "5급"}, {"num": 28, "char": "農", "huneum": "농사 농", "lvl": "5급"}, {"num": 29, "char": "多", "huneum": "많을 다", "lvl": "5급"}, {"num": 30, "char": "短", "huneum": "짧을 단", "lvl": "5급"}, {"num": 31, "char": "答", "huneum": "대답 답", "lvl": "5급"}, {"num": 32, "char": "當", "huneum": "마땅할 당", "lvl": "5급"}, {"num": 33, "char": "對", "huneum": "대답할 대", "lvl": "5급"}, {"num": 34, "char": "代", "huneum": "대신할 대", "lvl": "5급"}, {"num": 35, "char": "道", "huneum": "길 도", "lvl": "5급"}, {"num": 36, "char": "刀", "huneum": "칼 도", "lvl": "5급"}, {"num": 37, "char": "讀", "huneum": "읽을 독", "lvl": "5급"}, {"num": 38, "char": "冬", "huneum": "겨울 동", "lvl": "5급"}, {"num": 39, "char": "洞", "huneum": "고을 동", "lvl": "5급"}, {"num": 40, "char": "頭", "huneum": "머리 두", "lvl": "5급"}, {"num": 41, "char": "等", "huneum": "무리 등", "lvl": "5급"}, {"num": 42, "char": "登", "huneum": "오를 등", "lvl": "5급"}, {"num": 43, "char": "樂", "huneum": "즐거울 락", "lvl": "5급"}, {"num": 44, "char": "來", "huneum": "올 래", "lvl": "5급"}, {"num": 45, "char": "老", "huneum": "늙을 로", "lvl": "5급"}, {"num": 46, "char": "理", "huneum": "다스릴 리", "lvl": "5급"}, {"num": 47, "char": "里", "huneum": "마을 리", "lvl": "5급"}, {"num": 48, "char": "利", "huneum": "이로울 리", "lvl": "5급"}, {"num": 49, "char": "萬", "huneum": "일만 만", "lvl": "5급"}, {"num": 50, "char": "每", "huneum": "매양 매", "lvl": "5급"}, {"num": 51, "char": "面", "huneum": "낯 면", "lvl": "5급"}, {"num": 52, "char": "命", "huneum": "목숨 명", "lvl": "5급"}, {"num": 53, "char": "明", "huneum": "밝을 명", "lvl": "5급"}, {"num": 54, "char": "毛", "huneum": "털 모", "lvl": "5급"}, {"num": 55, "char": "無", "huneum": "없을 무", "lvl": "5급"}, {"num": 56, "char": "聞", "huneum": "들을 문", "lvl": "5급"}, {"num": 57, "char": "問", "huneum": "물을 문", "lvl": "5급"}, {"num": 58, "char": "物", "huneum": "물건 물", "lvl": "5급"}, {"num": 59, "char": "米", "huneum": "쌀 미", "lvl": "5급"}, {"num": 60, "char": "民", "huneum": "백성 민", "lvl": "5급"}, {"num": 61, "char": "班", "huneum": "나눌 반", "lvl": "5급"}, {"num": 62, "char": "半", "huneum": "절반 반", "lvl": "5급"}, {"num": 63, "char": "放", "huneum": "놓을 방", "lvl": "5급"}, {"num": 64, "char": "番", "huneum": "차례 번", "lvl": "5급"}, {"num": 65, "char": "別", "huneum": "다를 별", "lvl": "5급"}, {"num": 66, "char": "步", "huneum": "걸음 보", "lvl": "5급"}, {"num": 67, "char": "部", "huneum": "거느릴 부", "lvl": "5급"}, {"num": 68, "char": "分", "huneum": "나눌 분", "lvl": "5급"}, {"num": 69, "char": "社", "huneum": "모일 사", "lvl": "5급"}, {"num": 70, "char": "事", "huneum": "일 사", "lvl": "5급"}, {"num": 71, "char": "死", "huneum": "죽을 사", "lvl": "5급"}, {"num": 72, "char": "色", "huneum": "빛 색", "lvl": "5급"}, {"num": 73, "char": "書", "huneum": "글 서", "lvl": "5급"}, {"num": 74, "char": "線", "huneum": "줄 선", "lvl": "5급"}, {"num": 75, "char": "性", "huneum": "성품 성", "lvl": "5급"}, {"num": 76, "char": "成", "huneum": "이룰 성", "lvl": "5급"}, {"num": 77, "char": "所", "huneum": "바 소", "lvl": "5급"}, {"num": 78, "char": "首", "huneum": "머리 수", "lvl": "5급"}, {"num": 79, "char": "詩", "huneum": "글 시", "lvl": "5급"}, {"num": 80, "char": "時", "huneum": "때 시", "lvl": "5급"}, {"num": 81, "char": "示", "huneum": "보일 시", "lvl": "5급"}, {"num": 82, "char": "市", "huneum": "저자 시", "lvl": "5급"}, {"num": 83, "char": "植", "huneum": "심을 식", "lvl": "5급"}, {"num": 84, "char": "神", "huneum": "귀신 신", "lvl": "5급"}, {"num": 85, "char": "身", "huneum": "몸 신", "lvl": "5급"}, {"num": 86, "char": "信", "huneum": "믿을 신", "lvl": "5급"}, {"num": 87, "char": "新", "huneum": "새로울 신", "lvl": "5급"}, {"num": 88, "char": "室", "huneum": "집 실", "lvl": "5급"}, {"num": 89, "char": "安", "huneum": "편안할 안", "lvl": "5급"}, {"num": 90, "char": "夜", "huneum": "밤 야", "lvl": "5급"}, {"num": 91, "char": "弱", "huneum": "약할 약", "lvl": "5급"}, {"num": 92, "char": "語", "huneum": "말씀 어", "lvl": "5급"}, {"num": 93, "char": "言", "huneum": "말씀 언", "lvl": "5급"}, {"num": 94, "char": "永", "huneum": "길 영", "lvl": "5급"}, {"num": 95, "char": "英", "huneum": "꽃부리 영", "lvl": "5급"}, {"num": 96, "char": "午", "huneum": "낮 오", "lvl": "5급"}, {"num": 97, "char": "用", "huneum": "쓸 용", "lvl": "5급"}, {"num": 98, "char": "友", "huneum": "벗 우", "lvl": "5급"}, {"num": 99, "char": "遠", "huneum": "멀 원", "lvl": "5급"}, {"num": 100, "char": "原", "huneum": "언덕·근본 원", "lvl": "5급"}, {"num": 101, "char": "元", "huneum": "으뜸 원", "lvl": "5급"}, {"num": 102, "char": "有", "huneum": "있을 유", "lvl": "5급"}, {"num": 103, "char": "肉", "huneum": "고기 육", "lvl": "5급"}, {"num": 104, "char": "育", "huneum": "기를 육", "lvl": "5급"}, {"num": 105, "char": "銀", "huneum": "은 은", "lvl": "5급"}, {"num": 106, "char": "音", "huneum": "소리 음", "lvl": "5급"}, {"num": 107, "char": "邑", "huneum": "고을 읍", "lvl": "5급"}, {"num": 108, "char": "意", "huneum": "뜻 의", "lvl": "5급"}, {"num": 109, "char": "作", "huneum": "지을 작", "lvl": "5급"}, {"num": 110, "char": "長", "huneum": "긴 장", "lvl": "5급"}, {"num": 111, "char": "場", "huneum": "마당 장", "lvl": "5급"}, {"num": 112, "char": "才", "huneum": "재주 재", "lvl": "5급"}, {"num": 113, "char": "田", "huneum": "밭 전", "lvl": "5급"}, {"num": 114, "char": "電", "huneum": "번개 전", "lvl": "5급"}, {"num": 115, "char": "前", "huneum": "앞 전", "lvl": "5급"}, {"num": 116, "char": "全", "huneum": "온전할 전", "lvl": "5급"}, {"num": 117, "char": "朝", "huneum": "아침 조", "lvl": "5급"}, {"num": 118, "char": "祖", "huneum": "할아비 조", "lvl": "5급"}, {"num": 119, "char": "晝", "huneum": "낮 주", "lvl": "5급"}, {"num": 120, "char": "住", "huneum": "살 주", "lvl": "5급"}, {"num": 121, "char": "竹", "huneum": "대 죽", "lvl": "5급"}, {"num": 122, "char": "重", "huneum": "무거울 중", "lvl": "5급"}, {"num": 123, "char": "直", "huneum": "곧을 직", "lvl": "5급"}, {"num": 124, "char": "草", "huneum": "풀 초", "lvl": "5급"}, {"num": 125, "char": "村", "huneum": "마을 촌", "lvl": "5급"}, {"num": 126, "char": "秋", "huneum": "가을 추", "lvl": "5급"}, {"num": 127, "char": "春", "huneum": "봄 춘", "lvl": "5급"}, {"num": 128, "char": "親", "huneum": "친할 친", "lvl": "5급"}, {"num": 129, "char": "太", "huneum": "클 태", "lvl": "5급"}, {"num": 130, "char": "通", "huneum": "통할 통", "lvl": "5급"}, {"num": 131, "char": "貝", "huneum": "조개 패", "lvl": "5급"}, {"num": 132, "char": "便", "huneum": "편할 편", "lvl": "5급"}, {"num": 133, "char": "平", "huneum": "평평할 평", "lvl": "5급"}, {"num": 134, "char": "夏", "huneum": "여름 하", "lvl": "5급"}, {"num": 135, "char": "學", "huneum": "배울 학", "lvl": "5급"}, {"num": 136, "char": "韓", "huneum": "나라이름 한", "lvl": "5급"}, {"num": 137, "char": "漢", "huneum": "한수 한", "lvl": "5급"}, {"num": 138, "char": "合", "huneum": "합할 합", "lvl": "5급"}, {"num": 139, "char": "海", "huneum": "바다 해", "lvl": "5급"}, {"num": 140, "char": "行", "huneum": "다닐 행", "lvl": "5급"}, {"num": 141, "char": "血", "huneum": "피 혈", "lvl": "5급"}, {"num": 142, "char": "形", "huneum": "모양 형", "lvl": "5급"}, {"num": 143, "char": "花", "huneum": "꽃 화", "lvl": "5급"}, {"num": 144, "char": "話", "huneum": "말씀 화", "lvl": "5급"}, {"num": 145, "char": "和", "huneum": "화할·화목할 화", "lvl": "5급"}, {"num": 146, "char": "活", "huneum": "살 활", "lvl": "5급"}, {"num": 147, "char": "黃", "huneum": "누를 황", "lvl": "5급"}, {"num": 148, "char": "會", "huneum": "모일 회", "lvl": "5급"}, {"num": 149, "char": "孝", "huneum": "효도 효", "lvl": "5급"}, {"num": 150, "char": "後", "huneum": "뒤 후", "lvl": "5급"}, {"num": 151, "char": "加", "huneum": "더할 가", "lvl": "준4급"}, {"num": 152, "char": "可", "huneum": "옳을 가", "lvl": "준4급"}, {"num": 153, "char": "角", "huneum": "뿔 각", "lvl": "준4급"}, {"num": 154, "char": "感", "huneum": "느낄 감", "lvl": "준4급"}, {"num": 155, "char": "客", "huneum": "손님 객", "lvl": "준4급"}, {"num": 156, "char": "格", "huneum": "격식 격", "lvl": "준4급"}, {"num": 157, "char": "決", "huneum": "결단할 결", "lvl": "준4급"}, {"num": 158, "char": "結", "huneum": "맺을 결", "lvl": "준4급"}, {"num": 159, "char": "輕", "huneum": "가벼울 경", "lvl": "준4급"}, {"num": 160, "char": "敬", "huneum": "공경할 경", "lvl": "준4급"}, {"num": 161, "char": "界", "huneum": "지경 계", "lvl": "준4급"}, {"num": 162, "char": "苦", "huneum": "괴로울 고", "lvl": "준4급"}, {"num": 163, "char": "考", "huneum": "상고할 고", "lvl": "준4급"}, {"num": 164, "char": "告", "huneum": "알릴 고", "lvl": "준4급"}, {"num": 165, "char": "曲", "huneum": "굽을 곡", "lvl": "준4급"}, {"num": 166, "char": "公", "huneum": "공변될 공", "lvl": "준4급"}, {"num": 167, "char": "果", "huneum": "과실 과", "lvl": "준4급"}, {"num": 168, "char": "過", "huneum": "지날 과", "lvl": "준4급"}, {"num": 169, "char": "球", "huneum": "공 구", "lvl": "준4급"}, {"num": 170, "char": "郡", "huneum": "고을 군", "lvl": "준4급"}, {"num": 171, "char": "貴", "huneum": "귀할 귀", "lvl": "준4급"}, {"num": 172, "char": "根", "huneum": "뿌리 근", "lvl": "준4급"}, {"num": 173, "char": "級", "huneum": "등급 급", "lvl": "준4급"}, {"num": 174, "char": "吉", "huneum": "길할 길", "lvl": "준4급"}, {"num": 175, "char": "能", "huneum": "능할 능", "lvl": "준4급"}, {"num": 176, "char": "堂", "huneum": "집 당", "lvl": "준4급"}, {"num": 177, "char": "待", "huneum": "기다릴 대", "lvl": "준4급"}, {"num": 178, "char": "德", "huneum": "덕 덕", "lvl": "준4급"}, {"num": 179, "char": "圖", "huneum": "그림 도", "lvl": "준4급"}, {"num": 180, "char": "度", "huneum": "법도 도", "lvl": "준4급"}, {"num": 181, "char": "童", "huneum": "아이 동", "lvl": "준4급"}, {"num": 182, "char": "動", "huneum": "움직일 동", "lvl": "준4급"}, {"num": 183, "char": "落", "huneum": "떨어질 락", "lvl": "준4급"}, {"num": 184, "char": "良", "huneum": "어질 량", "lvl": "준4급"}, {"num": 185, "char": "歷", "huneum": "지낼 력", "lvl": "준4급"}, {"num": 186, "char": "例", "huneum": "법식 례", "lvl": "준4급"}, {"num": 187, "char": "禮", "huneum": "예도 례", "lvl": "준4급"}, {"num": 188, "char": "路", "huneum": "길 로", "lvl": "준4급"}, {"num": 189, "char": "勞", "huneum": "수고로울 로", "lvl": "준4급"}, {"num": 190, "char": "綠", "huneum": "푸를 록", "lvl": "준4급"}, {"num": 191, "char": "流", "huneum": "흐를 류", "lvl": "준4급"}, {"num": 192, "char": "李", "huneum": "오얏 리", "lvl": "준4급"}, {"num": 193, "char": "亡", "huneum": "망할 망", "lvl": "준4급"}, {"num": 194, "char": "買", "huneum": "살 매", "lvl": "준4급"}, {"num": 195, "char": "賣", "huneum": "팔 매", "lvl": "준4급"}, {"num": 196, "char": "美", "huneum": "아름다울 미", "lvl": "준4급"}, {"num": 197, "char": "朴", "huneum": "순박할 박", "lvl": "준4급"}, {"num": 198, "char": "反", "huneum": "돌이킬 반", "lvl": "준4급"}, {"num": 199, "char": "發", "huneum": "필 발", "lvl": "준4급"}, {"num": 200, "char": "法", "huneum": "법 법", "lvl": "준4급"}, {"num": 201, "char": "兵", "huneum": "군사 병", "lvl": "준4급"}, {"num": 202, "char": "病", "huneum": "병 병", "lvl": "준4급"}, {"num": 203, "char": "福", "huneum": "복 복", "lvl": "준4급"}, {"num": 204, "char": "服", "huneum": "옷 복", "lvl": "준4급"}, {"num": 205, "char": "奉", "huneum": "받들 봉", "lvl": "준4급"}, {"num": 206, "char": "冰", "huneum": "얼음 빙", "lvl": "준4급"}, {"num": 207, "char": "仕", "huneum": "벼슬할 사", "lvl": "준4급"}, {"num": 208, "char": "思", "huneum": "생각 사", "lvl": "준4급"}, {"num": 209, "char": "史", "huneum": "역사 사", "lvl": "준4급"}, {"num": 210, "char": "使", "huneum": "하여금 사", "lvl": "준4급"}, {"num": 211, "char": "算", "huneum": "셈 산", "lvl": "준4급"}, {"num": 212, "char": "相", "huneum": "서로 상", "lvl": "준4급"}, {"num": 213, "char": "席", "huneum": "자리 석", "lvl": "준4급"}, {"num": 214, "char": "雪", "huneum": "눈 설", "lvl": "준4급"}, {"num": 215, "char": "省", "huneum": "살필 성", "lvl": "준4급"}, {"num": 216, "char": "洗", "huneum": "씻을 세", "lvl": "준4급"}, {"num": 217, "char": "消", "huneum": "사라질 소", "lvl": "준4급"}, {"num": 218, "char": "速", "huneum": "빠를 속", "lvl": "준4급"}, {"num": 219, "char": "孫", "huneum": "손자 손", "lvl": "준4급"}, {"num": 220, "char": "樹", "huneum": "나무 수", "lvl": "준4급"}, {"num": 221, "char": "數", "huneum": "셈 수", "lvl": "준4급"}, {"num": 222, "char": "宿", "huneum": "잠잘 숙", "lvl": "준4급"}, {"num": 223, "char": "順", "huneum": "순할 순", "lvl": "준4급"}, {"num": 224, "char": "術", "huneum": "재주 술", "lvl": "준4급"}, {"num": 225, "char": "習", "huneum": "익힐 습", "lvl": "준4급"}, {"num": 226, "char": "勝", "huneum": "이길 승", "lvl": "준4급"}, {"num": 227, "char": "始", "huneum": "처음 시", "lvl": "준4급"}, {"num": 228, "char": "式", "huneum": "법 식", "lvl": "준4급"}, {"num": 229, "char": "臣", "huneum": "신하 신", "lvl": "준4급"}, {"num": 230, "char": "實", "huneum": "열매 실", "lvl": "준4급"}, {"num": 231, "char": "失", "huneum": "잃을 실", "lvl": "준4급"}, {"num": 232, "char": "兒", "huneum": "아이 아", "lvl": "준4급"}, {"num": 233, "char": "愛", "huneum": "사랑 애", "lvl": "준4급"}, {"num": 234, "char": "野", "huneum": "들 야", "lvl": "준4급"}, {"num": 235, "char": "藥", "huneum": "약 약", "lvl": "준4급"}, {"num": 236, "char": "陽", "huneum": "볕 양", "lvl": "준4급"}, {"num": 237, "char": "洋", "huneum": "큰바다 양", "lvl": "준4급"}, {"num": 238, "char": "漁", "huneum": "고기잡을 어", "lvl": "준4급"}, {"num": 239, "char": "億", "huneum": "억 억", "lvl": "준4급"}, {"num": 240, "char": "業", "huneum": "일 업", "lvl": "준4급"}, {"num": 241, "char": "如", "huneum": "같을 여", "lvl": "준4급"}, {"num": 242, "char": "然", "huneum": "그럴 연", "lvl": "준4급"}, {"num": 243, "char": "溫", "huneum": "따뜻할 온", "lvl": "준4급"}, {"num": 244, "char": "要", "huneum": "구할 요", "lvl": "준4급"}, {"num": 245, "char": "勇", "huneum": "날쌜 용", "lvl": "준4급"}, {"num": 246, "char": "雲", "huneum": "구름 운", "lvl": "준4급"}, {"num": 247, "char": "運", "huneum": "움직일 운", "lvl": "준4급"}, {"num": 248, "char": "園", "huneum": "동산 원", "lvl": "준4급"}, {"num": 249, "char": "院", "huneum": "집 원", "lvl": "준4급"}, {"num": 250, "char": "油", "huneum": "기름 유", "lvl": "준4급"}, {"num": 251, "char": "由", "huneum": "말미암을 유", "lvl": "준4급"}, {"num": 252, "char": "飮", "huneum": "마실 음", "lvl": "준4급"}, {"num": 253, "char": "醫", "huneum": "의원 의", "lvl": "준4급"}, {"num": 254, "char": "以", "huneum": "써 이", "lvl": "준4급"}, {"num": 255, "char": "因", "huneum": "인할 인", "lvl": "준4급"}, {"num": 256, "char": "任", "huneum": "맡길 임", "lvl": "준4급"}, {"num": 257, "char": "者", "huneum": "놈 자", "lvl": "준4급"}, {"num": 258, "char": "昨", "huneum": "어제 작", "lvl": "준4급"}, {"num": 259, "char": "章", "huneum": "글 장", "lvl": "준4급"}, {"num": 260, "char": "再", "huneum": "두 재", "lvl": "준4급"}, {"num": 261, "char": "在", "huneum": "있을 재", "lvl": "준4급"}, {"num": 262, "char": "材", "huneum": "재목 재", "lvl": "준4급"}, {"num": 263, "char": "的", "huneum": "과녁 적", "lvl": "준4급"}, {"num": 264, "char": "赤", "huneum": "붉을 적", "lvl": "준4급"}, {"num": 265, "char": "典", "huneum": "법 전", "lvl": "준4급"}, {"num": 266, "char": "戰", "huneum": "싸움 전", "lvl": "준4급"}, {"num": 267, "char": "展", "huneum": "펼 전", "lvl": "준4급"}, {"num": 268, "char": "庭", "huneum": "뜰 정", "lvl": "준4급"}, {"num": 269, "char": "定", "huneum": "정할 정", "lvl": "준4급"}, {"num": 270, "char": "題", "huneum": "제목 제", "lvl": "준4급"}, {"num": 271, "char": "第", "huneum": "차례 제", "lvl": "준4급"}, {"num": 272, "char": "族", "huneum": "겨레 족", "lvl": "준4급"}, {"num": 273, "char": "卒", "huneum": "군사 졸", "lvl": "준4급"}, {"num": 274, "char": "州", "huneum": "고을 주", "lvl": "준4급"}, {"num": 275, "char": "注", "huneum": "물댈 주", "lvl": "준4급"}, {"num": 276, "char": "止", "huneum": "그칠 지", "lvl": "준4급"}, {"num": 277, "char": "知", "huneum": "알 지", "lvl": "준4급"}, {"num": 278, "char": "紙", "huneum": "종이 지", "lvl": "준4급"}, {"num": 279, "char": "集", "huneum": "모일 집", "lvl": "준4급"}, {"num": 280, "char": "參", "huneum": "참여할 참", "lvl": "준4급"}, {"num": 281, "char": "窓", "huneum": "창문 창", "lvl": "준4급"}, {"num": 282, "char": "責", "huneum": "꾸짖을 책", "lvl": "준4급"}, {"num": 283, "char": "淸", "huneum": "맑을 청", "lvl": "준4급"}, {"num": 284, "char": "體", "huneum": "몸 체", "lvl": "준4급"}, {"num": 285, "char": "初", "huneum": "처음 초", "lvl": "준4급"}, {"num": 286, "char": "充", "huneum": "채울 충", "lvl": "준4급"}, {"num": 287, "char": "特", "huneum": "특별할 특", "lvl": "준4급"}, {"num": 288, "char": "表", "huneum": "겉 표", "lvl": "준4급"}, {"num": 289, "char": "品", "huneum": "물건 품", "lvl": "준4급"}, {"num": 290, "char": "風", "huneum": "바람 풍", "lvl": "준4급"}, {"num": 291, "char": "必", "huneum": "반드시 필", "lvl": "준4급"}, {"num": 292, "char": "河", "huneum": "물 하", "lvl": "준4급"}, {"num": 293, "char": "幸", "huneum": "다행 행", "lvl": "준4급"}, {"num": 294, "char": "現", "huneum": "나타날 현", "lvl": "준4급"}, {"num": 295, "char": "號", "huneum": "이름 호", "lvl": "준4급"}, {"num": 296, "char": "畫", "huneum": "그림 화", "lvl": "준4급"}, {"num": 297, "char": "化", "huneum": "될 화", "lvl": "준4급"}, {"num": 298, "char": "訓", "huneum": "가르칠 훈", "lvl": "준4급"}, {"num": 299, "char": "凶", "huneum": "흉할 흉", "lvl": "준4급"}, {"num": 300, "char": "黑", "huneum": "검을 흑", "lvl": "준4급"}], "hmap": {"歌": "노래 가", "家": "집 가", "各": "각각 각", "間": "사이 간", "强": "강할 강", "開": "열 개", "去": "갈 거", "見": "볼 견", "京": "서울 경", "計": "셀 계", "高": "높을 고", "功": "공 공", "空": "빌 공", "共": "함께 공", "科": "과목 과", "光": "빛 광", "敎": "가르칠 교", "交": "사귈 교", "校": "학교 교", "區": "나눌 구", "國": "나라 국", "軍": "군사 군", "近": "가까울 근", "急": "급할 급", "旗": "기 기", "記": "기록할 기", "氣": "기운 기", "農": "농사 농", "多": "많을 다", "短": "짧을 단", "答": "대답 답", "當": "마땅할 당", "對": "대답할 대", "代": "대신할 대", "道": "길 도", "刀": "칼 도", "讀": "읽을 독", "冬": "겨울 동", "洞": "고을 동", "頭": "머리 두", "等": "무리 등", "登": "오를 등", "樂": "즐거울 락", "來": "올 래", "老": "늙을 로", "理": "다스릴 리", "里": "마을 리", "利": "이로울 리", "萬": "일만 만", "每": "매양 매", "面": "낯 면", "命": "목숨 명", "明": "밝을 명", "毛": "털 모", "無": "없을 무", "聞": "들을 문", "問": "물을 문", "物": "물건 물", "米": "쌀 미", "民": "백성 민", "班": "나눌 반", "半": "절반 반", "放": "놓을 방", "番": "차례 번", "別": "다를 별", "步": "걸음 보", "部": "거느릴 부", "分": "나눌 분", "社": "모일 사", "事": "일 사", "死": "죽을 사", "色": "빛 색", "書": "글 서", "線": "줄 선", "性": "성품 성", "成": "이룰 성", "所": "바 소", "首": "머리 수", "詩": "글 시", "時": "때 시", "示": "보일 시", "市": "저자 시", "植": "심을 식", "神": "귀신 신", "身": "몸 신", "信": "믿을 신", "新": "새로울 신", "室": "집 실", "安": "편안할 안", "夜": "밤 야", "弱": "약할 약", "語": "말씀 어", "言": "말씀 언", "永": "길 영", "英": "꽃부리 영", "午": "낮 오", "用": "쓸 용", "友": "벗 우", "遠": "멀 원", "原": "언덕·근본 원", "元": "으뜸 원", "有": "있을 유", "肉": "고기 육", "育": "기를 육", "銀": "은 은", "音": "소리 음", "邑": "고을 읍", "意": "뜻 의", "作": "지을 작", "長": "긴 장", "場": "마당 장", "才": "재주 재", "田": "밭 전", "電": "번개 전", "前": "앞 전", "全": "온전할 전", "朝": "아침 조", "祖": "할아비 조", "晝": "낮 주", "住": "살 주", "竹": "대 죽", "重": "무거울 중", "直": "곧을 직", "草": "풀 초", "村": "마을 촌", "秋": "가을 추", "春": "봄 춘", "親": "친할 친", "太": "클 태", "通": "통할 통", "貝": "조개 패", "便": "편할 편", "平": "평평할 평", "夏": "여름 하", "學": "배울 학", "韓": "나라이름 한", "漢": "한수 한", "合": "합할 합", "海": "바다 해", "行": "다닐 행", "血": "피 혈", "形": "모양 형", "花": "꽃 화", "話": "말씀 화", "和": "화할·화목할 화", "活": "살 활", "黃": "누를 황", "會": "모일 회", "孝": "효도 효", "後": "뒤 후", "加": "더할 가", "可": "옳을 가", "角": "뿔 각", "感": "느낄 감", "客": "손님 객", "格": "격식 격", "決": "결단할 결", "結": "맺을 결", "輕": "가벼울 경", "敬": "공경할 경", "界": "지경 계", "苦": "괴로울 고", "考": "상고할 고", "告": "알릴 고", "曲": "굽을 곡", "公": "공변될 공", "果": "과실 과", "過": "지날 과", "球": "공 구", "郡": "고을 군", "貴": "귀할 귀", "根": "뿌리 근", "級": "등급 급", "吉": "길할 길", "能": "능할 능", "堂": "집 당", "待": "기다릴 대", "德": "덕 덕", "圖": "그림 도", "度": "법도 도", "童": "아이 동", "動": "움직일 동", "落": "떨어질 락", "良": "어질 량", "歷": "지낼 력", "例": "법식 례", "禮": "예도 례", "路": "길 로", "勞": "수고로울 로", "綠": "푸를 록", "流": "흐를 류", "李": "오얏 리", "亡": "망할 망", "買": "살 매", "賣": "팔 매", "美": "아름다울 미", "朴": "순박할 박", "反": "돌이킬 반", "發": "필 발", "法": "법 법", "兵": "군사 병", "病": "병 병", "福": "복 복", "服": "옷 복", "奉": "받들 봉", "冰": "얼음 빙", "仕": "벼슬할 사", "思": "생각 사", "史": "역사 사", "使": "하여금 사", "算": "셈 산", "相": "서로 상", "席": "자리 석", "雪": "눈 설", "省": "살필 성", "洗": "씻을 세", "消": "사라질 소", "速": "빠를 속", "孫": "손자 손", "樹": "나무 수", "數": "셈 수", "宿": "잠잘 숙", "順": "순할 순", "術": "재주 술", "習": "익힐 습", "勝": "이길 승", "始": "처음 시", "式": "법 식", "臣": "신하 신", "實": "열매 실", "失": "잃을 실", "兒": "아이 아", "愛": "사랑 애", "野": "들 야", "藥": "약 약", "陽": "볕 양", "洋": "큰바다 양", "漁": "고기잡을 어", "億": "억 억", "業": "일 업", "如": "같을 여", "然": "그럴 연", "溫": "따뜻할 온", "要": "구할 요", "勇": "날쌜 용", "雲": "구름 운", "運": "움직일 운", "園": "동산 원", "院": "집 원", "油": "기름 유", "由": "말미암을 유", "飮": "마실 음", "醫": "의원 의", "以": "써 이", "因": "인할 인", "任": "맡길 임", "者": "놈 자", "昨": "어제 작", "章": "글 장", "再": "두 재", "在": "있을 재", "材": "재목 재", "的": "과녁 적", "赤": "붉을 적", "典": "법 전", "戰": "싸움 전", "展": "펼 전", "庭": "뜰 정", "定": "정할 정", "題": "제목 제", "第": "차례 제", "族": "겨레 족", "卒": "군사 졸", "州": "고을 주", "注": "물댈 주", "止": "그칠 지", "知": "알 지", "紙": "종이 지", "集": "모일 집", "參": "참여할 참", "窓": "창문 창", "責": "꾸짖을 책", "淸": "맑을 청", "體": "몸 체", "初": "처음 초", "充": "채울 충", "特": "특별할 특", "表": "겉 표", "品": "물건 품", "風": "바람 풍", "必": "반드시 필", "河": "물 하", "幸": "다행 행", "現": "나타날 현", "號": "이름 호", "畫": "그림 화", "化": "될 화", "訓": "가르칠 훈", "凶": "흉할 흉", "黑": "검을 흑"}, "roots": {"言": ["언어(言語)", "언행(言行)", "생각을 드러내는 '말'"], "語": ["어휘(語彙)", "구어(口語)", "체계적인 '말·낱말'"], "話": ["대화(對話)", "담화(談話)", "서로 주고받는 '이야기·말'"], "讀": ["독해(讀解)", "낭독(朗讀)", "글을 눈이나 입으로 '읽음'"], "書": ["서신(書信)", "서적(書籍)", "글자로 적은 '글·책'"], "記": ["기록(記錄)", "일기(日記)", "잊지 않게 '적어 남김'"], "問": ["질문(質問)", "문답(問答)", "모르는 것을 '물어봄'"], "答": ["대답(對答)", "응답(應答)", "물음에 맞추어 '대답함'"], "對": ["대립(對立)", "대조(對照)", "서로 마주 보고 '대함'"], "見": ["견해(見解)", "발견(發現)", "눈으로 '보고 살핌'"], "聞": ["신문(新聞)", "견문(見聞)", "귀로 소식을 '들음'"], "意": ["의도(意圖)", "의미(意味)", "마음속에 품은 '뜻'"], "明": ["명확(明確)", "설명(說明)", "환하고 '분명히 밝힘'"], "詩": ["시어(詩語)", "시집(詩集)", "운율과 정서를 담은 '글·시'"], "歌": ["가곡(歌曲)", "애국가(愛國歌)", "가락에 맞춰 부르는 '노래'"], "樂": ["음악(音樂)", "악기(樂器)", "즐거움을 주는 '소리·풍류'"], "音": ["음색(音色)", "소음(噪音)", "귀에 들리는 '소리'"], "色": ["색채(色彩)", "특색(特色)", "눈에 띄는 '빛깔·모양'"], "作": ["작품(作品)", "창작(創作)", "새로 '만들고 지음'"], "形": ["형태(形態)", "도형(圖形)", "겉으로 드러난 '모양'"], "英": ["영웅(英雄)", "영재(英才)", "빼어나고 '뛰어난 꽃부리'"], "國": ["국가(國家)", "국기(國旗)", "백성과 영토를 갖춘 '나라'"], "民": ["국민(國民)", "민주(民主)", "나라를 이루는 '백성'"], "社": ["사회(社會)", "회사(會社)", "여럿이 모여 이룬 '모임·공동체'"], "會": ["회의(會議)", "기회(機會)", "사람들이 한곳에 '모임'"], "共": ["공동(共同)", "공감(共感)", "여럿이 '함께함'"], "各": ["각자(各自)", "각종(各種)", "하나하나 '저마다·각각'"], "合": ["합의(合意)", "통합(統合)", "여럿을 하나로 '합침'"], "代": ["시대(時代)", "대표(代表)", "이어받거나 '대신함'"], "軍": ["군대(軍隊)", "군인(軍人)", "나라를 지키는 '군사'"], "旗": ["국기(國旗)", "기수(旗手)", "상징을 담아 세운 '깃발'"], "首": ["원수(元首)", "수도(首都)", "가장 우두머리인 '머리'"], "元": ["원래(原來)", "원년(元年)", "가장 처음이 되는 '으뜸'"], "祖": ["조상(祖上)", "태조(太祖)", "가문이나 나라의 '할아버지·시조'"], "太": ["태양(太陽)", "태평(太平)", "매우 '크고 넓음'"], "京": ["상경(上京)", "경성(京城)", "나라의 중심이 되는 '서울'"], "區": ["구역(區域)", "구분(區分)", "경계를 지어 '나눔'"], "市": ["도시(都市)", "시장(市場)", "사람과 물건이 모이는 '저자·도시'"], "里": ["향리(鄕里)", "이장(里長)", "사람들이 모여 사는 '마을'"], "洞": ["동네(洞里)", "동굴(洞窟)", "마을이나 골짜기 '고을'"], "邑": ["읍내(邑內)", "성읍(城邑)", "작은 행정 중심지 '고을'"], "村": ["농촌(農村)", "어촌(漁村)", "시골의 작은 '마을'"], "交": ["교통(交通)", "교류(交流)", "서로 오가며 '사귐'"], "通": ["통행(通行)", "소통(疏通)", "막힘 없이 '통함'"], "道": ["도로(道路)", "도리(道理)", "사람이나 차가 다니는 '길'"], "行": ["보행(步行)", "운행(運行)", "발을 옮겨 '다님·행함'"], "步": ["도보(徒步)", "진보(進步)", "한 발씩 내딛는 '걸음'"], "住": ["주거(住居)", "거주(居住)", "한곳에 자리 잡고 '삶'"], "空": ["공간(空間)", "공기(空氣)", "아무것도 없이 '비어 있음'"], "間": ["시간(時間)", "간격(間隔)", "둘의 '사이'"], "線": ["직선(直線)", "노선(路線)", "이어서 그은 '줄'"], "直": ["수직(垂直)", "직진(直進)", "굽지 않고 '곧음'"], "平": ["평면(平面)", "평지(平地)", "기울지 않고 '평평함'"], "面": ["표면(表面)", "단면(斷面)", "겉으로 드러난 '면·낯'"], "計": ["계산(計算)", "통계(統計)", "수나 양을 '셈·헤아림'"], "分": ["분수(分數)", "부분(部分)", "전체를 여럿으로 '나눔'"], "半": ["절반(折半)", "반백(半百)", "둘로 나눈 '반'"], "全": ["전체(全部)", "전력(全力)", "빠짐없이 '온전함'"], "多": ["다수(多數)", "다양(多樣)", "수나 양이 '많음'"], "等": ["동등(同等)", "등급(等級)", "수준이 같거나 나눈 '무리·등급'"], "高": ["고도(高度)", "최고(最高)", "위치나 수준이 '높음'"], "長": ["장점(長點)", "연장(延長)", "길이·시간이 '김'"], "短": ["단점(短點)", "단축(短縮)", "길이·시간이 '짧음'"], "近": ["근거리(近距離)", "접근(接近)", "거리가 '가까움'"], "遠": ["원거리(遠距離)", "영원(永遠)", "거리가 '멂'"], "別": ["구별(區別)", "차별(差別)", "서로 '다름·나눔'"], "物": ["물질(物質)", "물건(物件)", "세상에 존재하는 '만물·물건'"], "氣": ["기체(氣體)", "활기(活氣)", "움직이는 힘과 '기운'"], "光": ["광학(光學)", "태양광(太陽光)", "환하게 비추는 '빛'"], "電": ["전기(電氣)", "전류(電流)", "번개처럼 흐르는 '전기'"], "强": ["강도(强度)", "강대(强大)", "힘이나 성질이 '강함'"], "弱": ["약점(弱點)", "취약(脆弱)", "힘이 모자라 '약함'"], "命": ["생명(生命)", "수명(壽命)", "살아 숨 쉬는 '목숨'"], "身": ["신체(身體)", "자신(自身)", "나를 이루는 '몸'"], "頭": ["두뇌(頭腦)", "선두(先頭)", "몸의 가장 위 '머리'"], "毛": ["양모(羊毛)", "모발(毛髮)", "피부에 난 '털'"], "血": ["혈액(血液)", "혈육(血肉)", "몸속을 흐르는 '피'"], "肉": ["근육(筋肉)", "육류(肉類)", "몸을 이루는 '살·고기'"], "植": ["식물(植物)", "식목(植木)", "땅에 뿌리내려 '심음'"], "草": ["초원(草原)", "잡초(雜草)", "땅에 돋는 '풀'"], "花": ["화분(花盆)", "개화(開花)", "식물에 피는 '꽃'"], "竹": ["죽림(竹林)", "죽순(竹筍)", "속이 비고 마디가 있는 '대나무'"], "貝": ["패류(貝類)", "조개(貝)", "딱딱한 껍데기를 가진 '조개'"], "死": ["사망(死亡)", "사별(死別)", "생명이 다해 '죽음'"], "海": ["해양(海洋)", "해변(海邊)", "넓고 깊은 '바다'"], "原": ["원인(原因)", "고원(高原)", "근본이나 넓은 '언덕·들'"], "田": ["전답(田畓)", "유전(油田)", "곡식을 가꾸는 '밭'"], "農": ["농업(農業)", "농부(農夫)", "땅을 갈아 짓는 '농사'"], "米": ["백미(白米)", "현미(玄米)", "벼에서 얻은 '쌀'"], "銀": ["은화(銀貨)", "은행(銀行)", "값지고 하얀 금속 '은'"], "春": ["춘계(春季)", "청춘(青春)", "만물이 싹트는 '봄'"], "夏": ["하계(夏季)", "한여름(盛夏)", "햇볕이 뜨거운 '여름'"], "秋": ["추수(秋收)", "추계(秋季)", "열매를 거두는 '가을'"], "冬": ["동계(冬季)", "동면(冬眠)", "날이 추운 '겨울'"], "晝": ["주간(晝間)", "주야(晝夜)", "해가 떠 있는 '낮'"], "夜": ["야간(夜間)", "심야(深夜)", "해가 진 어두운 '밤'"], "時": ["시대(時代)", "시각(時刻)", "흘러가는 '때·시간'"], "前": ["전진(前進)", "이전(以前)", "시간·위치의 '앞'"], "後": ["후퇴(後退)", "이후(以後)", "시간·위치의 '뒤'"], "去": ["과거(過去)", "제거(除去)", "지나가거나 '떠나감'"], "來": ["미래(未來)", "도래(到來)", "앞으로 '다가옴'"], "朝": ["아침(朝)", "조선(朝鮮)", "하루가 시작되는 '아침'"], "利": ["이익(利益)", "이용(利用)", "도움이 되고 '이로움'"], "用": ["사용(使用)", "활용(活用)", "목적에 맞게 '씀'"], "有": ["소유(所有)", "유익(有益)", "어떠한 것이 '있음'"], "無": ["무료(無料)", "무한(無限)", "어떠한 것이 '없음'"], "便": ["편리(편리)", "간편(簡便)", "쓰기 좋고 '편함'"], "事": ["사건(事件)", "공사(工事)", "해야 할 '일'"], "信": ["신뢰(신뢰)", "불신(不信)", "거짓 없이 '믿음'"], "親": ["친절(親切)", "친우(親友)", "마음이 가깝고 '친함'"], "友": ["우정(友情)", "교우(交友)", "함께 어울리는 '벗'"], "孝": ["효도(孝道)", "효자(孝子)", "부모를 정성껏 모시는 '효도'"], "和": ["평화(平和)", "화합(和合)", "서로 다투지 않고 '화목함'"], "安": ["안전(安全)", "안심(安心)", "걱정 없이 '편안함'"], "理": ["이해(理解)", "원리(原理)", "사물의 이치와 '다스림'"], "性": ["성격(性格)", "성질(性質)", "타고난 '성품'"], "功": ["성공(成功)", "유공(有功)", "노력해 이룬 '공로'"], "成": ["완성(完成)", "성장(成長)", "목표를 '이룸'"], "才": ["재능(才能)", "인재(人材)", "타고난 뛰어난 '재주'"], "當": ["정당(正當)", "당번(當番)", "마땅히 맡아 '해당함'"], "敎": ["교육(教育)", "교사(敎師)", "모범을 보여 '가르침'"], "校": ["학교(學校)", "교정(校庭)", "학생들이 배우는 '학교'"], "學": ["학습(學習)", "과학(科學)", "지식을 익혀 '배움'"], "科": ["과목(科目)", "교과(敎科)", "체계로 나눈 '과목'"], "育": ["양육(養育)", "체육(體育)", "바르게 돌보아 '기름'"], "班": ["학반(學班)", "반장(班長)", "여럿을 나눈 '무리·반'"], "部": ["부분(部分)", "본부(本部)", "전체를 나눈 '부서·거느림'"], "所": ["장소(場所)", "주소(住所)", "일정한 자리나 '곳'"], "場": ["운동장(運動場)", "입장(入場)", "사람이 모이는 '마당·곳'"], "番": ["순번(順番)", "번호(番號)", "돌아오는 '차례'"], "開": ["개방(開放)", "개최(開催)", "닫힌 것을 '염'"], "放": ["해방(解放)", "방송(放送)", "묶인 것을 '놓아줌'"], "家": ["가족(家族)", "가정(家庭)", "함께 사는 '집'"], "室": ["교실(敎室)", "실내(室內)", "집 안의 '방'"], "每": ["매일(每日)", "매년(每年)", "빠짐없이 '매양·마다'"], "午": ["오전(午前)", "정오(正午)", "해가 가장 높은 '낮'"], "急": ["긴급(緊急)", "급행(急行)", "시간이 촉박해 '급함'"], "活": ["생활(生活)", "활동(活動)", "기운차게 '살아 움직임'"], "韓": ["한국(韓國)", "한식(韓食)", "우리나라 이름 '한'"], "漢": ["한자(漢字)", "한강(漢江)", "큰 강이나 중국의 '한수'"], "神": ["정신(精神)", "신화(神話)", "신비로운 힘과 '귀신·정신'"], "刀": ["단도(短刀)", "면도(剃刀)", "날이 선 연장 '칼'"], "登": ["등산(登山)", "등교(登校)", "위로 '오름'"], "示": ["표시(表示)", "제시(提示)", "겉으로 '드러내 보임'"], "萬": ["만물(萬物)", "백만(百萬)", "매우 큰 수 '일만'"], "永": ["영원(永遠)", "영구(永久)", "시간이 끝없이 '김'"], "老": ["노인(老人)", "노후(老後)", "나이가 들어 '늙음'"], "新": ["신세대(新世代)", "혁신(革新)", "처음 나타나 '새로움'"], "重": ["중요(重要)", "체중(體重)", "무게가 나가 '무거움'"], "黃": ["황금(黃金)", "황사(黃砂)", "노랗고 '누런 빛깔'"], "加": ["증가(增加)", "참가(參加)", "기존에 더하여 보탬"], "可": ["가능(可能)", "허가(許可)", "옳다고 여겨 할 수 있음"], "角": ["삼각형(三角形)", "각도(角度)", "모서리나 뾰족한 뿔·각"], "感": ["감동(感動)", "공감(共感)", "마음으로 느끼는 느낌"], "客": ["손님(客)", "방문객(訪問客)", "찾아온 손님"], "格": ["성격(性格)", "격식(格式)", "갖추어야 할 틀·품격"], "決": ["결정(決定)", "결심(決心)", "망설임을 끊고 정함"], "結": ["결과(結果)", "결합(結合)", "끈처럼 이어 맺음"], "輕": ["경량(輕量)", "경쾌(輕快)", "무게나 느낌이 가벼움"], "敬": ["존경(尊敬)", "경례(敬禮)", "우러러 공경함"], "界": ["세계(世界)", "경계(境界)", "나누어지는 지경·범위"], "苦": ["고통(苦痛)", "고생(苦生)", "힘들고 괴로움"], "考": ["사고(思考)", "참고(參考)", "깊이 생각하고 살핌"], "告": ["보고(報告)", "경고(警告)", "사실이나 뜻을 알림"], "曲": ["곡선(曲線)", "가곡(歌曲)", "휘어져 굽거나 가락"], "公": ["공평(公平)", "공공(公共)", "사사로움이 없이 공변됨"], "果": ["과실(果實)", "결과(結果)", "나무의 열매나 맺은 결과"], "過": ["과정(過程)", "과거(過去)", "지나가거나 정도를 넘음"], "球": ["지구(地球)", "구체(球體)", "둥근 공 모양"], "郡": ["군청(郡廳)", "군민(郡民)", "시와 읍을 묶는 고을"], "貴": ["귀중(貴重)", "귀빈(貴賓)", "값이 나가고 귀함"], "根": ["근본(根本)", "근거(根據)", "식물이나 사물의 뿌리"], "級": ["학급(學級)", "등급(等級)", "차례로 나눈 계급·등급"], "吉": ["길일(吉日)", "길조(吉兆)", "복되고 좋은 징조"], "能": ["능력(能力)", "기능(機能)", "해낼 수 있는 힘"], "堂": ["강당(講堂)", "본당(本堂)", "여러 사람이 모이는 큰 집"], "待": ["대기(待機)", "기대(期待)", "오기를 기다리거나 대접함"], "德": ["도덕(道德)", "덕목(德目)", "바르고 어진 품성"], "圖": ["지도(地圖)", "도표(圖表)", "모양이나 내용을 그린 그림"], "度": ["온도(溫度)", "제도(制度)", "정도나 지키는 법도"], "童": ["아동(兒童)", "동화(童話)", "어린 아이"], "動": ["운동(運動)", "행동(行動)", "가만있지 않고 움직임"], "落": ["낙엽(落葉)", "추락(墜落)", "위에서 아래로 떨어짐"], "良": ["양심(良心)", "우량(優良)", "성질이 착하고 어짊"], "歷": ["역사(歷史)", "경력(經歷)", "시간이나 과정을 지내 옴"], "例": ["예시(例示)", "실례(實例)", "본보기가 되는 법식·보기"], "禮": ["예절(禮節)", "경례(敬禮)", "사람 사이에 지키는 예의"], "路": ["도로(道路)", "진로(進路)", "사람과 차가 다니는 길"], "勞": ["노동(勞動)", "피로(疲勞)", "몸과 마음을 써서 수고함"], "綠": ["녹색(綠色)", "신록(新綠)", "나뭇잎처럼 푸른 빛"], "流": ["유행(流行)", "전류(電流)", "물이나 기운이 흐름"], "李": ["이씨(李氏)", "도리(桃李)", "오얏나무나 성씨"], "亡": ["멸망(滅亡)", "도망(逃亡)", "없어지거나 잃고 망함"], "買": ["구매(購買)", "매수(買收)", "값을 치르고 물건을 삼"], "賣": ["판매(販賣)", "매매(賣買)", "값을 받고 물건을 팜"], "美": ["미술(美術)", "아름다움(美)", "보기 좋고 아름다움"], "朴": ["소박(素朴)", "순박(淳朴)", "꾸밈없이 순수하고 소박함"], "反": ["반대(反對)", "반성(反省)", "거꾸로 돌이키거나 맞섬"], "發": ["발표(發表)", "발전(發展)", "안에서 밖으로 피어 드러남"], "法": ["법률(法律)", "방법(方法)", "지켜야 할 규칙과 법"], "兵": ["병사(兵士)", "용병(傭兵)", "무기를 들고 싸우는 군사"], "病": ["질병(疾病)", "병실(病室)", "몸이나 마음이 아픈 병"], "福": ["행복(幸福)", "축복(祝福)", "기쁘고 좋은 복"], "服": ["의복(衣服)", "극복(克服)", "몸에 입는 옷이나 따름"], "奉": ["봉사(奉仕)", "봉양(奉養)", "두 손으로 공손히 받듦"], "冰": ["빙하(氷河)", "빙수(氷水)", "물이 얼어 된 얼음"], "仕": ["봉사(奉仕)", "출사(出仕)", "관직이나 벼슬에 나아감"], "思": ["사고(思考)", "사상(思想)", "마음속으로 깊이 생각함"], "史": ["역사(歷史)", "국사(國史)", "지나간 일을 적은 기록"], "使": ["사용(使用)", "대사(大使)", "부리거나 하게 함"], "算": ["계산(計算)", "암산(暗算)", "수를 헤아려 셈함"], "相": ["상대(相對)", "서로(相)", "마주 보며 서로 관계함"], "席": ["좌석(座席)", "출석(出席)", "앉기 위해 마련한 자리"], "雪": ["폭설(暴雪)", "제설(除雪)", "하늘에서 내리는 흰 눈"], "省": ["반성(反省)", "생략(省略)", "스스로 살피거나 줄임"], "洗": ["세수(洗手)", "세탁(洗濯)", "물로 깨끗이 씻음"], "消": ["소비(消費)", "소멸(消滅)", "점점 줄어 사라짐"], "速": ["속도(速度)", "신속(迅速)", "움직임이 매우 빠름"], "孫": ["자손(子孫)", "손자(孫子)", "자식의 자식인 손자"], "樹": ["수목(樹木)", "가로수(街路樹)", "땅에 심어 자라는 나무"], "數": ["수학(數學)", "다수(多數)", "헤아리는 수와 셈"], "宿": ["숙박(宿泊)", "기숙사(寄宿舍)", "밤에 머물러 잠을 잠"], "順": ["순서(順序)", "순조(順調)", "거스르지 않고 순함"], "術": ["예술(藝術)", "기술(技術)", "갈고닦아 익힌 재주"], "習": ["학습(學習)", "연습(練習)", "되풀이하여 몸에 익힘"], "勝": ["승리(勝利)", "우승(優勝)", "겨루어 이김"], "始": ["시작(開始)", "시초(始初)", "가장 먼저 열어 처음 함"], "式": ["형식(形式)", "공식(公式)", "일정하게 정해진 법과 틀"], "臣": ["신하(臣下)", "충신(忠臣)", "임금을 모시는 신하"], "實": ["사실(事實)", "실천(實踐)", "속이 차고 맺힌 열매·실제"], "失": ["실수(實手/失手)", "분실(紛失)", "가진 것을 놓쳐 잃음"], "兒": ["어린이(兒童)", "유아(幼兒)", "어리고 작은 아이"], "愛": ["애정(愛情)", "애국(愛國)", "아끼고 소중히 여기는 사랑"], "野": ["야외(野外)", "들판(野)", "트이고 넓은 들"], "藥": ["약국(藥局)", "보약(補藥)", "병을 고치는 약"], "陽": ["태양(太陽)", "양지(陽地)", "따뜻하게 비추는 볕"], "洋": ["대양(大洋)", "태평양(太平洋)", "끝없이 넓고 큰 바다"], "漁": ["어업(漁業)", "어부(漁夫)", "물고기를 잡는 일"], "億": ["일억(一億)", "수억(數億)", "만 배의 만 배인 억"], "業": ["직업(職業)", "산업(産業)", "맡아서 꾸준히 하는 일"], "如": ["여전(如前)", "여하(如何)", "어떠한 것과 같음"], "然": ["자연(自然)", "당연(當然)", "스스로 그러함"], "溫": ["온도(溫度)", "온실(溫室)", "덥지도 차갑지도 않게 따뜻함"], "要": ["필요(必要)", "요구(要求)", "꼭 있어야 해서 구함"], "勇": ["용기(勇氣)", "용감(勇敢)", "두려워하지 않고 날쌤"], "雲": ["구름(雲)", "운무(雲霧)", "하늘에 떠다니는 구름"], "運": ["운전(運轉)", "운동(運動)", "방향을 정해 움직임"], "園": ["공원(公園)", "유치원(幼稚園)", "나무와 꽃을 가꾼 동산"], "院": ["병원(病院)", "학원(學院)", "여러 사람이 모이는 큰 집"], "油": ["석유(石油)", "식용유(食用油)", "미끄럽고 잘 타는 기름"], "由": ["이유(理由)", "자유(自由)", "거기서 비롯되어 말미암음"], "飮": ["음료(飲料)", "음식(飮食)", "물이나 차를 마심"], "醫": ["의사(醫師)", "의료(醫療)", "병을 진찰해 고치는 의원"], "以": ["이상(以上)", "이하(以下)", "그것을 기준으로 삼아 씀"], "因": ["원인(原因)", "인연(因緣)", "앞의 일로 말미암아 생김"], "任": ["책임(責任)", "임무(任務)", "일을 맡아서 책임짐"], "者": ["과학자(科學者)", "독자(讀者)", "어떤 일을 하는 사람"], "昨": ["작일(昨日)", "작년(昨年)", "바로 지나간 어제"], "章": ["문장(文章)", "장절(章節)", "줄을 갖추어 쓴 글"], "再": ["재회(再會)", "재도전(再挑戰)", "한 번 더 두 번 함"], "在": ["존재(存在)", "현재(現在)", "어떤 곳에 실제로 있음"], "材": ["재료(材料)", "인재(人材)", "무엇을 만드는 감·재목"], "的": ["목적(目的)", "구체적(具體的)", "맞추려는 과녁·성질"], "赤": ["적십자(赤十字)", "적도(赤道)", "불처럼 붉은 빛"], "典": ["사전(辭典)", "고전(古典)", "본보기가 되는 책과 법"], "戰": ["전쟁(戰爭)", "도전(挑戰)", "서로 맞서 싸움"], "展": ["발전(發展)", "전시(展示)", "널리 펴서 펼침"], "庭": ["가정(家庭)", "교정(校庭)", "집 안의 뜰·마당"], "定": ["결정(決定)", "안정(安定)", "흔들리지 않게 정함"], "題": ["주제(主題)", "문제(問題)", "글이나 물음의 제목"], "第": ["제일(第一)", "차례(次第)", "순서를 나타내는 차례"], "族": ["가족(家族)", "민족(民族)", "핏줄이나 무리를 이룬 겨레"], "卒": ["졸업(卒業)", "병졸(兵卒)", "과정을 마치거나 군사"], "州": ["광주(光州)", "경주(慶州)", "큰 지역을 이르는 고을"], "注": ["주의(注意)", "집중/주목(注目)", "한곳으로 물이나 마음을 댐"], "止": ["정지(停止)", "금지(禁止)", "움직이던 것을 그침"], "知": ["지식(知識)", "지혜(智慧)", "사물의 이치를 앎"], "紙": ["도화지(圖畫紙)", "백지(白紙)", "글씨나 그림을 그리는 종이"], "集": ["수집(蒐集)", "집중(集中)", "여럿을 한곳에 모음"], "參": ["참여(參與)", "참고(參考)", "여럿 속에 함께 참여함"], "窓": ["창문(窓門)", "차창(車窓)", "빛과 바람이 드는 창"], "責": ["책임(責任)", "질책(叱責)", "맡은 일이나 잘못을 꾸짖음"], "淸": ["청소(清掃)", "청결(淸潔)", "티 없이 깨끗하고 맑음"], "體": ["신체(身體)", "체력(體力)", "살아 움직이는 몸"], "初": ["최초(最初)", "초보(初步)", "가장 앞선 처음"], "充": ["충분(充分)", "충전(充電)", "모자람 없이 가득 채움"], "特": ["특별(特別)", "특징(特徵)", "여느 것과 달리 뛰어남"], "表": ["표현(表現)", "발표(發表)", "겉으로 드러내 보임"], "品": ["작품(作品)", "상품(商品)", "만들어 낸 물건과 품격"], "風": ["풍경(風景)", "태풍(颱風)", "불고 지나가는 바람"], "必": ["필요(必要)", "필수(必須)", "빠짐없이 반드시 있어야 함"], "河": ["운하(運河)", "은하수(銀河水)", "넓게 흐르는 강물"], "幸": ["행복(幸福)", "다행(多幸)", "운이 좋고 복됨"], "現": ["현재(現在)", "표현(表現)", "눈앞에 지금 나타남"], "號": ["번호(番號)", "신호(信號)", "구별하려고 붙인 이름·부호"], "畫": ["화가(畫家)", "계획(計劃)", "붓으로 그린 그림·획"], "化": ["변화(變化)", "문화(文化)", "다른 모습으로 바뀜"], "訓": ["교훈(教訓)", "훈련(訓練)", "바른길을 일러 가르침"], "凶": ["흉기(凶器)", "길흉(吉凶)", "불길하고 흉함"], "黑": ["흑백(黑白)", "칠흑(漆黑)", "빛이 없이 검은 색"]}, "days": [{"day": 1, "week": 1, "type": "learn", "subject": "국어 | 말과 글의 구조 + 생각과 표현의 기초", "chars": "言語話讀書記問思考告題章典例", "step2": {"choices": ["어휘", "낭독", "기록", "서신", "대화", "질문", "사고", "보고", "주제", "문장", "사전", "예시"], "qs": [["등장인물의 말을 소리 내어 읽는 활동은 (        )이다.", "낭독"], ["실험에서 관찰한 사실을 날짜별로 남기는 것은 (        )이다.", "기록"], ["시대마다 사용하는 (        )의 의미와 범위가 달라질 수 있다.", "어휘"], ["모르는 내용이 나오면 손을 들어 선생님께 (        )했다.", "질문"], ["서로의 생각을 나누며 차분하게 (        )를 이어갔다.", "대화"], ["글을 쓸 때는 먼저 중심이 되는 (        )를 정해야 한다.", "주제"], ["모르는 낱말의 정확한 뜻은 국어 (        )에서 찾아본다.", "사전"], ["설명이 이해하기 쉬우려면 알맞은 (        )를 함께 드는 것이 좋다.", "예시"], ["관찰한 결과를 정리해 선생님께 (        )했다.", "보고"], ["깊이 (        )하는 습관을 기르면 논리력이 자란다.", "사고"]]}, "step3": {"word": "독서(讀書) · 고전(古典)", "hint": "읽을 독(讀) + 글 서(書) / 옛 고 + 법 전(典)", "ans": "① 글이나 책을 읽는 활동을 뜻합니다.\n② 오랜 세월을 거치며 많은 사람에게 본보기가 되어 읽히는 책을 뜻합니다."}, "step4": {"q": "① 언어(言語)와 문자(記錄)는 서로 어떻게 다를까요? 일상 속 예를 들어 설명해 봅시다.  ② '주제(主題)'와 '예시(例示)'는 글을 읽고 쓸 때 각각 어떤 역할을 하나요?", "ans": "① 언어는 생각이나 느낌을 전달하는 말 전체이고, 기록은 그 내용을 글이나 기호로 적어 오래 남기는 것입니다.\n② 주제는 글쓴이가 전하려는 핵심 생각이고, 예시는 그 주제를 독자가 쉽게 이해하도록 돕는 구체적인 보기입니다."}, "step5": [["발견(發見)", ["discovery", "creation", "invention"], 0], ["신문(新聞)", ["magazine", "interrogation", "newspaper"], 2], ["의도(意圖)", ["result", "intention", "opinion"], 1], ["주제(主題)", ["topic", "paper", "score"], 0], ["사전(辭典)", ["diary", "dictionary", "ticket"], 1], ["사고(思考)", ["sleep", "thinking", "running"], 1]]}, {"day": 2, "week": 1, "type": "learn", "subject": "국어 | 읽고 판단하고 표현하기 + 말의 예절과 소통", "chars": "答對見聞意明詩敬禮待反感責訓", "step2": {"choices": ["견해", "대조", "의도", "응답", "설명", "발견", "존경", "예절", "반성", "공감", "책임", "교훈"], "qs": [["두 작품의 결말을 나란히 살펴 차이를 찾는 것은 (        )이다.", "대조"], ["글쓴이가 독자를 설득하려고 글을 쓴 까닭은 글의 (        )와 관련된다.", "의도"], ["토론에서 같은 사건에 관해 서로 다른 (        )를 제시했다.", "견해"], ["이해하기 쉽도록 그림을 곁들여 차근차근 (        )했다.", "설명"], ["관찰 과정에서 그동안 몰랐던 새로운 사실을 (        )했다.", "발견"], ["친구의 아픈 마음을 함께 느끼며 (        )해 주었다.", "공감"], ["어른을 만나면 공손하게 인사하는 것이 바른 (        )이다.", "예절"], ["잘못을 했을 때는 변명보다 스스로 돌아보는 (        )이 필요하다.", "반성"], ["내가 맡은 일은 끝까지 해내는 (        )감이 중요하다.", "책임"], ["이야기 속에서 오래 기억에 남는 좋은 (        )을 얻었다.", "교훈"]]}, "step3": {"word": "명시(明確/明示) · 경례(敬禮)", "hint": "밝을 명(明) + 보일 시(示) / 공경할 경(敬) + 예도 례(禮)", "ans": "① 뜻이나 내용을 흐리지 않고 분명하게 드러내 보인다는 뜻입니다.\n② 상대를 공경하는 마음을 담아 바르게 인사하는 예의를 뜻합니다."}, "step4": {"q": "① '견해'와 '사실'은 어떻게 다른가요? 신문 기사를 읽는 상황을 예로 들어 설명해 봅시다.  ② 서로 의견이 '반대(反對)'될 때도 '존경(尊敬)'과 '예절(禮節)'을 지켜야 하는 까닭은 무엇일까요?", "ans": "① 사실은 실제로 일어난 객관적인 일이고, 견해는 그 사실에 대한 글쓴이나 독자의 생각과 판단입니다.\n② 상대를 존중해야 감정이 상하지 않고 서로의 생각을 끝까지 들으며 더 좋은 결론을 찾을 수 있기 때문입니다."}, "step5": [["대답(對答)", ["question", "answer", "debate"], 1], ["명확(明確)", ["clear", "dark", "secret"], 0], ["시집(詩集)", ["novel", "poetry book", "dictionary"], 1], ["존경(尊敬)", ["respect", "anger", "fear"], 0], ["공감(共感)", ["silence", "empathy", "mistake"], 1], ["책임(責任)", ["hobby", "responsibility", "vacation"], 1]]}, {"day": 3, "week": 1, "type": "learn", "subject": "국어·음악 | 작품과 표현 + 법과 공공 질서", "chars": "歌樂音色作形英法公定式決界度", "step2": {"choices": ["음색", "창작", "형태", "특색", "음악", "작품", "법률", "공평", "결정", "경계", "제도", "형식"], "qs": [["바이올린과 플루트는 같은 음을 내도 (        )이 다르다.", "음색"], ["기존 이야기를 바탕으로 새로운 시나리오를 (        )했다.", "창작"], ["구름은 바람에 따라 여러 가지 (        )로 바뀐다.", "형태"], ["전시회에는 학생들이 직접 만든 여러 미술 (        )이 놓였다.", "작품"], ["우울할 때 잔잔한 (        )을 들으면 마음이 편안해진다.", "음악"], ["모두가 함께 살아가려면 규칙과 (        )을 잘 지켜야 한다.", "법률"], ["누구에게나 치우치지 않고 (        )한 기회를 주어야 한다.", "공평"], ["나라와 나라 사이를 나누는 선을 국경의 (        )라고 한다.", "경계"], ["반 친구들의 의견을 모아 체험 학습 장소를 (        )했다.", "결정"], ["사회 문제를 해결하기 위해 새로운 (        )를 만들었다.", "제도"]]}, "step3": {"word": "작곡(作曲) / 명작(名作) · 공식(公式)", "hint": "지을 작(作) + 이름 명(名) / 공변될 공(公) + 법 식(式)", "ans": "① 작품(作品)은 예술가가 새로 지어 만든 결과물이고, 명작은 이름이 날 만큼 뛰어난 작품입니다.\n② 여러 사람이나 사회에서 두루 인정해 정한 틀이나 수학·과학의 법칙을 뜻합니다."}, "step4": {"q": "① 음악이나 미술 작품을 감상할 때 '음색'과 '형태'가 왜 중요할까요?  ② 우리 반이나 사회에 '법(法)'과 '제도(制度)'가 없다면 어떤 일이 생길까요?", "ans": "① 음색과 형태는 작품의 분위기와 작가가 전하려는 느낌을 가장 직접적으로 드러내는 표현 요소이기 때문입니다.\n② 기준이 없어 다툼을 공정하게 해결하기 어렵고, 약한 사람이 보호받지 못해 질서가 무너집니다."}, "step5": [["음악(音樂)", ["music", "painting", "sport"], 0], ["작품(作品)", ["tool", "artwork", "rule"], 1], ["영웅(英雄)", ["hero", "student", "audience"], 0], ["법률(法律)", ["law", "music", "weather"], 0], ["공평(公平)", ["unfair", "fair", "secret"], 1], ["결정(決定)", ["decision", "question", "dream"], 0]]}, {"day": 4, "week": 1, "type": "learn", "subject": "사회 | 공동체와 국가 + 역사와 공동체", "chars": "國民社會共各合史臣族郡州仕任", "step2": {"choices": ["공동", "합의", "국민", "각자", "사회", "회의", "역사", "신하", "민족", "임무", "고을", "봉사"], "qs": [["우리 모두 함께 사용하는 놀이터는 (        )의 공간이다.", "공동"], ["학급 회의를 통해 모든 친구들이 규칙에 (        )했다.", "합의"], ["나라의 주인인 (        )은 법을 지키고 권리를 누린다.", "국민"], ["학급 규칙을 정하기 위해 점심시간에 학급 (        )를 열었다.", "회의"], ["다양한 사람들이 어울려 살아가는 큰 울타리를 (        )라 한다.", "사회"], ["우리 조상들이 살아온 발자취를 (        )라고 한다.", "역사"], ["옛날 나라에서 임금을 도와 나랏일을 돌보던 사람을 (        )라 했다.", "신하"], ["우리 반은 환경 미화라는 중요한 (        )를 맡았다.", "임무"], ["어려운 이웃을 위해 주말마다 꾸준히 (        ) 활동을 했다.", "봉사"], ["같은 언어와 문화를 공유하며 살아온 겨레를 (        )이라 한다.", "민족"]]}, "step3": {"word": "공합(共合) / 통합(統合) · 국사(國史)", "hint": "함께 공(共) + 합할 합(合) / 나라 국 + 역사 사(史)", "ans": "① 여럿이 서로 뜻을 모아 하나로 합쳐진다는 의미입니다.\n② 한 나라가 처음 세워져 오늘에 이르기까지의 역사를 뜻합니다."}, "step4": {"q": "① '공동체' 안에서 각자(各自)의 역할과 합의(合意)가 왜 모두 필요할까요?  ② 내가 맡은 '임무(任務)'를 성실히 하는 것이 공동체에 어떤 도움이 되나요?", "ans": "① 각자 맡은 일을 성실히 해야 모임이 돌아가고, 서로 의견이 다를 때는 합의를 통해 갈등을 줄일 수 있기 때문입니다.\n② 모두가 자기 역할을 다할 때 서로 믿고 의지할 수 있어 공동체가 안정적으로 움직입니다."}, "step5": [["사회(社會)", ["society", "nature", "machine"], 0], ["공동(共同)", ["private", "common", "single"], 1], ["국가(國家)", ["village", "country", "school"], 1], ["역사(歷史)", ["history", "future", "science"], 0], ["가족(家族)", ["stranger", "family", "neighbor"], 1], ["임무(任務)", ["mission", "game", "holiday"], 0]]}, {"day": 5, "week": 1, "type": "learn", "subject": "사회 | 정치와 역사 + 경제와 교환 활동", "chars": "代軍旗首元祖太買賣貴品消業充", "step2": {"choices": ["대표", "조상", "국기", "시대", "군대", "원래", "구매", "판매", "귀중", "상품", "소비", "직업"], "qs": [["올림픽 경기장에 우리나라를 상징하는 (        )가 게양되었다.", "국기"], ["우리 반 의견을 모으기 위해 학급 (        )를 뽑았다.", "대표"], ["명절에는 (        )의 은혜를 기리며 차례를 지낸다.", "조상"], ["나라를 외부의 위험으로부터 지키는 조직을 (        )라고 한다.", "군대"], ["이 건물은 (        ) 도서관으로 쓰이던 곳이었다.", "원래"], ["가게에 진열된 여러 물건들을 (        )이라고 부른다.", "상품"], ["필요한 물건을 골라 돈을 내고 사는 것을 (        )라고 한다.", "구매"], ["물건을 만들거나 서비스를 제공해 (        ) 활동을 한다.", "판매"], ["자원을 아끼고 꼭 필요한 만큼만 쓰는 현명한 (        )가 중요하다.", "소비"], ["어른이 되어 내가 즐겁게 할 수 있는 (        )을 탐색해 보았다.", "직업"]]}, "step3": {"word": "태조(太祖) · 매매(賣買)", "hint": "클 태(太) + 할아버지 조(祖) / 팔 매(賣) + 살 매(買)", "ans": "① 한 왕조나 나라를 가장 처음 크게 세운 시조 임금을 뜻합니다.\n② 물건을 팔고 사는 거래 활동 전체를 뜻합니다."}, "step4": {"q": "① 한 나라나 시대에서 '대표'와 '상징(국기)'은 어떤 역할을 하나요?  ② '귀중(貴重)한 물건'과 '현명한 소비(消費)'는 어떤 관련이 있을까요?", "ans": "① 구성원 전체의 뜻과 정체성을 하나로 모아 안팎에 알리는 역할을 합니다.\n② 유행에 따라 함부로 쓰기보다 꼭 필요하고 가치 있는 것을 가려 사는 것이 현명한 소비입니다."}, "step5": [["시대(時代)", ["era", "moment", "place"], 0], ["군인(軍人)", ["doctor", "soldier", "teacher"], 1], ["태양(太陽)", ["moon", "star", "sun"], 2], ["판매(販賣)", ["buy", "sell", "hide"], 1], ["상품(商品)", ["goods", "cloud", "river"], 0], ["직업(職業)", ["job", "snack", "season"], 0]]}, {"day": 6, "week": 1, "type": "learn", "subject": "사회·지리 | 지역과 생활 공간 + 사람과 품성", "chars": "京區市里洞邑村德良美朴愛孫兒", "step2": {"choices": ["구역", "농촌", "도시", "마을", "시장", "구분", "도덕", "양심", "아름다움", "소박", "사랑", "자손"], "qs": [["안전을 위해 공사장 주변은 출입 제한 (        )으로 정했다.", "구역"], ["높은 건물과 교통망이 발달한 곳을 (        )라고 한다.", "도시"], ["논과 밭이 넓게 펼쳐져 농사를 주로 짓는 곳은 (        )이다.", "농촌"], ["색깔별로 쓰레기통을 나누어 종류를 (        )했다.", "구분"], ["주말에는 신선한 채소를 사러 가까운 전통 (        )에 갔다.", "시장"], ["남이 보지 않아도 옳지 않은 일을 하지 않게 하는 마음의 소리가 (        )이다.", "양심"], ["화려하게 꾸미지 않아도 자연스럽고 정갈한 멋을 (        )함이라 한다.", "소박"], ["부모님은 언제나 따뜻한 (        )으로 자녀를 돌보신다.", "사랑"], ["우리 사회가 함께 지켜야 할 바른 도리를 (        )이라고 한다.", "도덕"], ["앞으로 태어날 후손과 (        )을 위해 지구를 깨끗이 가꾸자.", "자손"]]}, "step3": {"word": "구분(區分) / 상경(上京) · 우량(優良)", "hint": "나눌 구(區) + 서울 경(京) / 뛰어날 우 + 어질 량(良)", "ans": "① 상경은 지방에서 나라의 중심지인 서울(수도)로 올라간다는 뜻입니다.\n② 성질이나 품질이 매우 좋고 뛰어나다는 뜻입니다."}, "step4": {"q": "① 같은 생활 공간이라도 '시(市)'와 '촌(村)'의 생활 모습은 어떻게 다를까요?  ② 겉으로 보이는 '미(美)'와 마음속 '덕(德)'이 함께 어우러지면 어떤 사람으로 보일까요?", "ans": "① 시는 인구와 산업·편의시설이 밀집해 있고, 촌은 자연환경을 바탕으로 농사·어업 등 1차 산업이 중심이 됩니다.\n② 겉모습뿐 아니라 말과 행동까지 따뜻하고 바른, 진정으로 멋진 사람으로 느껴집니다."}, "step5": [["도시(都市)", ["city", "forest", "river"], 0], ["구역(區域)", ["zone", "time", "color"], 0], ["마을(村)", ["ocean", "village", "mountain"], 1], ["도덕(道德)", ["morality", "math", "sport"], 0], ["사랑(愛)", ["hate", "love", "fear"], 1], ["어린이(兒童)", ["adult", "child", "teacher"], 1]]}, {"day": 7, "week": 1, "type": "review", "subject": "1주차 누적 복습 · 교과 독해 및 서술형 (300자 코스)", "chars": "言語話讀書記問答對見聞意明詩歌樂音色作形英國社民會共合各代軍旗首元祖太京區市里洞邑村思考告題章典例敬禮待反感責訓法公定式決界度史臣族郡州仕任買賣貴品消業充德良美朴愛孫兒", "reading": {"title": "[1주차 통합 독해] 공정한 규칙과 따뜻한 배려가 만나는 교실 (5급+준4급 통합)", "passage": "우리 동네 문화원에서는 어르신들의 이야기를 직접 <b>청취(聞)</b>하고, 옛 사진과 자료를 모아 한 권의 <b>서적(書)</b>으로 <b>창작(作)</b>하는 공동 프로젝트를 열었다. 주민들은 각자(各自)의 <b>견해(見)</b>를 나누며 마을의 정체성을 <b>명확(明)</b>히 세울 수 있었다.<br><br>우리 반은 학급 회의를 열어 모두가 지킬 <b>법칙(法)</b>을 스스로 <b>결정(決)</b>했다. 친구의 말을 <b>공경(敬)</b>하며 듣고 <b>예절(禮)</b>을 지키니, <b>서로(相)</b>를 배려하는 <b>양심(良)</b>이 자라 교실이 한결 따뜻해졌다.", "qs": [["이 글에서 주민들이 옛 자료를 모아 남긴 활동과 가장 가까운 한자어는?", ["기록(記錄)", "대립(對立)", "상경(上京)"], "기록(記錄)"], ["어르신들의 이야기를 귀로 듣고 모은다는 뜻이 담긴 한자는?", ["見", "聞", "言"], "聞"], ["이 글에서 반 친구들이 회의를 통해 스스로 정한 것은?", ["법칙(法)", "상품(商品)", "역사(歷史)"], "법칙(法)"], ["잘못을 스스로 돌아본다는 뜻의 한자어는?", ["반성(反省)", "구매(購買)", "보고(報告)"], "반성(反省)"]], "essay": {"q": "1주차에서 배운 한자어 중 2개 이상을 골라, 내가 바라는 우리 반의 모습을 써 봅시다.", "ans": "예시: 서로 존경(尊敬)하고 예절(禮節)을 지키며, 공평(公平)한 규칙 안에서 모두가 책임(責任)을 다하는 반이 되었으면 좋겠습니다."}}}, {"day": 8, "week": 2, "type": "learn", "subject": "사회·지리 | 이동과 생활 기반 + 도형과 측정", "chars": "交通道行步住角曲球圖算數", "step2": {"choices": ["교통", "보행", "주거", "소통", "도로", "도보", "삼각형", "곡선", "지구", "지도", "계산", "수학"], "qs": [["지하철과 버스가 늘어나면서 지역 간 (        )이 훨씬 편리해졌다.", "교통"], ["횡단보도를 건널 때는 주변을 살피며 안전하게 (        )해야 한다.", "보행"], ["사람이 살아가는 데 필요한 집과 생활 환경을 (        ) 환경이라 한다.", "주거"], ["마을 입구에서 학교까지는 걸어서 10분이라 (        )로 다닌다.", "도보"], ["친구와 오해를 풀기 위해 진심으로 (        )했다.", "소통"], ["세 개의 변과 세 개의 각으로 이루어진 도형은 (        )이다.", "삼각형"], ["둥근 공 모양의 행성인 우리가 사는 곳은 (        )이다.", "지구"], ["어려운 문제도 차근차근 (        )하면 답을 구할 수 있다.", "계산"], ["직선이 아니라 부드럽게 휘어진 선을 (        )이라고 한다.", "곡선"], ["땅의 모양과 길을 줄여서 그린 그림을 (        )라고 한다.", "지도"]]}, "step3": {"word": "도보(徒步) · 도표(圖表)", "hint": "무리 도 + 걸음 보(步) / 그림 도(圖) + 겉 표", "ans": "① 탈것을 이용하지 않고 두 발로 걸어서 이동한다는 뜻입니다.\n② 자료나 수치를 한눈에 보기 쉽게 그림과 표로 나타낸 것입니다."}, "step4": {"q": "① 교통(交通)이 발달하면 사람들의 주거(住居) 지역은 어떻게 달라질까요?  ② 생활 속에서 '계산(計算)'과 '도표(圖表)'를 함께 쓰면 어떤 점이 편리할까요?", "ans": "① 출퇴근과 이동 시간이 줄어들어, 도심에서 조금 떨어진 곳에서도 편하게 살 수 있게 됩니다.\n② 복잡한 숫자를 정확히 셈하고, 그 결과를 그림이나 표로 비교해 쉽게 파악할 수 있습니다."}, "step5": [["교통(交通)", ["traffic", "weather", "food"], 0], ["보행(步行)", ["flying", "walking", "swimming"], 1], ["주거(住居)", ["housing", "travel", "study"], 0], ["수학(數學)", ["mathematics", "history", "art"], 0], ["지도(地圖)", ["book", "map", "clock"], 1], ["각도(角度)", ["angle", "weight", "color"], 0]]}, {"day": 9, "week": 2, "type": "learn", "subject": "수학 | 공간과 위치 + 규칙과 차례", "chars": "空間線直平面億第級順由因", "step2": {"choices": ["공간", "직선", "평면", "간격", "수직", "표면", "차례", "등급", "순서", "이유", "원인", "이상"], "qs": [["물체가 차지하고 있는 비어 있는 자리를 (        )이라고 한다.", "공간"], ["자 대고 굽힘 없이 곧게 그은 선은 (        )이다.", "직선"], ["책상 위처럼 울퉁불퉁하지 않고 고른 면은 (        )이다.", "평면"], ["책을 나란히 세울 때 책 사이의 (        )을 일정하게 맞췄다.", "간격"], ["사과의 매끄러운 겉껍질은 사과의 (        )에 해당한다.", "표면"], ["물건이 떨어지는 까닭과 (        )을 과학적으로 탐구했다.", "원인"], ["요리를 할 때는 정해진 (        )대로 재료를 넣어야 맛있다.", "순서"], ["100점 만점 중 90점 (        )을 받으면 A 등급이다.", "이상"], ["태권도 실력이 늘어서 더 높은 (        )으로 승급했다.", "등급"], ["어떤 일을 결정한 분명한 (        )를 친구들에게 설명했다.", "이유"]]}, "step3": {"word": "직면(直面) · 인과(因果)", "hint": "곧을 직(直) + 낯 면(面) / 인할 인(因) + 열매 과", "ans": "① 피하지 않고 바로 앞에서 정면으로 마주한다는 뜻입니다.\n② 앞의 원인(因)이 뒤의 결과(果)를 낳는 관계를 뜻합니다."}, "step4": {"q": "① 수학에서 '선(線)'과 '면(面)'은 어떤 관계로 설명할 수 있을까요?  ② 과학 실험에서 '원인(原因)'과 '순서(順序)'를 기록하는 일이 왜 중요할까요?", "ans": "① 점이 모여 선이 되고, 무수히 많은 선이 나란히 모이면 넓이를 가진 면이 됩니다.\n② 정확한 순서를 지켜야 같은 결과를 다시 얻을 수 있고, 원인을 바르게 밝혀낼 수 있기 때문입니다."}, "step5": [["공간(空間)", ["space", "weight", "sound"], 0], ["직선(直線)", ["curved line", "straight line", "circle"], 1], ["평면(平面)", ["flat surface", "mountain", "corner"], 0], ["원인(原因)", ["result", "cause", "name"], 1], ["순서(順序)", ["order", "noise", "color"], 0], ["이유(理由)", ["reason", "answer", "place"], 0]]}, {"day": 10, "week": 2, "type": "learn", "subject": "수학 | 수와 연산 + 움직임과 변화", "chars": "計分半全多等以如動運速流", "step2": {"choices": ["계산", "절반", "전체", "등급", "부분", "다양", "운동", "운전", "속도", "발전", "변화", "소비"], "qs": [["물건 가격을 모두 더하고 거스름돈을 (        )해 보았다.", "계산"], ["피자 한 판을 똑같이 둘로 나누면 한 조각이 (        )이다.", "절반"], ["시험 성적이나 품질을 일정한 기준에 따라 나눈 것을 (        )이라 한다.", "등급"], ["우리 반에는 (        )한 취미를 가진 친구들이 모여 있다.", "다양"], ["긴 글에서 중요한 (        )만 골라 밑줄을 그었다.", "부분"], ["기차가 이전보다 훨씬 빠른 (        )로 달리고 있다.", "속도"], ["계절이 바뀌면 나뭇잎 색깔에도 큰 (        )가 생긴다.", "변화"], ["건강을 위해 매일 30분씩 규칙적으로 (        )을 한다.", "운동"], ["과학 기술이 (        )하면서 생활이 더욱 편리해졌다.", "발전"], ["강물이 높은 곳에서 낮은 곳으로 자연스럽게 (        )한다.", "흐름(流)"]]}, "step3": {"word": "등분(等分) · 신속(迅速)", "hint": "같을 등(等) + 나눌 분(分) / 빠를 신 + 빠를 속(速)", "ans": "① 전체 양을 크기가 똑같게 여러 조각으로 나눈다는 뜻입니다.\n② 일이나 움직임이 매우 빠르고 재빠름을 뜻합니다."}, "step4": {"q": "① '분수(分數)'를 배울 때 전체(全)와 부분(分)의 관계를 왜 함께 생각해야 할까요?  ② 물체가 '움직임(動)'과 '변화(化)'를 일으킬 때 왜 '속도(速度)'를 재어 볼까요?", "ans": "① 분수는 전체를 똑같이 나눈 것 중 몇 부분인지를 나타내는 수이기 때문입니다.\n② 같은 거리를 얼마나 빠르게 이동하고 변하는지 숫자로 비교할 수 있기 때문입니다."}, "step5": [["계산(計算)", ["calculation", "drawing", "singing"], 0], ["절반(折半)", ["double", "half", "zero"], 1], ["전체(全體)", ["whole", "tiny", "empty"], 0], ["운동(運動)", ["exercise", "sleep", "meal"], 0], ["속도(速度)", ["speed", "size", "shape"], 0], ["변화(變化)", ["stay", "change", "stop"], 1]]}, {"day": 11, "week": 2, "type": "learn", "subject": "수학·과학 | 비교와 관계 + 자연 현상과 날씨", "chars": "高長短近遠別發化風雲雪冰", "step2": {"choices": ["단축", "구별", "접근", "고도", "장점", "연장", "바람", "구름", "폭설", "얼음", "태양", "온도"], "qs": [["비행기가 구름 위로 높이 올라가며 (        )가 높아졌다.", "고도"], ["지름길을 이용하면 학교까지 가는 시간을 (        )할 수 있다.", "단축"], ["비슷해 보이는 두 식물의 특징을 살펴 서로 (        )했다.", "구별"], ["시간이 부족해서 도서관 이용 시간을 한 시간 (        )했다.", "연장"], ["누구나 저마다 빛나는 (        )을 하나씩 가지고 있다.", "장점"], ["하늘에 떠 있던 (        )이 짙어지더니 곧 비가 내렸다.", "구름"], ["겨울철 물이 영하로 내려가면 단단한 (        )이 된다.", "얼음"], ["낮에는 따뜻한 (        ) 빛이 온 세상을 환하게 비춘다.", "태양"], ["방 안이 춥지 않도록 적당한 (        )를 유지했다.", "온도"], ["겨울밤에 갑자기 많은 눈이 내려 (        ) 주의보가 발령되었다.", "폭설"]]}, "step3": {"word": "원근(遠近) · 온실(溫室)", "hint": "멀 원(遠) + 가까울 근(近) / 따뜻할 온(溫) + 집 실", "ans": "① 거리가 멀고 가까움을 뜻하며, 그림에서는 원근감으로 깊이를 표현합니다.\n② 추운 겨울에도 식물이 잘 자랄 수 있게 안을 따뜻하게 유지하는 유리집입니다."}, "step4": {"q": "① 장점(長點)과 단점(短點)을 함께 비교하면 어떤 점이 좋을까요?  ② '태양(陽)'의 빛과 '온도(溫)'가 지구 위의 물(河·冰·雲)을 어떻게 순환시키나요?", "ans": "① 한쪽만 보지 않고 균형 있게 판단해 부족한 점을 보완할 수 있습니다.\n② 태양열로 물이 증발해 구름이 되고, 식으면 비나 눈·얼음으로 내렸다가 다시 강과 바다로 흐릅니다."}, "step5": [["구별(區別)", ["mix", "distinguish", "hide"], 1], ["접근(接近)", ["approach", "escape", "stop"], 0], ["고도(高度)", ["depth", "altitude", "width"], 1], ["구름(雲)", ["cloud", "stone", "fire"], 0], ["얼음(冰)", ["steam", "ice", "sand"], 1], ["온도(溫度)", ["temperature", "distance", "weight"], 0]]}, {"day": 12, "week": 2, "type": "learn", "subject": "과학 | 물질과 에너지 + 생물과 자연환경", "chars": "物氣光電强弱陽溫河樹根果", "step2": {"choices": ["기체", "광학", "전류", "물질", "전기", "약점", "나무", "뿌리", "열매", "녹색", "들판", "바다"], "qs": [["공기처럼 일정한 모양이 없고 자유롭게 퍼지는 상태를 (        )라고 한다.", "기체"], ["돋보기나 거울처럼 빛의 성질을 연구하는 학문은 (        )이다.", "광학"], ["도선을 따라 흐르는 전기의 흐름을 (        )라고 한다.", "전류"], ["스위치를 누르자 (        )가 통해 방 안이 환해졌다.", "전기"], ["자신의 (        )을 미리 파악하고 꾸준히 보완했다.", "약점"], ["식물은 땅속 깊은 (        )를 통해 물과 양분을 빨아들인다.", "뿌리"], ["가을이 되자 사과나무에 탐스러운 (        )가 주렁주렁 열렸다.", "열매"], ["넓게 펼쳐진 초록빛 (        )에서 아이들이 뛰어놀았다.", "들판"], ["오대양이라 불리는 넓고 깊은 (        )에는 수많은 생물이 산다.", "바다"], ["산에 올라 푸른 (        ) 빛 숲을 바라보니 눈이 시원해졌다.", "녹색"]]}, "step3": {"word": "강광(强光) / 약화(弱化) · 어업(漁業)", "hint": "강할 강(强) + 빛 광(光) / 고기잡을 어(漁) + 일 업(業)", "ans": "① 강광은 매우 센 빛을, 약화는 힘이나 세기가 점점 약해짐을 뜻합니다.\n② 바다나 강에서 물고기와 해산물을 잡거나 기르는 산업입니다."}, "step4": {"q": "① 전등이 켜질 때 '전기(電)'가 '빛(光)'으로 바뀌는 현상을 우리 주변에서 찾아 설명해 봅시다.  ② 나무(樹)에서 '뿌리(根)'와 '열매(果)'는 각각 어떤 일을 맡고 있나요?", "ans": "① 스위치를 켜면 전선을 타고 흐른 전기 에너지가 전구 안에서 밝은 빛 에너지로 바뀝니다.\n② 뿌리는 나무를 단단히 받치고 양분을 흡수하며, 열매는 씨앗을 품어 다음 세대 식물을 이어 줍니다."}, "step5": [["물질(物質)", ["matter", "dream", "idea"], 0], ["전기(電氣)", ["electricity", "water", "wind"], 0], ["광학(光學)", ["optics", "history", "music"], 0], ["뿌리(根)", ["leaf", "root", "branch"], 1], ["열매(果)", ["fruit", "soil", "wind"], 0], ["바다(洋)", ["forest", "ocean", "desert"], 1]]}, {"day": 13, "week": 2, "type": "learn", "subject": "과학 | 생물의 몸과 생명 + 몸과 건강·생활", "chars": "命身頭毛血肉綠野洋漁體病", "step2": {"choices": ["생명", "신체", "혈액", "근육", "두뇌", "양모", "질병", "의사", "약국", "세수", "음료"], "qs": [["모든 동식물은 저마다 소중한 (        )을 지니고 있다.", "생명"], ["심장은 온몸으로 (        )을 내보내는 중요한 기관이다.", "혈액"], ["운동을 꾸준히 하면 뼈를 움직이는 (        )이 튼튼해진다.", "근육"], ["퍼즐을 풀면서 생각하는 힘과 (        )를 활발히 썼다.", "두뇌"], ["겨울철 스웨터는 따뜻하고 부드러운 (        )로 만든다.", "양모"], ["아플 때는 병원에 가서 (        ) 선생님의 진찰을 받는다.", "의사"], ["처방전을 가지고 가까운 (        )에 들러 약을 지었다.", "약국"], ["밖에서 돌아오면 먼저 손을 씻고 깨끗이 (        )를 한다.", "세수"], ["충분한 잠과 휴식은 (        )을 예방하는 좋은 방법이다.", "질병"], ["목이 마를 때는 시원한 물이나 (        )를 마신다.", "음료"]]}, "step3": {"word": "혈육(血肉) · 의료(醫療)", "hint": "피 혈(血) + 살 육(肉) / 의원 의(醫) + 치료할 료", "ans": "① 피와 살을 나눈 매우 가까운 가족이나 친족을 비유적으로 이르는 말입니다.\n② 의술로 병을 진찰하고 고쳐 건강을 되돌리는 일 전체를 뜻합니다."}, "step4": {"q": "① 우리 신체(身體)에서 피(血)와 근육(肉)이 건강을 유지하는 데 어떤 역할을 할까요?  ② 건강한 '신체(身體)'를 지키기 위해 '청결(洗)'과 '휴식(宿)'이 왜 중요할까요?", "ans": "① 피는 몸 구석구석에 산소와 영양분을 나르고, 근육은 뼈를 지탱하며 몸을 움직이게 합니다.\n② 깨끗이 씻어 세균 감염을 막고, 충분히 자고 쉬어야 몸의 회복력이 높아지기 때문입니다."}, "step5": [["생명(生命)", ["life", "stone", "building"], 0], ["신체(身體)", ["body", "clothes", "desk"], 0], ["혈액(血液)", ["bone", "blood", "skin"], 1], ["신체(身體)", ["body", "mind", "clothes"], 0], ["의사(醫師)", ["pilot", "doctor", "cook"], 1], ["약(藥)", ["medicine", "food", "toy"], 0]]}, {"day": 14, "week": 2, "type": "review", "subject": "2주차 누적 복습 · 교과 독해 및 서술형 (300자 코스)", "chars": "交通道行步住空間線直平面計分半全多等高長短近遠別物氣光電强弱命身頭毛血肉角曲球圖算數億第級順由因以如動運速流發化風雲雪冰陽溫河樹根果綠野洋漁體病", "reading": {"title": "[2주차 통합 독해] 지구의 온도 변화와 자연의 신호 (5급+준4급 통합)", "passage": "과학관 체험실에서는 우리 <b>신체(身)</b> 내부를 <b>평면(平)</b> 화면에 비추어 보는 전시가 열렸다. 관람객들은 <b>직선(直)</b>과 곡선을 따라 흐르는 <b>혈액(血)</b>의 길을 살피며, 눈에 보이지 않는 <b>기체(氣)</b> 산소가 <b>생명(命)</b>을 지키는 원리를 배웠다.<br><br><b>지구(球)</b>의 평균 <b>온도(溫)</b>가 높아지면서 북극의 <b>빙하(冰)</b>가 빠르게 녹고 있다. 과학자들은 <b>도표(圖)</b>를 만들어 <b>원인(因)</b>을 분석하고, 자연의 <b>변화(化)</b>에 <b>신속(速)</b>하게 대응할 방법을 찾고 있다.", "qs": [["전시에서 '산소'의 상태를 가리키는 한자어는?", ["기체(氣體)", "평면(平面)", "등분(等分)"], "기체(氣體)"], ["거리나 길이가 '멀고 가까움'을 나타내는 한자 짝은?", ["高·低", "遠·近", "强·弱"], "遠·近"], ["이 글에서 과학자들이 변화의 이유를 밝히기 위해 만든 자료는?", ["도표(圖表)", "약국(藥局)", "고을(郡)"], "도표(圖表)"], ["'얼음'과 관련이 깊은 한자는?", ["雲", "冰", "陽"], "冰"]], "essay": {"q": "자연환경의 변화(溫·冰·流)가 우리 몸과 건강(體·病)에 어떤 영향을 줄지 2주차 한자어를 넣어 써 봅시다.", "ans": "예시: 지구의 온도(溫度)가 급격히 변화(變化)하면 이상 기후가 생겨 사람들의 신체(身體) 건강과 질병(疾病) 예방에도 큰 영향을 줍니다."}}}, {"day": 15, "week": 3, "type": "learn", "subject": "과학 | 생태계와 생물 분류 + 익힘과 성장", "chars": "植草花竹貝死醫藥洗飮宿習", "step2": {"choices": ["식물", "초원", "패류", "생물", "개화", "화분", "학습", "기술", "능력", "승리", "용기", "실수"], "qs": [["광합성을 하며 자라는 풀과 나무를 통틀어 (        )이라고 한다.", "식물"], ["넓은 들판에 풀이 무성하게 자란 곳을 (        )이라 부른다.", "초원"], ["바지락이나 홍합처럼 껍데기가 있는 조개 무리를 (        )라고 한다.", "패류"], ["따뜻한 봄바람이 불자 벚꽃나무가 일제히 (        )했다.", "개화"], ["창가 햇빛이 잘 드는 자리에 작은 (        )을 놓았다.", "화분"], ["매일 꾸준히 (        )하면 어려운 내용도 내 것이 된다.", "학습"], ["두려움을 이겨 내고 새로운 일에 도전하는 마음이 (        )이다.", "용기"], ["서로 힘을 합쳐 경기에서 값진 (        )을 거두었다.", "승리"], ["누구나 (        )를 할 수 있지만, 같은 잘못을 반복하지 않는 것이 중요하다.", "실수"], ["꾸준한 연습으로 그림 그리는 (        )이 크게 늘었다.", "기술"]]}, "step3": {"word": "식목(植木) / 사별(死別) · 연습(練習) / 반성(反省)", "hint": "심을 식(植) + 나무 목(木) / 익힐 련 + 익힐 습(習)", "ans": "① 식목은 나무를 심는 일이고, 사별은 죽음으로 헤어지는 것을 뜻합니다.\n② 연습은 잘될 때까지 되풀이해 익히는 것, 반성은 스스로를 돌아보며 살피는 것입니다."}, "step4": {"q": "① 생태계에서 식물(植物)이 사라진다면 다른 생물들에게 어떤 일이 일어날까요?  ② '실수(失)'를 했을 때 포기하는 대신 '반성(省)'하고 '익힘(習)'으로 이어 가면 어떻게 될까요?", "ans": "① 식물이 만드는 산소와 먹이가 줄어들어 초식동물과 육식동물 모두 살아가기 어려워집니다.\n② 부족했던 원인을 바로잡고 반복 연습을 통해 결국 더 뛰어난 능력과 자신감을 얻게 됩니다."}, "step5": [["식물(植物)", ["plant", "metal", "cloud"], 0], ["개화(開花)", ["blooming", "freezing", "falling"], 0], ["죽음(死)", ["birth", "death", "growth"], 1], ["학습(學習)", ["learning", "sleeping", "shopping"], 0], ["용기(勇氣)", ["fear", "courage", "anger"], 1], ["승리(勝利)", ["victory", "defeat", "tie"], 0]]}, {"day": 16, "week": 3, "type": "learn", "subject": "과학·지리 | 자연환경과 자원 + 일상과 시간·공간", "chars": "海原田農米銀術能勝勇失省", "step2": {"choices": ["해양", "고원", "농업", "자원", "원인", "은행", "시작", "최초", "재도전", "어제", "현재", "창문"], "qs": [["지구 표면의 약 70%는 넓고 깊은 (        )으로 덮여 있다.", "해양"], ["해발 고도가 높고 위가 평평한 지형을 (        )이라고 한다.", "고원"], ["땅을 가꾸어 곡식과 채소를 기르는 산업은 (        )이다.", "농업"], ["문제가 생긴 정확한 (        )을 찾아 해결책을 세웠다.", "원인"], ["모아 둔 용돈을 저축하기 위해 엄마와 (        )에 갔다.", "은행"], ["방학 첫날, 새로운 마음으로 독서 계획을 (        )했다.", "시작"], ["아침에 일어나 상쾌한 공기를 마시려고 (        )을 열었다.", "창문"], ["실패해도 주저앉지 않고 다시 용기를 내어 (        )했다.", "재도전"], ["지나간 (        )보다 지금 우리가 살아가는 (        )가 더 중요하다.", "현재"], ["인류 (        )로 달에 발을 내디딘 날을 기억한다.", "최초"]]}, "step3": {"word": "유전(油田) / 어촌과 농촌 · 시초(始初)", "hint": "밭 전(田) + 농사 농(農) / 처음 시(始) + 처음 초(初)", "ans": "① 유전은 땅속에 기름이 밭처럼 넓게 묻혀 있는 곳을 뜻합니다.\n② 어떤 일이나 역사가 맨 처음 비롯되어 열린 시기를 뜻합니다."}, "step4": {"q": "① 바다(海)와 농토(田)가 우리에게 주는 소중한 자원의 공통점은 무엇인가요?  ② '어제(昨)'의 경험과 '현재(現)'의 노력이 모이면 내일은 어떻게 바뀔까요?", "ans": "① 둘 다 인간이 살아가는 데 꼭 필요한 먹거리와 생활 자원을 꾸준히 공급해 줍니다.\n② 어제의 배움을 바탕으로 오늘 실천하면 내일은 훨씬 성장한 모습을 만날 수 있습니다."}, "step5": [["바다(海)", ["desert", "ocean", "valley"], 1], ["농업(農業)", ["agriculture", "industry", "art"], 0], ["은행(銀行)", ["library", "hospital", "bank"], 2], ["시작(開始)", ["end", "start", "wait"], 1], ["현재(現在)", ["past", "present", "future"], 1], ["창문(窓門)", ["door", "window", "wall"], 1]]}, {"day": 17, "week": 3, "type": "learn", "subject": "과학·지리 | 계절과 시간 + 자리와 참여", "chars": "春夏秋冬晝夜始初再昨現庭", "step2": {"choices": ["춘계", "추수", "동면", "주야", "야간", "청춘", "강당", "공원", "좌석", "수집", "참여", "번호"], "qs": [["가을에는 1년 동안 기른 곡식을 거두어들이는 (        )를 한다.", "추수"], ["개구리나 곰처럼 추운 겨울을 잠으로 보내는 것을 (        )이라 한다.", "동면"], ["지구가 자전하기 때문에 매일 (        )가 번갈아 나타난다.", "주야"], ["빛나는 꿈을 향해 도전하는 시기를 (        )이라고 부른다.", "청춘"], ["낮보다 사람이 적은 (        ) 시간에는 더욱 조심히 걸어야 한다.", "야간"], ["전교생이 모여 입학식을 여는 넓은 곳은 (        )이다.", "강당"], ["주말에 가족과 함께 나무가 우거진 (        )을 산책했다.", "공원"], ["공연이 시작되기 전에 표에 적힌 내 (        )을 찾았다.", "좌석"], ["동아리 활동에 모든 친구들이 즐겁게 (        )했다.", "참여"], ["우표나 엽서를 종류별로 모아 (        )하는 취미가 있다.", "수집"]]}, "step3": {"word": "춘추(春秋) · 출석(出席) / 신호(信號)", "hint": "봄 춘(春) + 가을 추(秋) / 나갈 출 + 자리 석(席)", "ans": "① 봄과 가을, 또는 세월과 어른의 나이를 높여 부르는 말입니다.\n② 출석은 정해진 자리에 나옴을, 신호는 약속된 부호나 소리로 뜻을 전함을 뜻합니다."}, "step4": {"q": "① 사계절(春夏秋冬)과 낮·밤(晝夜)이 생기는 까닭을 지구의 움직임과 연결해 써 봅시다.  ② '공원(園)'이나 '강당(堂)'처럼 여러 사람이 모이는 곳에서는 왜 질서가 필요할까요?", "ans": "① 지구가 하루에 한 바퀴씩 자전해 낮과 밤이 생기고, 기울어진 채 태양 둘레를 공전해 사계절이 바뀝니다.\n② 많은 사람이 함께 이용하는 자리이므로 서로 양보하고 규칙을 지켜야 안전하고 즐겁게 쓸 수 있습니다."}, "step5": [["봄(春)", ["spring", "autumn", "winter"], 0], ["여름(夏)", ["summer", "winter", "spring"], 0], ["야간(夜間)", ["morning", "noon", "nighttime"], 2], ["공원(公園)", ["park", "hospital", "factory"], 0], ["참여(參與)", ["refuse", "participate", "leave"], 1], ["수집(蒐集)", ["collect", "throw", "hide"], 0]]}, {"day": 18, "week": 3, "type": "learn", "subject": "역사 | 시간의 흐름과 변화 + 그림과 기록", "chars": "時前後去來朝窓堂院園席集", "step2": {"choices": ["과거", "미래", "전진", "아침", "시대", "도래", "화가", "도화지", "표현", "전시", "특별", "흑백"], "qs": [["이미 지나간 옛날의 일과 역사를 (        )라고 한다.", "과거"], ["아직 오지 않고 앞으로 다가올 시간은 (        )이다.", "미래"], ["어려움이 있어도 뒤로 물러서지 않고 앞으로 (        )했다.", "전진"], ["인공지능과 함께 살아가는 새로운 (        )가 열리고 있다.", "시대"], ["따뜻한 봄이 (        )하자 들판에 새싹이 돋았다.", "도래"], ["하얀 (        ) 위에 물감으로 멋진 풍경을 그렸다.", "도화지"], ["학생들이 정성껏 그린 그림을 복도에 (        )했다.", "전시"], ["사진은 컬러가 아니라 옛날 느낌의 (        ) 사진이었다.", "흑백"], ["글이나 그림은 내 생각과 느낌을 겉으로 (        )하는 방법이다.", "표현"], ["오늘 미술 시간에는 평소와 다른 (        )한 재료를 써 보았다.", "특별"]]}, "step3": {"word": "전후(前後) · 적색(赤色) / 특색(特色)", "hint": "앞 전(前) + 뒤 후(後) / 붉을 적(赤) + 특별할 특(特)", "ans": "① 앞과 뒤의 차례, 또는 어떤 사건이 일어나기 전과 후를 뜻합니다.\n② 적색은 붉은 빛깔을, 특색은 다른 것과 구별되는 고유한 특징을 뜻합니다."}, "step4": {"q": "① 역사를 공부할 때 과거(過去)를 살펴보는 것이 왜 미래(未來)에 도움이 될까요?  ② '도화지(紙)'에 그림(畫)을 그려 '전시(展)'하면 다른 사람과 무엇을 나눌 수 있나요?", "ans": "① 과거의 성공과 실수에서 교훈을 얻어 미래에 더 나은 선택을 할 수 있기 때문입니다.\n② 말로 다 전하기 어려운 마음과 상상력을 눈으로 볼 수 있게 표현해 서로 공감할 수 있습니다."}, "step5": [["과거(過去)", ["past", "future", "present"], 0], ["미래(未來)", ["past", "future", "yesterday"], 1], ["시간(時間)", ["time", "place", "price"], 0], ["화가(畫家)", ["painter", "singer", "driver"], 0], ["종이(紙)", ["stone", "paper", "wood"], 1], ["특별(特別)", ["common", "special", "boring"], 1]]}, {"day": 19, "week": 3, "type": "learn", "subject": "사회 | 경제와 생활 + 일과 물건의 바탕", "chars": "利用有無便事參號畫紙表赤", "step2": {"choices": ["이익", "이용", "편리", "무료", "사용", "사건", "재료", "석유", "의복", "사실", "상대"], "qs": [["도서관의 다양한 책을 누구나 자유롭게 (        )할 수 있다.", "이용"], ["온라인 결제가 도입되어 물건을 사기가 훨씬 (        )해졌다.", "편리"], ["박물관은 어린이에게 입장료 없이 (        )로 개방된다.", "무료"], ["실험 기구의 올바른 (        ) 방법을 먼저 익혔다.", "사용"], ["뉴스에서는 오늘 일어난 중요한 (        )을 자세히 보도했다.", "사건"], ["맛있는 요리를 만들려면 먼저 신선한 (        )가 필요하다.", "재료"], ["계절과 날씨에 알맞은 (        )을 골라 입었다.", "의복"], ["소문을 그대로 믿지 말고 정확한 (        )을 확인해야 한다.", "사실"], ["대화를 할 때는 언제나 (        )방의 입장을 먼저 헤아린다.", "상대"], ["자동차 연료나 플라스틱을 만드는 데 (        )가 쓰인다.", "석유"]]}, "step3": {"word": "유무(有無) · 인재(人材) / 실천(實踐)", "hint": "있을 유(有) + 없을 무(無) / 사람 인 + 재목 재(材)", "ans": "① 어떠한 것이 있는지 없는지를 함께 이르는 말입니다.\n② 인재는 훌륭한 재능을 갖춘 사람, 실천은 생각한 바를 실제로 행동에 옮김을 뜻합니다."}, "step4": {"q": "① 물건을 살 때 '가격의 유무(무료·유료)' 외에 '편리함(便)'과 '이로운 점(利)'을 어떻게 따져 볼까요?  ② '사실(事實)'을 바탕으로 생각하고 직접 '실천(實踐)'하는 태도가 왜 중요할까요?", "ans": "① 단순히 싼 것보다 내가 실제로 자주 활용하고 생활에 도움이 되는지 비교해 보고 고릅니다.\n② 정확한 근거 위에서 바르게 판단하고, 머릿속 계획에 그치지 않고 행동해야 진짜 변화가 일어나기 때문입니다."}, "step5": [["이용(利用)", ["use", "break", "waste"], 0], ["편리(便利)", ["difficult", "convenient", "heavy"], 1], ["사건(事件)", ["event", "holiday", "dream"], 0], ["재료(材料)", ["material", "result", "number"], 0], ["사실(事實)", ["lie", "fact", "dream"], 1], ["사용(使用)", ["use", "break", "forget"], 0]]}, {"day": 20, "week": 3, "type": "learn", "subject": "도덕 | 관계와 신뢰 + 위기와 대응·평화", "chars": "信親友孝和安黑展特材油服", "step2": {"choices": ["신뢰", "친절", "우정", "평화", "효도", "안전", "전쟁", "병사", "멸망", "고통", "다행", "도전"], "qs": [["약속을 잘 지키면 친구들 사이에 두터운 (        )가 쌓인다.", "신뢰"], ["서로 배려하고 돕는 마음에서 깊은 (        )이 자란다.", "우정"], ["다툼 없이 모두가 화목하게 지내는 상태를 (        )라고 한다.", "평화"], ["헬멧과 보호대를 착용하면 자전거를 더 (        )하게 탈 수 있다.", "안전"], ["부모님 말씀을 귀 기울여 듣는 것도 작은 (        )의 실천이다.", "효도"], ["수많은 사람에게 큰 아픔과 (        )을 주는 다툼은 피해야 한다.", "고통"], ["어려운 문제 앞에서도 포기하지 않고 끝까지 (        )했다.", "도전"], ["비가 많이 왔지만 피해 없이 지나가서 정말 (        )이었다.", "다행"], ["나라를 지키는 (        )들이 국경에서 경계를 서고 있다.", "병사"], ["큰 (        )이 일어나지 않도록 평화를 지키는 노력이 중요하다.", "전쟁"]]}, "step3": {"word": "화평(和平) / 친우(親友) · 길흉(吉凶) / 졸업(卒業)", "hint": "화할 화(和) + 평평할 평(平) / 길할 길 + 흉할 흉(凶)", "ans": "① 화평은 화목하고 평온함을, 친우는 마음이 가까운 벗을 뜻합니다.\n② 길흉은 좋은 운과 나쁜 운을 아울러 이르며, 졸업은 배움의 과정을 모두 마침을 뜻합니다."}, "step4": {"q": "① 가정에서 효도(孝)를 실천하고 친구와 신뢰(信)를 지키면 공동체는 어떻게 달라질까요?  ② 역사 속 '전쟁(戰)'과 '고통(苦)'을 배우는 까닭은 무엇일까요?", "ans": "① 서로 믿고 존중하는 마음이 커져서 가정과 학교 모두가 편안하고 안전해집니다.\n② 다툼의 아픔을 잊지 않고, 평화와 협력의 소중함을 깨달아 같은 비극을 막기 위해서입니다."}, "step5": [["신뢰(信賴)", ["trust", "doubt", "anger"], 0], ["평화(平和)", ["war", "peace", "noise"], 1], ["안전(安全)", ["danger", "safety", "speed"], 1], ["전쟁(戰爭)", ["peace", "war", "game"], 1], ["행복(幸福)", ["sadness", "happiness", "anger"], 1], ["고통(苦痛)", ["joy", "pain", "rest"], 1]]}, {"day": 21, "week": 3, "type": "review", "subject": "3주차 누적 복습 · 교과 독해 및 서술형 (300자 코스)", "chars": "植草花竹貝死海原田農米銀春夏秋冬晝夜時前後去來朝利用有無便事信親友孝和安醫藥洗飮宿習術能勝勇失省始初再昨現庭窓堂院園席集參號畫紙表赤黑展特材油服", "reading": {"title": "[3주차 통합 독해] 실패를 딛고 일어선 작은 화가 (5급+준4급 통합)", "passage": "<b>봄(春)</b>이 오면 <b>농부(農)</b>는 밭(田)에 씨앗을 심고, <b>가을(秋)</b>에는 땀의 결실인 <b>쌀(米)</b>을 거둔다. <b>과거(去)</b>부터 사람들은 자연을 <b>이용(用)</b>해 살면서도 서로 <b>신뢰(信)</b>를 쌓아 <b>평화(和)</b>로운 공동체를 이어 왔다.<br><br>지민이는 미술 대회에서 큰 <b>실수(失)</b>를 해 아쉬워했지만, 스스로를 <b>반성(省)</b>하며 매일 <b>도화지(紙)</b>에 새로 <b>연습(習)</b>했다. 마침내 <b>특별(特)</b>한 <b>재능(能)</b>이 빛을 발해 학교 <b>전시(展)</b>에 <b>참여(參)</b>하는 <b>행운(幸)</b>을 얻었다.", "qs": [["'있음과 없음'을 뜻하는 한자 짝은?", ["유무(有無)", "주야(晝夜)", "전후(前後)"], "유무(有無)"], ["봄에 심고 가을에 거두는 것과 가장 관련 깊은 산업은?", ["농업(農業)", "광학(光學)", "교통(交通)"], "농업(農業)"], ["지민이가 실수 뒤에 포기하지 않고 다시 익힌 활동은?", ["연습(練習)", "전쟁(戰爭)", "소멸(消滅)"], "연습(練習)"], ["'스스로를 돌아보아 살핀다'는 뜻의 한자는?", ["省", "勝", "失"], "省"]], "essay": {"q": "내가 '실수(失)'를 했을 때 다시 '용기(勇)'를 내어 성공한 경험을 한자어 2개 이상 넣어 써 봅시다.", "ans": "예시: 발표 때 긴장해 실수(失手)했지만, 스스로 반성(反省)하고 여러 번 연습(練習)해서 다음에는 당당히 발표에 참여(參與)할 수 있었습니다."}}}, {"day": 22, "week": 4, "type": "learn", "subject": "도덕·국어 | 태도와 사고 + 공간과 방향·나눔", "chars": "理性功成才當實使者相戰兵", "step2": {"choices": ["이해", "성격", "성공", "재능", "완성", "당번", "과정", "도로", "현재", "정지", "주의", "진로"], "qs": [["친구의 입장을 먼저 헤아리면 상황을 더 잘 (        )할 수 있다.", "이해"], ["꾸준히 노력한 끝에 마침내 목표를 이루어 (        )했다.", "성공"], ["사람마다 타고난 강점과 (        )이 서로 다르다.", "재능"], ["며칠 동안 정성껏 만든 모형을 드디어 (        )했다.", "완성"], ["오늘 교실 청소를 맡은 (        )은 우리 모둠이다.", "당번"], ["빨간 불이 켜지면 모든 차량은 횡단보도 앞에 (        )해야 한다.", "정지"], ["결과만큼이나 목표를 향해 걸어가는 (        )도 소중하다.", "과정"], ["미끄러운 빙판길에서는 넘어지지 않도록 각별히 (        )해야 한다.", "주의"], ["넓은 (        ) 위를 자동차들이 질서 있게 달리고 있다.", "도로"], ["내가 앞으로 나아가고 싶은 꿈과 (        )에 대해 고민해 보았다.", "진로"]]}, "step3": {"word": "유공(有功) / 당번(當番) · 존재(存在) / 집중(集中)", "hint": "있을 유(有) + 공 공(功) / 있을 존 + 있을 재(在)", "ans": "① 유공은 세운 공로가 있음을, 당번은 마땅히 맡아야 할 자기 차례를 뜻합니다.\n② 존재는 실제로 세상에 있음을, 집중은 마음과 힘을 한곳에 모음을 뜻합니다."}, "step4": {"q": "① '재능(才)'과 '성실한 태도' 중 무엇이 목표 완성(成)에 더 중요할지 내 생각을 써 봅시다.  ② 목표에 다다르는 '결과(結果)'보다 '과정(過程)'이 중요하다고 말하는 이유는 무엇일까요?", "ans": "① 타고난 재능도 좋지만, 포기하지 않고 꾸준히 노력하는 태도가 있어야 결국 목표를 이룰 수 있습니다.\n② 과정 속에서 배우고 성장한 힘이 다음 도전에서도 스스로를 이끄는 진짜 실력이 되기 때문입니다."}, "step5": [["성공(成功)", ["success", "failure", "delay"], 0], ["재능(才能)", ["talent", "mistake", "habit"], 0], ["이해(理解)", ["forget", "understand", "refuse"], 1], ["도로(道路)", ["road", "river", "roof"], 0], ["정지(停止)", ["run", "stop", "jump"], 1], ["주의(注意)", ["attention", "sleep", "noise"], 0]]}, {"day": 23, "week": 4, "type": "learn", "subject": "학교생활 | 배움과 교육 + 마음과 태도", "chars": "敎校學科育班卒亡苦凶幸過", "step2": {"choices": ["교육", "학교", "학습", "과목", "체육", "반장", "길일", "행복", "다행", "반드시", "필요", "목적"], "qs": [["선생님께 새로운 지식을 배우고 익히는 과정을 (        )이라고 한다.", "학습"], ["국어, 수학, 사회처럼 배움의 분야를 나눈 것을 (        )이라 한다.", "과목"], ["올바른 인성과 지식을 기르도록 돕는 활동이 (        )이다.", "교육"], ["운동장에서 친구들과 함께 뛰는 (        ) 시간을 가장 좋아한다.", "체육"], ["우리 반을 대표해 의견을 모으는 (        ) 선거를 했다.", "반장"], ["추운 겨울, 따뜻한 집과 가족이 있어 큰 (        )을 느낀다.", "행복"], ["준비물을 (        ) 챙겨 와야 미술 수업을 제대로 할 수 있다.", "반드시"], ["우리가 이 실험을 하는 분명한 (        )은 원리를 밝히는 것이다.", "목적"], ["건강한 삶을 위해서는 규칙적인 운동이 꼭 (        )하다.", "필요"], ["길을 잃을 뻔했지만 안내판을 보고 (        )히 잘 찾아왔다.", "다행"]]}, "step3": {"word": "교학(敎學) · 필수(必須) / 구체적(具體的)", "hint": "가르칠 교(敎) + 배울 학(學) / 반드시 필(必) + 과녁 적(的)", "ans": "① 스승이 가르치고 제자가 배우며 함께 성장한다는 뜻입니다.\n② 필수는 꼭 있어야 함을, 구체적은 막연하지 않고 뚜렷이 드러남을 뜻합니다."}, "step4": {"q": "① 학교(學校)에서 여러 친구들과 같은 반(班)으로 배우면 혼자 공부할 때보다 어떤 점이 좋을까요?  ② '필요(必要)'한 것과 '원하는 것'을 구별할 줄 알면 생활이 어떻게 달라질까요?", "ans": "① 서로 다른 생각을 나누며 배움의 폭을 넓히고, 협동과 배려도 함께 익힐 수 있습니다.\n② 시간과 돈을 꼭 필요한 곳에 먼저 쓰고, 불필요한 낭비를 줄여 더 만족스러운 생활을 할 수 있습니다."}, "step5": [["학교(學校)", ["hospital", "school", "station"], 1], ["교육(教育)", ["education", "vacation", "shopping"], 0], ["과목(科目)", ["subject", "hobby", "weather"], 0], ["행복(幸福)", ["happiness", "trouble", "anger"], 0], ["필요(必要)", ["useless", "necessary", "heavy"], 1], ["목적(目的)", ["purpose", "accident", "mistake"], 0]]}, {"day": 24, "week": 4, "type": "learn", "subject": "학교생활·사회 | 조직과 참여 + 맑고 깨끗한 환경", "chars": "部所場番開放路在止注吉福", "step2": {"choices": ["장소", "순번", "개방", "부분", "입장", "번호", "청소", "청결", "경쾌", "경량", "노동", "피로"], "qs": [["우리 반 모두가 함께 모이기로 정한 (        )는 도서관이다.", "장소"], ["발표할 때는 정해진 (        )을 기다려 차례대로 말한다.", "순번"], ["주말에는 학교 운동장을 지역 주민에게 (        )한다.", "개방"], ["공연장에 들어가기 전에 표를 보여주고 차례대로 (        )했다.", "입장"], ["대기표를 뽑고 내 (        )가 불리기를 기다렸다.", "번호"], ["우리 반 모두가 함께 교실을 쓸고 닦아 깨끗이 (        )했다.", "청소"], ["가방 무게를 줄인 (        ) 가방이라 메고 걷기가 편하다.", "경량"], ["운동을 마친 뒤 충분히 쉬어 몸의 (        )를 풀었다.", "피로"], ["농부 아저씨의 땀과 정성스러운 (        ) 덕분에 쌀을 먹는다.", "노동"], ["음식을 먹기 전에는 손을 씻어 늘 (        )을 유지한다.", "청결"]]}, "step3": {"word": "해방(解放) · 청정(淸淨)", "hint": "풀 해 + 놓을 방(放) / 맑을 청(淸) + 깨끗할 정", "ans": "① 억눌리거나 묶여 있던 상태에서 벗어나 자유롭게 풀려남을 뜻합니다.\n② 더러움 없이 맑고 깨끗한 상태를 뜻합니다."}, "step4": {"q": "① 모임이나 학급에서 역할(部)과 차례(番)를 정해 참여하면 어떤 점이 좋을까요?  ② 여러 사람의 '수고(勞)'가 모여 우리의 생활 공간이 '맑고 깨끗(淸)'하게 유지되는 예를 들어 봅시다.", "ans": "① 일이 한 사람에게 몰리지 않고 공평하게 나뉘어 모두가 질서 있게 참여할 수 있습니다.\n② 환경미화원분들과 주민들이 함께 분리수거와 청소를 하기 때문에 우리가 쾌적한 거리를 걸을 수 있습니다."}, "step5": [["장소(場所)", ["place", "season", "name"], 0], ["개방(開放)", ["close", "open", "lock"], 1], ["부분(部分)", ["part", "total", "empty"], 0], ["청소(清掃)", ["cleaning", "painting", "cooking"], 0], ["가벼움(輕)", ["heavy", "light", "hard"], 1], ["피로(疲勞)", ["energy", "fatigue", "joy"], 1]]}, {"day": 25, "week": 4, "type": "learn", "subject": "생활·과학 | 일상과 탐구 + 관계와 기준", "chars": "家室每午急活必的要淸輕勞", "step2": {"choices": ["가족", "교실", "매일", "활동", "정오", "긴급", "손님", "방문객", "성격", "격식", "결과", "결합"], "qs": [["하루도 빠지지 않고 (        ) 아침 10분씩 책을 읽는다.", "매일"], ["모둠 친구들과 함께 실험을 하며 즐겁게 (        )했다.", "활동"], ["함께 살며 마음을 나누는 소중한 사람들은 (        )이다.", "가족"], ["해가 하늘 가장 높이 뜨는 낮 12시를 (        )라고 한다.", "정오"], ["태풍이 다가오자 학교에서 (        ) 안내 문자가 왔다.", "긴급"], ["집에 찾아온 (        )을 밝은 미소로 반갑게 맞이했다.", "손님"], ["박물관에는 주말을 맞아 많은 (        )이 찾아왔다.", "방문객"], ["꾸준히 노력한 끝에 마침내 좋은 (        )를 얻었다.", "결과"], ["두 조각을 단단히 하나로 (        )해 모형을 완성했다.", "결합"], ["친구는 활발하고 다정한 (        )이라 인기가 많다.", "성격"]]}, "step3": {"word": "활기(活氣) · 결심(決心) / 격려(激勵)", "hint": "살 활(活) + 기운 기(氣) / 맺을 결(結) + 격식 격(格)", "ans": "① 살아 움직이는 듯이 힘차고 활발한 기운을 뜻합니다.\n② 결심은 마음을 굳게 다짐함을 뜻하며, 성격과 격식을 바르게 갖추는 태도와 이어집니다."}, "step4": {"q": "① 매일(每) 바쁜 일상 속에서도 호기심을 갖고 탐구하는 활기(活氣)가 왜 필요할까요?  ② '방문객(訪問客)'을 대할 때 기본적인 '격식(格式)'과 따뜻한 태도가 왜 필요할까요?", "ans": "① 작은 궁금증을 그냥 지나치지 않고 살펴볼 때 새로운 사실과 배움의 즐거움을 찾을 수 있기 때문입니다.\n② 상대에게 존중받는 느낌을 주어 처음 만난 사이에서도 좋은 인상을 남길 수 있기 때문입니다."}, "step5": [["가족(家族)", ["family", "stranger", "neighbor"], 0], ["매일(每日)", ["sometimes", "every day", "never"], 1], ["활동(活動)", ["sleep", "activity", "silence"], 1], ["손님(客)", ["guest", "host", "owner"], 0], ["결과(結果)", ["cause", "result", "plan"], 1], ["성격(性格)", ["personality", "weather", "price"], 0]]}, {"day": 26, "week": 4, "type": "learn", "subject": "역사·문화 | 문화의 이해 + 전달과 마무리", "chars": "韓漢神刀登示客格結然李加", "step2": {"choices": ["한식", "한자", "정신", "제시", "등산", "표시", "자연", "당연", "우연", "여전", "필연", "돌연"], "qs": [["김치와 비빔밥은 세계적으로 사랑받는 대표적인 (        )이다.", "한식"], ["발표 시간에는 주장을 뒷받침할 근거를 함께 (        )해야 한다.", "제시"], ["오랜 역사와 함께 전해 내려온 문자가 (        )이다.", "한자"], ["주말 아침에 가족들과 시원한 공기를 마시며 (        )을 했다.", "등산"], ["지도 위에서 우리 집 위치를 별 모양으로 (        )했다.", "표시"], ["인간은 숲과 강 같은 (        )과 더불어 살아가야 한다.", "자연"], ["친구가 어려울 때 돕는 것은 (        )한 일이라고 생각했다.", "당연"], ["오랜만에 만난 친구가 옛날과 (        )히 다정해서 반가웠다.", "여전"], ["길을 걷다가 (        )히 어릴 적 친구를 만나 깜짝 놀랐다.", "우연"], ["조용하던 하늘에서 (        )히 소나기가 쏟아지기 시작했다.", "돌연"]]}, "step3": {"word": "등산(登山) / 신화(神話) · 자연(自然)", "hint": "오를 등(登) + 보일 시(示) / 스스로 자 + 그럴 연(然)", "ans": "① 등산은 산에 오르는 것, 신화는 옛사람들이 신의 이야기를 담아 전한 전통 이야기입니다.\n② 사람의 힘을 보태지 않고 스스로 이루어져 존재하는 산·들·강과 우주를 뜻합니다."}, "step4": {"q": "① 우리 문화(韓食·전통)를 이해하고 기록을 남기는 일이 오늘날 왜 중요할까요?  ② '자연(自然)'을 보호하는 일이 결국 우리 자신을 지키는 일인 까닭을 써 봅시다.", "ans": "① 선조들의 지혜와 정체성을 잊지 않고, 세계 여러 문화와 교류하며 발전시킬 수 있기 때문입니다.\n② 깨끗한 공기와 물, 먹거리가 모두 자연에서 오기 때문에 자연이 건강해야 사람도 살 수 있습니다."}, "step5": [["한국(韓國)", ["Korea", "Japan", "France"], 0], ["표시(表示)", ["hide", "display", "erase"], 1], ["등산(登山)", ["swimming", "hiking", "cycling"], 1], ["자연(自然)", ["nature", "factory", "machine"], 0], ["당연(當然)", ["strange", "natural", "impossible"], 1], ["현재(現在)", ["present", "past", "future"], 0]]}, {"day": 27, "week": 4, "type": "learn", "subject": "과학·사회 | 자료를 읽고 미래를 생각하기 + 준4급 핵심 어휘 마무리", "chars": "萬永老新重黃可童落歷奉知", "step2": {"choices": ["영원", "신세대", "중요", "황금", "혁신", "노인", "도리", "이씨", "오얏", "자두", "과실", "품격"], "qs": [["자료를 분석할 때는 핵심 내용을 가려내어 (        )한 점부터 본다.", "중요"], ["새로운 기술에 익숙하고 생각이 유연한 세대를 (        )라 부른다.", "신세대"], ["변치 않고 오래도록 이어지는 것을 (        )하다고 한다.", "영원"], ["지하철에서는 어르신과 (        )에게 자리를 양보한다.", "노인"], ["기존의 불편함을 크게 바꾸어 새로워지는 것을 (        )이라 한다.", "혁신"], ["옛 시에 자주 등장하는 복숭아와 (        ) 나무를 함께 도리(桃李)라 한다.", "오얏"], ["사람이 마땅히 지켜야 할 바른 길과 (        )를 생각했다.", "도리"], ["훌륭한 스승 아래 많은 제자가 모이는 것을 (        )에 비유하기도 한다.", "도리"], ["나무가 자라 열매를 맺듯 배움에도 값진 (        )이 열린다.", "과실"], ["바른 말과 행동은 사람의 (        )을 높여 준다.", "품격"]]}, "step3": {"word": "신구(新舊) / 노소(老少) · 도리(桃李)", "hint": "새로울 신(新) + 늙을 로(老) / 복숭아 도 + 오얏 리(李)", "ans": "① 신구는 새것과 옛것의 조화를, 노소는 나이가 많은 어른과 젊은이를 뜻합니다.\n② 복숭아와 오얏나무처럼 아름답게 피어나는 꽃과 열매, 또는 훌륭한 제자들을 비유하는 말입니다."}, "step4": {"q": "① 새로운 것(新)과 오래된 지혜(老)가 조화를 이루면 우리 미래 사회는 어떻게 달라질까요?  ② 준4급 150자를 끝까지 공부하며 가장 기억에 남는 한자어와 그 까닭을 적어 봅시다.", "ans": "① 최신 기술의 편리함 위에 오랜 경험과 가치가 더해져 더 따뜻하고 지속 가능한 사회가 됩니다.\n② 예시: '인과(因果)'와 '실천(實踐)'이 기억에 남습니다. 모든 결과에는 원인이 있고, 좋은 결과를 얻으려면 직접 실천해야 한다는 걸 배웠기 때문입니다."}, "step5": [["새로운(新)", ["old", "new", "broken"], 1], ["중요(重要)", ["important", "trivial", "light"], 0], ["노인(老人)", ["child", "elderly person", "student"], 1], ["과실(果實)", ["fruit", "root", "leaf"], 0], ["품격(品格)", ["dignity", "noise", "speed"], 0], ["제자(弟子)", ["student", "teacher", "parent"], 0]]}, {"day": 28, "week": 4, "type": "review", "subject": "4주차 누적 복습 · 교과 독해 및 서술형 (300자 코스)", "chars": "理性功成才當敎校學科育班部所場番開放家室每午急活韓漢神刀登示萬永老新重黃實使者相戰兵卒亡苦凶幸過路在止注吉福必的要淸輕勞客格結然李加可童落歷奉知", "reading": {"title": "[4주차 통합 독해] 작은 실천이 만드는 큰 변화 (5급+준4급 통합)", "passage": "우리 <b>학교(校)</b> 도서관은 방학 동안 지역 주민에게도 <b>개방(開)</b>되어, <b>노인(老)</b>과 학생 등 <b>신세대(新)</b>가 함께 어울리는 <b>장소(場)</b>가 되었다. <b>매일(每)</b> 새로운 책을 읽으며 <b>교학(敎學)</b>의 <b>활기(活)</b>가 넘쳤다.<br><br>우리가 매일 걷는 <b>도로(路)</b>를 <b>청결(淸)</b>하게 유지하고, <b>방문객(客)</b>을 따뜻하게 맞이하는 작은 <b>실천(實)</b>이 모이면 마을 전체에 <b>행복(幸)</b>한 <b>변화(化)</b>가 일어난다. <b>자연(自然)</b>과 사람이 함께 웃는 사회는 우리의 <b>노력(勞)</b>으로 완성된다.", "qs": [["'스승이 가르치고 제자가 함께 배운다'는 뜻의 기출 한자어는?", ["교학(敎學)", "당번(當番)", "활기(活氣)"], "교학(敎學)"], ["'열고 놓아준다'는 뜻으로 누구나 이용할 수 있게 열어두는 것은?", ["개방(開放)", "제시(提示)", "유공(有功)"], "개방(開放)"], ["이 글에서 마을에 행복한 변화를 일으키는 가장 중요한 힘은?", ["작은 실천(實踐)", "무거운 피로(疲勞)", "어두운 흑백(黑白)"], "작은 실천(實踐)"], ["'맑고 깨끗하다'는 뜻의 한자는?", ["輕", "淸", "然"], "淸"]], "essay": {"q": "준4급 150자 28일 완성을 마친 나에게 응원의 한마디와 앞으로의 다짐을 써 봅시다.", "ans": "예시: 28일 동안 포기하지 않고 150자를 모두 익힌 내가 대견하다! 앞으로 교과서와 책을 읽을 때도 한자어의 뿌리를 떠올리며 더 깊이 이해해야지."}}}], "vols": {"1권 (ㄱ)": [{"num": 1, "char": "加", "huneum": "더할 가"}, {"num": 2, "char": "可", "huneum": "옳을 가"}, {"num": 3, "char": "角", "huneum": "뿔 각"}, {"num": 4, "char": "感", "huneum": "느낄 감"}, {"num": 5, "char": "客", "huneum": "손님 객"}, {"num": 6, "char": "格", "huneum": "격식 격"}, {"num": 7, "char": "決", "huneum": "결단할 결"}, {"num": 8, "char": "結", "huneum": "맺을 결"}, {"num": 9, "char": "輕", "huneum": "가벼울 경"}, {"num": 10, "char": "敬", "huneum": "공경할 경"}, {"num": 11, "char": "界", "huneum": "지경 계"}, {"num": 12, "char": "苦", "huneum": "괴로울 고"}, {"num": 13, "char": "考", "huneum": "상고할 고"}, {"num": 14, "char": "告", "huneum": "알릴 고"}, {"num": 15, "char": "曲", "huneum": "굽을 곡"}, {"num": 16, "char": "公", "huneum": "공변될 공"}, {"num": 17, "char": "果", "huneum": "과실 과"}, {"num": 18, "char": "過", "huneum": "지날 과"}, {"num": 19, "char": "球", "huneum": "공 구"}, {"num": 20, "char": "郡", "huneum": "고을 군"}, {"num": 21, "char": "貴", "huneum": "귀할 귀"}, {"num": 22, "char": "根", "huneum": "뿌리 근"}, {"num": 23, "char": "級", "huneum": "등급 급"}, {"num": 24, "char": "吉", "huneum": "길할 길"}], "2권 (ㄴ~ㅂ)": [{"num": 25, "char": "能", "huneum": "능할 능"}, {"num": 26, "char": "堂", "huneum": "집 당"}, {"num": 27, "char": "待", "huneum": "기다릴 대"}, {"num": 28, "char": "德", "huneum": "덕 덕"}, {"num": 29, "char": "圖", "huneum": "그림 도"}, {"num": 30, "char": "度", "huneum": "법도 도"}, {"num": 31, "char": "童", "huneum": "아이 동"}, {"num": 32, "char": "動", "huneum": "움직일 동"}, {"num": 33, "char": "落", "huneum": "떨어질 락"}, {"num": 34, "char": "良", "huneum": "어질 량"}, {"num": 35, "char": "歷", "huneum": "지낼 력"}, {"num": 36, "char": "例", "huneum": "법식 례"}, {"num": 37, "char": "禮", "huneum": "예도 례"}, {"num": 38, "char": "路", "huneum": "길 로"}, {"num": 39, "char": "勞", "huneum": "수고로울 로"}, {"num": 40, "char": "綠", "huneum": "푸를 록"}, {"num": 41, "char": "流", "huneum": "흐를 류"}, {"num": 42, "char": "李", "huneum": "오얏 리"}, {"num": 43, "char": "亡", "huneum": "망할 망"}, {"num": 44, "char": "買", "huneum": "살 매"}, {"num": 45, "char": "賣", "huneum": "팔 매"}, {"num": 46, "char": "美", "huneum": "아름다울 미"}, {"num": 47, "char": "朴", "huneum": "순박할 박"}, {"num": 48, "char": "反", "huneum": "돌이킬 반"}, {"num": 49, "char": "發", "huneum": "필 발"}, {"num": 50, "char": "法", "huneum": "법 법"}, {"num": 51, "char": "兵", "huneum": "군사 병"}, {"num": 52, "char": "病", "huneum": "병 병"}, {"num": 53, "char": "福", "huneum": "복 복"}, {"num": 54, "char": "服", "huneum": "옷 복"}, {"num": 55, "char": "奉", "huneum": "받들 봉"}, {"num": 56, "char": "冰", "huneum": "얼음 빙"}], "3권 (ㅅ)": [{"num": 57, "char": "仕", "huneum": "벼슬할 사"}, {"num": 58, "char": "思", "huneum": "생각 사"}, {"num": 59, "char": "史", "huneum": "역사 사"}, {"num": 60, "char": "使", "huneum": "하여금 사"}, {"num": 61, "char": "算", "huneum": "셈 산"}, {"num": 62, "char": "相", "huneum": "서로 상"}, {"num": 63, "char": "席", "huneum": "자리 석"}, {"num": 64, "char": "雪", "huneum": "눈 설"}, {"num": 65, "char": "省", "huneum": "살필 성"}, {"num": 66, "char": "洗", "huneum": "씻을 세"}, {"num": 67, "char": "消", "huneum": "사라질 소"}, {"num": 68, "char": "速", "huneum": "빠를 속"}, {"num": 69, "char": "孫", "huneum": "손자 손"}, {"num": 70, "char": "樹", "huneum": "나무 수"}, {"num": 71, "char": "數", "huneum": "셈 수"}, {"num": 72, "char": "宿", "huneum": "잠잘 숙"}, {"num": 73, "char": "順", "huneum": "순할 순"}, {"num": 74, "char": "術", "huneum": "재주 술"}, {"num": 75, "char": "習", "huneum": "익힐 습"}, {"num": 76, "char": "勝", "huneum": "이길 승"}, {"num": 77, "char": "始", "huneum": "처음 시"}, {"num": 78, "char": "式", "huneum": "법 식"}, {"num": 79, "char": "臣", "huneum": "신하 신"}, {"num": 80, "char": "實", "huneum": "열매 실"}, {"num": 81, "char": "失", "huneum": "잃을 실"}], "4권 (ㅇ)": [{"num": 82, "char": "兒", "huneum": "아이 아"}, {"num": 83, "char": "愛", "huneum": "사랑 애"}, {"num": 84, "char": "野", "huneum": "들 야"}, {"num": 85, "char": "藥", "huneum": "약 약"}, {"num": 86, "char": "陽", "huneum": "볕 양"}, {"num": 87, "char": "洋", "huneum": "큰바다 양"}, {"num": 88, "char": "漁", "huneum": "고기잡을 어"}, {"num": 89, "char": "億", "huneum": "억 억"}, {"num": 90, "char": "業", "huneum": "일 업"}, {"num": 91, "char": "如", "huneum": "같을 여"}, {"num": 92, "char": "然", "huneum": "그럴 연"}, {"num": 93, "char": "溫", "huneum": "따뜻할 온"}, {"num": 94, "char": "要", "huneum": "구할 요"}, {"num": 95, "char": "勇", "huneum": "날쌜 용"}, {"num": 96, "char": "雲", "huneum": "구름 운"}, {"num": 97, "char": "運", "huneum": "움직일 운"}, {"num": 98, "char": "園", "huneum": "동산 원"}, {"num": 99, "char": "院", "huneum": "집 원"}, {"num": 100, "char": "油", "huneum": "기름 유"}, {"num": 101, "char": "由", "huneum": "말미암을 유"}, {"num": 102, "char": "飮", "huneum": "마실 음"}, {"num": 103, "char": "醫", "huneum": "의원 의"}, {"num": 104, "char": "以", "huneum": "써 이"}, {"num": 105, "char": "因", "huneum": "인할 인"}, {"num": 106, "char": "任", "huneum": "맡길 임"}], "5권 (ㅈ~ㅎ)": [{"num": 107, "char": "者", "huneum": "놈 자"}, {"num": 108, "char": "昨", "huneum": "어제 작"}, {"num": 109, "char": "章", "huneum": "글 장"}, {"num": 110, "char": "再", "huneum": "두 재"}, {"num": 111, "char": "在", "huneum": "있을 재"}, {"num": 112, "char": "材", "huneum": "재목 재"}, {"num": 113, "char": "的", "huneum": "과녁 적"}, {"num": 114, "char": "赤", "huneum": "붉을 적"}, {"num": 115, "char": "典", "huneum": "법 전"}, {"num": 116, "char": "戰", "huneum": "싸움 전"}, {"num": 117, "char": "展", "huneum": "펼 전"}, {"num": 118, "char": "庭", "huneum": "뜰 정"}, {"num": 119, "char": "定", "huneum": "정할 정"}, {"num": 120, "char": "題", "huneum": "제목 제"}, {"num": 121, "char": "第", "huneum": "차례 제"}, {"num": 122, "char": "族", "huneum": "겨레 족"}, {"num": 123, "char": "卒", "huneum": "군사 졸"}, {"num": 124, "char": "州", "huneum": "고을 주"}, {"num": 125, "char": "注", "huneum": "물댈 주"}, {"num": 126, "char": "止", "huneum": "그칠 지"}, {"num": 127, "char": "知", "huneum": "알 지"}, {"num": 128, "char": "紙", "huneum": "종이 지"}, {"num": 129, "char": "集", "huneum": "모일 집"}, {"num": 130, "char": "參", "huneum": "참여할 참"}, {"num": 131, "char": "窓", "huneum": "창문 창"}, {"num": 132, "char": "責", "huneum": "꾸짖을 책"}, {"num": 133, "char": "淸", "huneum": "맑을 청"}, {"num": 134, "char": "體", "huneum": "몸 체"}, {"num": 135, "char": "初", "huneum": "처음 초"}, {"num": 136, "char": "充", "huneum": "채울 충"}, {"num": 137, "char": "特", "huneum": "특별할 특"}, {"num": 138, "char": "表", "huneum": "겉 표"}, {"num": 139, "char": "品", "huneum": "물건 품"}, {"num": 140, "char": "風", "huneum": "바람 풍"}, {"num": 141, "char": "必", "huneum": "반드시 필"}, {"num": 142, "char": "河", "huneum": "물 하"}, {"num": 143, "char": "幸", "huneum": "다행 행"}, {"num": 144, "char": "現", "huneum": "나타날 현"}, {"num": 145, "char": "號", "huneum": "이름 호"}, {"num": 146, "char": "畫", "huneum": "그림 화"}, {"num": 147, "char": "化", "huneum": "될 화"}, {"num": 148, "char": "訓", "huneum": "가르칠 훈"}, {"num": 149, "char": "凶", "huneum": "흉할 흉"}, {"num": 150, "char": "黑", "huneum": "검을 흑"}]}};
+  var LS_KEY = 'hanja4j_28days_v1';
+
+  var state = { activeDay: 1, activeTab: 'study', doneDays: {}, answers: {}, checks: {} };
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object') state = Object.assign(state, p);
+    }
+  } catch(e) {}
+
+  if (window.pickle && window.pickle.kv && window.pickle.kv.get) {
+    window.pickle.kv.get(LS_KEY).then(function(val) {
+      if (val) {
+        try {
+          var p = typeof val === 'string' ? JSON.parse(val) : val;
+          if (p && typeof p === 'object') {
+            state = Object.assign(state, p);
+            render();
+          }
+        } catch(e) {}
+      }
+    }).catch(function(){});
+  }
+
+  function persist() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+    try {
+      if (window.pickle && window.pickle.kv && window.pickle.kv.set) {
+        window.pickle.kv.set(LS_KEY, JSON.stringify(state)).catch(function(){});
+      }
+    } catch(e) {}
+  }
+
+  function getDayObj(d) {
+    return DATA.days.find(function(x){ return x.day === d; }) || DATA.days[0];
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+
+  document.querySelectorAll('.nav-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.activeTab = btn.dataset.tab;
+      persist();
+      render();
+    });
+  });
+
+  function updateProgress() {
+    var cnt = Object.keys(state.doneDays).filter(function(k){ return state.doneDays[k]; }).length;
+    document.getElementById('progFill').style.width = Math.round((cnt / 28) * 100) + '%';
+    document.getElementById('progTxt').textContent = cnt + ' / 28일 완료';
+  }
+
+  function attachWritePad(container, ch) {
+    var wrap = document.createElement('div');
+    wrap.className = 'pad-modal';
+    var top = document.createElement('div');
+    top.style.display = 'flex';
+    top.style.justifyContent = 'space-between';
+    top.style.alignItems = 'center';
+    top.style.marginBottom = '6px';
+    top.innerHTML = '<span style="font-size:12.5px;font-weight:700;color:var(--navy);">✍️ ' + esc(ch) + ' (' + esc(DATA.hmap[ch] || '') + ') 손글씨 따라 쓰기</span>';
+    var clr = document.createElement('button');
+    clr.type = 'button';
+    clr.className = 'btn small';
+    clr.textContent = '지우기';
+    top.appendChild(clr);
+
+    var cv = document.createElement('canvas');
+    cv.className = 'write-pad';
+    wrap.appendChild(top);
+    wrap.appendChild(cv);
+    container.appendChild(wrap);
+
+    setTimeout(function() {
+      var w = wrap.clientWidth - 22 || 300;
+      var h = 170;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      var ctx = cv.getContext('2d');
+      ctx.scale(dpr, dpr);
+      function drawGuide() {
+        ctx.fillStyle = '#FFFDF7';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#E5E7EB';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4,4]);
+        ctx.beginPath();
+        ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h);
+        ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(15,61,94,0.10)';
+        ctx.font = 'bold 116px "Noto Serif KR", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ch, w/2, h/2 + 4);
+      }
+      drawGuide();
+      var drawing = false;
+      function pos(e) {
+        var r = cv.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      cv.addEventListener('pointerdown', function(e) {
+        cv.setPointerCapture(e.pointerId);
+        drawing = true;
+        var p = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      });
+      cv.addEventListener('pointermove', function(e) {
+        if (!drawing) return;
+        var p = pos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      function stop() { drawing = false; }
+      cv.addEventListener('pointerup', stop);
+      cv.addEventListener('pointercancel', stop);
+      clr.addEventListener('click', drawGuide);
+    }, 0);
+  }
+
+  function renderStudy() {
+    var root = document.getElementById('tabStudy');
+    root.innerHTML = '';
+    var dObj = getDayObj(state.activeDay);
+    var dKey = 'd' + dObj.day;
+    if (!state.answers[dKey]) state.answers[dKey] = {};
+    if (!state.checks[dKey]) state.checks[dKey] = {};
+    var ans = state.answers[dKey];
+    var chk = state.checks[dKey];
+
+    // 상단 Day 선택 바
+    var headCard = document.createElement('div');
+    headCard.className = 'card';
+    var topBar = document.createElement('div');
+    topBar.className = 'sec-head';
+    topBar.innerHTML = '<div><div class="muted">' + dObj.week + '주차 · ' + (dObj.type === 'review' ? '누적 복습' : '하루 어휘 학습') + '</div>'
+      + '<h2 class="sec-title" style="font-size:17px;">DAY ' + String(dObj.day).padStart(2,'0') + '. ' + esc(dObj.subject) + '</h2></div>';
+    var navBtns = document.createElement('div');
+    navBtns.style.display = 'flex';
+    navBtns.style.gap = '6px';
+    var prevB = document.createElement('button');
+    prevB.className = 'btn small';
+    prevB.textContent = '◀ 이전';
+    prevB.disabled = dObj.day <= 1;
+    prevB.addEventListener('click', function(){ state.activeDay = Math.max(1, dObj.day - 1); persist(); render(); });
+    var nextB = document.createElement('button');
+    nextB.className = 'btn small';
+    nextB.textContent = '다음 ▶';
+    nextB.disabled = dObj.day >= 28;
+    nextB.addEventListener('click', function(){ state.activeDay = Math.min(28, dObj.day + 1); persist(); render(); });
+    navBtns.appendChild(prevB);
+    navBtns.appendChild(nextB);
+    topBar.appendChild(navBtns);
+    headCard.appendChild(topBar);
+
+    if (dObj.type === 'learn') {
+      var strip = document.createElement('div');
+      strip.className = 'hanja-strip';
+      var padBox = document.createElement('div');
+      dObj.chars.split('').forEach(function(ch) {
+        var pill = document.createElement('div');
+        pill.className = 'hj-pill';
+        pill.innerHTML = '<span class="ch">' + esc(ch) + '</span>';
+        pill.addEventListener('click', function() {
+          if (padBox.dataset.char === ch) {
+            padBox.innerHTML = '';
+            padBox.dataset.char = '';
+          } else {
+            padBox.innerHTML = '';
+            padBox.dataset.char = ch;
+            attachWritePad(padBox, ch);
+          }
+        });
+        strip.appendChild(pill);
+      });
+      var tip = document.createElement('div');
+      tip.className = 'muted';
+      tip.style.marginTop = '8px';
+      tip.textContent = '💡 한자를 누르면 아래에 손글씨 따라 쓰기 연습장이 열려요.';
+      headCard.appendChild(strip);
+      headCard.appendChild(tip);
+      headCard.appendChild(padBox);
+    }
+    root.appendChild(headCard);
+
+    if (dObj.type === 'review') {
+      renderReviewDay(root, dObj, ans, chk);
+      return;
+    }
+
+    // 01. 어휘의 뿌리 찾기
+    var c1 = document.createElement('div');
+    c1.className = 'card';
+    c1.innerHTML = '<div class="sec-head"><h3 class="sec-title">01. 어휘의 뿌리 찾기</h3>'
+      + '<button type="button" class="btn small" id="toggleAllRoot">전체 모범 뜻 보기</button></div>'
+      + '<p class="sec-sub">두 단어의 뜻을 생각하고, 공통 한자가 나타내는 의미를 자신의 말로 써 보세요.</p>';
+    var showAllRoots = false;
+    dObj.chars.split('').forEach(function(ch) {
+      var r = DATA.roots[ch];
+      var row = document.createElement('div');
+      row.className = 'root-row';
+      row.innerHTML = '<div class="root-top">'
+        + '<div class="root-ch">' + esc(ch) + '</div>'
+        + '<div class="root-words">'
+        + '<div class="w-pair">1. ' + esc(r[0]) + '</div>'
+        + '<div class="w-pair" style="margin-top:2px;">2. ' + esc(r[1]) + '</div></div></div>';
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'root-in';
+      inp.placeholder = '공통 의미 또는 뜻의 연결을 적어 보세요';
+      inp.value = ans['r_' + ch] || '';
+      inp.addEventListener('input', function(){ ans['r_' + ch] = inp.value; persist(); });
+      var ab = document.createElement('div');
+      ab.className = 'ans-box hidden';
+      ab.textContent = (DATA.hmap[ch] || '') + ' · ' + r[2];
+      row.appendChild(inp);
+      row.appendChild(ab);
+      c1.appendChild(row);
+    });
+    c1.querySelector('#toggleAllRoot').addEventListener('click', function() {
+      showAllRoots = !showAllRoots;
+      c1.querySelectorAll('.ans-box').forEach(function(el){ el.classList.toggle('hidden', !showAllRoots); });
+      c1.querySelector('#toggleAllRoot').textContent = showAllRoots ? '모범 뜻 가리기' : '전체 모범 뜻 보기';
+    });
+    root.appendChild(c1);
+
+    // 02. 문맥에 알맞은 어휘 고르기
+    var c2 = document.createElement('div');
+    c2.className = 'card';
+    c2.innerHTML = '<h3 class="sec-title">02. 문맥에 알맞은 어휘 고르기</h3>'
+      + '<p class="sec-sub">보기에서 문맥에 가장 알맞은 낱말을 눌러 빈칸을 채워 보세요.</p>'
+      + '<div class="choices-box">보기 | ' + dObj.step2.choices.map(esc).join(' / ') + '</div>';
+    dObj.step2.qs.forEach(function(q, qi) {
+      var qiBox = document.createElement('div');
+      qiBox.className = 'q-item';
+      qiBox.innerHTML = '<div class="q-txt">' + (qi+1) + '. ' + esc(q[0]) + '</div>';
+      var row = document.createElement('div');
+      row.className = 'opt-row';
+      dObj.step2.choices.forEach(function(opt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        var saved = ans['s2_' + qi];
+        if (saved === opt) {
+          b.classList.add(opt === q[1] ? 'ok' : 'no');
+        }
+        b.addEventListener('click', function() {
+          ans['s2_' + qi] = opt;
+          persist();
+          render();
+        });
+        row.appendChild(b);
+      });
+      qiBox.appendChild(row);
+      c2.appendChild(qiBox);
+    });
+    root.appendChild(c2);
+
+    // 03. 낯선 어휘 추론 & 나만의 어휘 · 한자 자전 검색
+    var c3 = document.createElement('div');
+    c3.className = 'card';
+    c3.innerHTML = '<h3 class="sec-title">03. 어휘의 뜻 알기 · 새 어휘 떠올리기 & 자전 검색</h3>'
+      + '<p class="sec-sub">① ' + esc(dObj.step3.word) + '의 뜻을 두 한자의 의미를 연결해 추론해 보세요. (' + esc(dObj.step3.hint) + ')</p>';
+    var s3In = document.createElement('input');
+    s3In.type = 'text';
+    s3In.className = 'root-in';
+    s3In.style.marginTop = '0';
+    s3In.placeholder = '두 한자의 뜻을 합쳐 내 말로 적어 보세요';
+    s3In.value = ans.s3 || '';
+    s3In.addEventListener('input', function(){ ans.s3 = s3In.value; persist(); });
+    var s3Btn = document.createElement('button');
+    s3Btn.type = 'button';
+    s3Btn.className = 'btn small';
+    s3Btn.style.marginTop = '8px';
+    s3Btn.textContent = '추론 해설 보기';
+    var s3Ans = document.createElement('div');
+    s3Ans.className = 'ans-box hidden';
+    s3Ans.textContent = dObj.step3.ans;
+    s3Btn.addEventListener('click', function(){ s3Ans.classList.toggle('hidden'); });
+    c3.appendChild(s3In);
+    c3.appendChild(s3Btn);
+    c3.appendChild(s3Ans);
+
+    // ② 새로 생각해서 말해보기 + 한자 자전 검색
+    var sub3 = document.createElement('div');
+    sub3.style.marginTop = '14px';
+    sub3.style.paddingTop = '12px';
+    sub3.style.borderTop = '1px dashed var(--line)';
+    sub3.innerHTML = '<div class="q-txt">② 오늘 배운 한자가 들어간 새로운 어휘를 하나 떠올려 보고, 뜻을 말로 설명해 보세요.</div>';
+
+    var myWordIn = document.createElement('input');
+    myWordIn.type = 'text';
+    myWordIn.className = 'root-in';
+    myWordIn.style.marginTop = '4px';
+    myWordIn.placeholder = '내가 떠올린 어휘 (예: 독서실, 국어사전...)';
+    myWordIn.value = ans.s3_myword || '';
+
+    var myMeanIn = document.createElement('input');
+    myMeanIn.type = 'text';
+    myMeanIn.className = 'root-in';
+    myMeanIn.placeholder = '내가 생각한 뜻 적어보기';
+    myMeanIn.value = ans.s3_mymean || '';
+    myMeanIn.addEventListener('input', function(){ ans.s3_mymean = myMeanIn.value; persist(); });
+
+    var dictRow = document.createElement('div');
+    dictRow.style.display = 'flex';
+    dictRow.style.flexWrap = 'wrap';
+    dictRow.style.gap = '6px';
+    dictRow.style.marginTop = '8px';
+
+    var naverLink = document.createElement('a');
+    naverLink.className = 'btn small primary';
+    naverLink.style.textDecoration = 'none';
+    naverLink.textContent = '📖 한자 자전(네이버)에서 직접 확인하기';
+    function syncDictHref() {
+      var q = (myWordIn.value.trim() || dObj.chars[0]);
+      naverLink.href = 'https://hanja.dict.naver.com/#/search?query=' + encodeURIComponent(q);
+    }
+    syncDictHref();
+    myWordIn.addEventListener('input', function(){
+      ans.s3_myword = myWordIn.value;
+      syncDictHref();
+      persist();
+    });
+
+    var innerDictBtn = document.createElement('button');
+    innerDictBtn.type = 'button';
+    innerDictBtn.className = 'btn small';
+    innerDictBtn.textContent = '앱 내 300자 자전으로 찾기';
+    innerDictBtn.addEventListener('click', function(){
+      state.activeTab = 'notes';
+      persist();
+      render();
+    });
+
+    dictRow.appendChild(naverLink);
+    dictRow.appendChild(innerDictBtn);
+    sub3.appendChild(myWordIn);
+    sub3.appendChild(myMeanIn);
+    sub3.appendChild(dictRow);
+    c3.appendChild(sub3);
+    root.appendChild(c3);
+
+    // 04. 교과 개념을 내 언어로 설명하기
+    var c4 = document.createElement('div');
+    c4.className = 'card';
+    c4.innerHTML = '<h3 class="sec-title">04. 교과 개념을 내 언어로 설명하기</h3>'
+      + '<p class="sec-sub">' + esc(dObj.step4.q) + '</p>';
+    var s4In = document.createElement('textarea');
+    s4In.className = 'essay-in';
+    s4In.placeholder = '근거나 예시를 들어 내 언어로 설명해 보세요';
+    s4In.value = ans.s4 || '';
+    s4In.addEventListener('input', function(){ ans.s4 = s4In.value; persist(); });
+    var s4Btn = document.createElement('button');
+    s4Btn.type = 'button';
+    s4Btn.className = 'btn small';
+    s4Btn.style.marginTop = '8px';
+    s4Btn.textContent = '예시 설명 보기';
+    var s4Ans = document.createElement('div');
+    s4Ans.className = 'ans-box hidden';
+    s4Ans.textContent = dObj.step4.ans;
+    s4Btn.addEventListener('click', function(){ s4Ans.classList.toggle('hidden'); });
+    c4.appendChild(s4In);
+    c4.appendChild(s4Btn);
+    c4.appendChild(s4Ans);
+    root.appendChild(c4);
+
+    // 05. 영어 어휘 확장
+    var c5 = document.createElement('div');
+    c5.className = 'card';
+    c5.innerHTML = '<h3 class="sec-title">05. 영어 어휘 확장</h3>'
+      + '<p class="sec-sub">한자어의 의미를 먼저 떠올리고 가장 알맞은 영어 표현을 고르세요.</p>';
+    dObj.step5.forEach(function(item, qi) {
+      var qiBox = document.createElement('div');
+      qiBox.className = 'q-item';
+      qiBox.innerHTML = '<div class="q-txt">' + (qi+1) + '. ' + esc(item[0]) + '</div>';
+      var row = document.createElement('div');
+      row.className = 'opt-row';
+      item[1].forEach(function(eng, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = (oi+1) + ') ' + eng;
+        if (ans['s5_' + qi] === oi) {
+          b.classList.add(oi === item[2] ? 'ok' : 'no');
+        }
+        b.addEventListener('click', function() {
+          ans['s5_' + qi] = oi;
+          persist();
+          render();
+        });
+        row.appendChild(b);
+      });
+      qiBox.appendChild(row);
+      c5.appendChild(qiBox);
+    });
+    root.appendChild(c5);
+
+    // 자기 점검 + 완료 버튼
+    var cEnd = document.createElement('div');
+    cEnd.className = 'card';
+    cEnd.innerHTML = '<h3 class="sec-title">오늘의 자기 점검</h3>';
+    var cl = document.createElement('div');
+    cl.className = 'check-list';
+    ['뜻을 연결했다','문맥을 이해했다','근거를 들어 설명했다'].forEach(function(label, idx) {
+      var lbl = document.createElement('label');
+      lbl.className = 'chk-lbl';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!chk['c' + idx];
+      cb.addEventListener('change', function(){ chk['c' + idx] = cb.checked; persist(); });
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(label));
+      cl.appendChild(lbl);
+    });
+    var doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'btn ' + (state.doneDays[dObj.day] ? 'green' : 'primary');
+    doneBtn.style.width = '100%';
+    doneBtn.textContent = state.doneDays[dObj.day] ? '✅ DAY ' + String(dObj.day).padStart(2,'0') + ' 학습 완료! (다시 누르면 해제)' : 'DAY ' + String(dObj.day).padStart(2,'0') + ' 완료 체크하기';
+    doneBtn.addEventListener('click', function() {
+      state.doneDays[dObj.day] = !state.doneDays[dObj.day];
+      persist();
+      render();
+    });
+    cEnd.appendChild(cl);
+    cEnd.appendChild(doneBtn);
+    root.appendChild(cEnd);
+  }
+
+  function renderReviewDay(root, dObj, ans, chk) {
+    // 1) 주차 한자 훈음 복습
+    var c1 = document.createElement('div');
+    c1.className = 'card';
+    c1.innerHTML = '<h3 class="sec-title">' + dObj.week + '주차 한자 총복습 (' + dObj.chars.length + '자)</h3>'
+      + '<p class="sec-sub">한자를 누르면 훈음이 열려요. 가리고 스스로 테스트해 보세요!</p>';
+    var box = document.createElement('div');
+    box.style.display = 'flex';
+    box.style.flexWrap = 'wrap';
+    box.style.gap = '6px';
+    dObj.chars.split('').forEach(function(ch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn';
+      b.innerHTML = '<b style="font-size:18px;font-family:\"Noto Serif KR\",serif;">' + esc(ch) + '</b> <span class="muted hidden"> ' + esc(DATA.hmap[ch] || '') + '</span>';
+      b.addEventListener('click', function() {
+        b.querySelector('span').classList.toggle('hidden');
+      });
+      box.appendChild(b);
+    });
+    c1.appendChild(box);
+    root.appendChild(c1);
+
+    // 2) 교과 독해 및 서술형
+    var rd = dObj.reading;
+    var c2 = document.createElement('div');
+    c2.className = 'card';
+    c2.innerHTML = '<h3 class="sec-title">' + esc(rd.title) + '</h3>'
+      + '<div style="background:#F9FAFB;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;margin:8px 0 12px;">' + rd.passage + '</div>';
+    rd.qs.forEach(function(q, qi) {
+      var qb = document.createElement('div');
+      qb.className = 'q-item';
+      qb.innerHTML = '<div class="q-txt">' + (qi+1) + '. ' + esc(q[0]) + '</div>';
+      var row = document.createElement('div');
+      row.className = 'opt-row';
+      q[1].forEach(function(opt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        if (ans['rq_' + qi] === opt) b.classList.add(opt === q[2] ? 'ok' : 'no');
+        b.addEventListener('click', function(){ ans['rq_' + qi] = opt; persist(); render(); });
+        row.appendChild(b);
+      });
+      qb.appendChild(row);
+      c2.appendChild(qb);
+    });
+
+    var eb = document.createElement('div');
+    eb.style.marginTop = '12px';
+    eb.innerHTML = '<div class="q-txt">서술형. ' + esc(rd.essay.q) + '</div>';
+    var ta = document.createElement('textarea');
+    ta.className = 'essay-in';
+    ta.value = ans.re || '';
+    ta.addEventListener('input', function(){ ans.re = ta.value; persist(); });
+    var ebtn = document.createElement('button');
+    ebtn.type = 'button';
+    ebtn.className = 'btn small';
+    ebtn.style.marginTop = '8px';
+    ebtn.textContent = '예시 답안 보기';
+    var eans = document.createElement('div');
+    eans.className = 'ans-box hidden';
+    eans.textContent = rd.essay.ans;
+    ebtn.addEventListener('click', function(){ eans.classList.toggle('hidden'); });
+    eb.appendChild(ta);
+    eb.appendChild(ebtn);
+    eb.appendChild(eans);
+    c2.appendChild(eb);
+    root.appendChild(c2);
+
+    var cEnd = document.createElement('div');
+    cEnd.className = 'card';
+    var doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'btn ' + (state.doneDays[dObj.day] ? 'green' : 'primary');
+    doneBtn.style.width = '100%';
+    doneBtn.textContent = state.doneDays[dObj.day] ? '✅ ' + dObj.week + '주차 누적 복습 완료!' : dObj.week + '주차 누적 복습 완료 체크하기';
+    doneBtn.addEventListener('click', function(){ state.doneDays[dObj.day] = !state.doneDays[dObj.day]; persist(); render(); });
+    cEnd.appendChild(doneBtn);
+    root.appendChild(cEnd);
+  }
+
+  function renderPlan() {
+    var root = document.getElementById('tabPlan');
+    root.innerHTML = '';
+    for (var w = 1; w <= 4; w++) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<h3 class="sec-title">' + w + '주차 진도표</h3><p class="sec-sub">날짜를 누르면 해당 DAY 학습으로 바로 이동해요.</p>';
+      var grid = document.createElement('div');
+      grid.className = 'week-grid';
+      DATA.days.filter(function(d){ return d.week === w; }).forEach(function(d) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'day-chip'
+          + (d.type === 'review' ? ' review' : '')
+          + (state.doneDays[d.day] ? ' done' : '')
+          + (state.activeDay === d.day ? ' active' : '');
+        chip.innerHTML = '<div class="d-num">DAY ' + String(d.day).padStart(2,'0') + (state.doneDays[d.day] ? ' ✓' : '') + '</div>'
+          + '<div class="d-sub">' + esc(d.type === 'review' ? '누적 복습' : d.chars) + '</div>';
+        chip.addEventListener('click', function() {
+          state.activeDay = d.day;
+          state.activeTab = 'study';
+          persist();
+          render();
+        });
+        grid.appendChild(chip);
+      });
+      card.appendChild(grid);
+      root.appendChild(card);
+    }
+  }
+
+  function renderNotes() {
+    var root = document.getElementById('tabNotes');
+    root.innerHTML = '';
+
+    // 1. 150자 전수표 검색
+    var c1 = document.createElement('div');
+    c1.className = 'card';
+    c1.innerHTML = '<h3 class="sec-title">5급 + 준4급 300자 전수표</h3>';
+    var qIn = document.createElement('input');
+    qIn.type = 'text';
+    qIn.className = 'root-in';
+    qIn.placeholder = '한자, 훈, 음으로 검색 (예: 노래, 가, 歌)';
+    var listBox = document.createElement('div');
+    listBox.style.marginTop = '10px';
+    function drawList(q) {
+      listBox.innerHTML = '';
+      DATA.hanjaList.filter(function(x) {
+        return !q || x.char.indexOf(q) >= 0 || x.huneum.indexOf(q) >= 0;
+      }).forEach(function(x) {
+        var sp = document.createElement('span');
+        sp.className = 'note-pill';
+        sp.innerHTML = '<b>' + esc(x.char) + '</b>' + esc(x.huneum);
+        listBox.appendChild(sp);
+      });
+    }
+    qIn.addEventListener('input', function(){ drawList(qIn.value.trim()); });
+    drawList('');
+    c1.appendChild(qIn);
+    c1.appendChild(listBox);
+    root.appendChild(c1);
+
+    // 2. 자음별 5권 암기 묶음 (구성안 기준)
+    var c2 = document.createElement('div');
+    c2.className = 'card';
+    c2.innerHTML = '<h3 class="sec-title">자음별 5권 암기 묶음 (구성안 기준)</h3><p class="sec-sub">1권(ㄱ) · 2권(ㄴ~ㅂ) · 3권(ㅅ) · 4권(ㅇ) · 5권(ㅈ~ㅎ) 순서로 150자를 묶어 볼 수 있어요.</p>';
+    Object.keys(DATA.vols).forEach(function(vName) {
+      var box = document.createElement('div');
+      box.style.marginBottom = '10px';
+      box.innerHTML = '<div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:4px;">' + esc(vName) + ' · ' + DATA.vols[vName].length + '자</div>';
+      DATA.vols[vName].forEach(function(x) {
+        var sp = document.createElement('span');
+        sp.className = 'note-pill';
+        sp.innerHTML = '<b>' + esc(x.char) + '</b>' + esc(x.huneum);
+        box.appendChild(sp);
+      });
+      c2.appendChild(box);
+    });
+    root.appendChild(c2);
+
+    // 3. 준4급 주요 반의어·짝 한자
+    var c3 = document.createElement('div');
+    c3.className = 'card';
+    c3.innerHTML = '<h3 class="sec-title">준4급 주요 반의어 & 짝 한자</h3>'
+      + '<p class="sec-sub"><b>반의어:</b> 買↔賣(사고 팔기), 貴↔賤(귀함·천함), 始↔終(처음·끝), 吉↔凶(길함·흉함), 溫↔冷(따뜻·차가움), 輕↔重(가벼움·무거움), 勝↔敗(이기고 짐), 實↔虛(참·헛됨), 曲↔直(굽음·곧음), 苦↔樂(괴로움·즐거움)</p>'
+      + '<p class="sec-sub" style="margin-bottom:0;"><b>함께 외우는 짝:</b> 思≈考(생각), 敬≈禮(공경과 예의), 決≈定(결정), 習≈練(익히고 연습), 醫≈藥(의원과 약), 風≈雲(바람과 구름), 畫≈圖(그림)</p>';
+    root.appendChild(c3);
+  }
+
+  function render() {
+    updateProgress();
+    document.querySelectorAll('.nav-tab').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.tab === state.activeTab);
+    });
+    document.getElementById('tabStudy').classList.toggle('hidden', state.activeTab !== 'study');
+    document.getElementById('tabPlan').classList.toggle('hidden', state.activeTab !== 'plan');
+    document.getElementById('tabNotes').classList.toggle('hidden', state.activeTab !== 'notes');
+    if (state.activeTab === 'study') renderStudy();
+    else if (state.activeTab === 'plan') renderPlan();
+    else renderNotes();
+  }
+
+
+  var PW_EXPECTED = 'Book264';
+  var PW_KEY = 'hanja4j_pw_ok_v1';
+  var lockScreen = document.getElementById('lockScreen');
+  var appWrap = document.getElementById('appWrap');
+  var pwInput = document.getElementById('pwInput');
+  var pwErr = document.getElementById('pwErr');
+  var pwBtn = document.getElementById('pwBtn');
+  var relockBtn = document.getElementById('relockBtn');
+
+  function checkGate() {
+    var ok = false;
+    try { ok = localStorage.getItem(PW_KEY) === PW_EXPECTED; } catch(e) {}
+    lockScreen.classList.toggle('hidden', ok);
+    appWrap.classList.toggle('hidden', !ok);
+  }
+  function tryUnlock() {
+    if ((pwInput.value || '').trim() === PW_EXPECTED) {
+      try { localStorage.setItem(PW_KEY, PW_EXPECTED); } catch(e) {}
+      pwErr.classList.add('hidden');
+      pwInput.value = '';
+      checkGate();
+    } else {
+      pwErr.classList.remove('hidden');
+    }
+  }
+  pwBtn.addEventListener('click', tryUnlock);
+  pwInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') tryUnlock(); });
+  relockBtn.addEventListener('click', function() {
+    try { localStorage.removeItem(PW_KEY); } catch(e) {}
+    checkGate();
+  });
+  checkGate();
+
+  render();
+})();
+</script>
+</body>
+</html>
