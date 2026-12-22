@@ -397,6 +397,10 @@ html, body {
   transition: transform 120ms ease-out, background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 .chk-btn:active { transform: scale(.9); }
+.chk-btn:focus-visible, .icon-btn:focus-visible, .btn:focus-visible, .chip:focus-visible, .seg button:focus-visible {
+  outline: 2px solid var(--sub, var(--key));
+  outline-offset: 2px;
+}
 .chk-btn .glyph { width: 20px; height: 20px; }
 .chk-btn.on {
   background: var(--key);
@@ -475,6 +479,7 @@ html, body {
 .add-row input {
   flex: 1;
   min-width: 0;
+  background: var(--fill);
 }
 .add-row .btn {
   flex-shrink: 0;
