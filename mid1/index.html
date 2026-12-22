@@ -20,6 +20,8 @@
   --amber-bg: rgba(197, 118, 0, .12);
   --green: #15803D;
   --green-bg: rgba(21, 128, 61, .11);
+  --blue: #2563EB;
+  --blue-bg: rgba(37, 99, 235, .10);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -37,6 +39,8 @@
     --amber-bg: rgba(255, 176, 32, .15);
     --green: #4ADE80;
     --green-bg: rgba(74, 222, 128, .15);
+    --blue: #60A5FA;
+    --blue-bg: rgba(96, 165, 250, .15);
   }
 }
 * { box-sizing: border-box; }
@@ -75,13 +79,14 @@ html, body {
 }
 .seg button {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: transparent;
   color: var(--quiet);
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
-  padding: 9px 16px;
+  font-weight: 700;
+  padding: 9px 14px;
   min-height: 44px;
   border-radius: 999px;
   cursor: pointer;
@@ -102,12 +107,13 @@ html, body {
 }
 .icon-btn {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: transparent;
-  color: var(--text);
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
+  color: var(--quiet);
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -118,7 +124,7 @@ html, body {
 .icon-btn:active { transform: scale(.94); background: var(--fill); }
 .date-label {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0 6px;
   min-width: 112px;
   text-align: center;
@@ -134,12 +140,45 @@ html, body {
   padding: 18px;
 }
 .hero {
-  background: #14181F url(_platform/backdrops/j6.jpg) center / cover;
+  background: linear-gradient(135deg, #171D29 0%, #243049 100%);
   color: #FFFFFF;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  position: relative;
+  transition: background 400ms ease-out;
+}
+.hero.all-done {
+  background: linear-gradient(135deg, #F59E0B 0%, #F97316 52%, #FB7185 100%);
+}
+.hero > *:not(.confetti) { position: relative; z-index: 1; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.confetti span {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+}
+.hero.all-done .confetti span { animation: confetti-fall 2s ease-in both; }
+.confetti span:nth-child(1) { left: 4%; background: #FEF08A; animation-delay: .05s; }
+.confetti span:nth-child(2) { left: 13%; background: #FFFFFF; animation-delay: .35s; width: 10px; height: 10px; border-radius: 50%; }
+.confetti span:nth-child(3) { left: 22%; background: #FBCFE8; animation-delay: .15s; }
+.confetti span:nth-child(4) { left: 31%; background: #FDE68A; animation-delay: .5s; }
+.confetti span:nth-child(5) { left: 41%; background: #FFFFFF; animation-delay: .08s; width: 10px; height: 10px; border-radius: 50%; }
+.confetti span:nth-child(6) { left: 50%; background: #BBF7D0; animation-delay: .4s; }
+.confetti span:nth-child(7) { left: 59%; background: #FDE68A; animation-delay: .12s; }
+.confetti span:nth-child(8) { left: 68%; background: #FFFFFF; animation-delay: .55s; width: 10px; height: 10px; border-radius: 50%; }
+.confetti span:nth-child(9) { left: 77%; background: #FBCFE8; animation-delay: .22s; }
+.confetti span:nth-child(10) { left: 86%; background: #FEF08A; animation-delay: .45s; }
+.confetti span:nth-child(11) { left: 93%; background: #BBF7D0; animation-delay: .1s; }
+.confetti span:nth-child(12) { left: 36%; background: #FFFFFF; animation-delay: .65s; width: 10px; height: 10px; border-radius: 50%; }
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(230px) rotate(340deg); opacity: 0; }
 }
 .hero-top {
   display: flex;
@@ -150,36 +189,59 @@ html, body {
 .hero-title {
   font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, .78);
+  color: rgba(255, 255, 255, .82);
 }
 .hero-figure {
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   margin-top: 4px;
 }
 .hero-figure span {
   font-size: 20px;
   font-weight: 500;
-  color: rgba(255, 255, 255, .72);
+  color: rgba(255, 255, 255, .76);
   margin-left: 4px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .24);
+  color: #FFFFFF;
+  white-space: nowrap;
 }
 .hero-sub {
   font-size: 13px;
-  color: rgba(255, 255, 255, .82);
+  font-weight: 600;
+  color: rgba(255, 255, 255, .88);
+  line-height: 1.5;
 }
 .bar-track {
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .22);
   overflow: hidden;
 }
 .bar-fill {
   height: 100%;
   border-radius: 999px;
   background: #FFFFFF;
-  transition: width 200ms ease-out;
+  transition: width 220ms ease-out;
+}
+.notice {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .section-head {
   display: flex;
@@ -196,6 +258,7 @@ html, body {
 }
 .btn {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: var(--fill);
   color: var(--text);
@@ -218,8 +281,8 @@ html, body {
   color: var(--on-key);
 }
 .btn.small {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 40px;
+  padding: 7px 12px;
   font-size: 13px;
 }
 .btn.danger {
@@ -229,92 +292,216 @@ html, body {
 .btn:disabled {
   opacity: .45;
   cursor: not-allowed;
+  transform: none;
 }
 .task-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
-.task-card {
-  background: var(--card);
-  border-radius: 20px;
-  padding: 16px 18px;
+.subject {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.task-row {
+.subject-math { --sub: #2563EB; --sub-bg: rgba(37, 99, 235, .10); }
+.subject-eng { --sub: #0E9F6E; --sub-bg: rgba(14, 159, 110, .11); }
+.subject-read { --sub: #D97706; --sub-bg: rgba(217, 119, 6, .12); }
+@media (prefers-color-scheme: dark) {
+  .subject-math { --sub: #60A5FA; --sub-bg: rgba(96, 165, 250, .15); }
+  .subject-eng { --sub: #34D399; --sub-bg: rgba(52, 211, 153, .15); }
+  .subject-read { --sub: #FBBF24; --sub-bg: rgba(251, 191, 36, .15); }
+}
+.subject-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
+  justify-content: space-between;
+  gap: 10px;
 }
-.task-pic {
+.subject-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.subject-num {
   width: 34px;
   height: 34px;
+  border-radius: 11px;
+  background: var(--sub-bg);
+  color: var(--sub);
+  font-weight: 800;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  object-fit: contain;
 }
-.chk {
+.subject-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sub-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.sub-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sub);
+  transition: width 220ms ease-out;
+}
+.todo-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 6px 6px 6px 12px;
+  transition: background 150ms ease-out;
+}
+.todo-item.done {
+  background: var(--sub-bg);
+}
+.todo-item.flash {
+  animation: flash-ring 900ms ease-out;
+}
+@keyframes flash-ring {
+  0% { box-shadow: 0 0 0 3px var(--sub); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+.chk-btn {
   appearance: none;
-  width: 26px;
-  height: 26px;
-  min-width: 26px;
-  border-radius: 8px;
-  border: 1.5px solid var(--quiet);
+  -webkit-appearance: none;
+  border: 2px solid var(--quiet);
   background: transparent;
+  color: transparent;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  position: relative;
-  transition: transform 120ms ease-out, background 150ms ease-out, border-color 150ms ease-out;
+  transition: transform 120ms ease-out, background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
-.chk:active { transform: scale(.93); }
-.chk:checked {
+.chk-btn:active { transform: scale(.9); }
+.chk-btn .glyph { width: 20px; height: 20px; }
+.chk-btn.on {
   background: var(--key);
   border-color: var(--key);
+  color: var(--on-key);
 }
-.chk:checked::after {
-  content: "";
-  width: 6px;
-  height: 11px;
-  border-right: 2.2px solid var(--on-key);
-  border-bottom: 2.2px solid var(--on-key);
-  transform: rotate(40deg) translate(-1px, -1px);
-}
-.task-main {
+.todo-text {
   flex: 1;
   min-width: 0;
-  cursor: pointer;
-}
-.task-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  line-height: 1.35;
+  padding: 9px 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.task-name.done {
+.todo-item.done .todo-text {
   text-decoration: line-through;
   color: var(--quiet);
 }
-.task-meta {
+.todo-empty {
   font-size: 13px;
   color: var(--quiet);
-  margin-top: 2px;
+  padding: 4px 2px;
+}
+.todo-edit-row {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.todo-edit-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px dashed var(--sub);
+  background: transparent;
+  color: var(--sub);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 13px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 120ms ease-out, background 150ms ease-out;
+}
+.chip:active { transform: scale(.96); }
+.chip.added {
+  border: 1.5px solid transparent;
+  background: var(--sub-bg);
+  color: var(--sub);
+  cursor: default;
+  opacity: .85;
+}
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+.add-row input {
+  flex: 1;
+  min-width: 0;
+}
+.add-row .btn {
+  flex-shrink: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.helper-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.helper-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  font-weight: 600;
-  padding: 3px 9px;
+  font-weight: 700;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--fill);
   color: var(--quiet);
+  white-space: nowrap;
 }
 .tag.green { background: var(--green-bg); color: var(--green); }
 .tag.amber { background: var(--amber-bg); color: var(--amber); }
@@ -335,6 +522,7 @@ html, body {
 }
 input[type="text"], textarea {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: var(--card);
   color: var(--text);
@@ -352,29 +540,6 @@ input:focus, textarea:focus {
 textarea {
   min-height: 90px;
   resize: vertical;
-}
-.sub-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.sub-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  background: var(--card);
-  padding: 6px 10px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-.sub-item span {
-  flex: 1;
-  font-size: 14px;
-}
-.sub-item span.done {
-  text-decoration: line-through;
-  color: var(--quiet);
 }
 .steps {
   display: flex;
@@ -486,19 +651,87 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 8px 0;
   font-size: 14px;
 }
-.muted { color: var(--quiet); font-size: 13px; }
+.detail-subject {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.detail-subject-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--quiet);
+}
+.detail-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.detail-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+}
+.detail-pill.done {
+  background: var(--green-bg);
+  color: var(--green);
+  text-decoration: line-through;
+}
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.day-date {
+  font-size: 15px;
+  font-weight: 800;
+}
+.muted { color: var(--quiet); font-size: 13px; line-height: 1.5; }
 .hidden { display: none !important; }
-</style>
+
+@media (max-width: 430px) {
+  .seg button { padding: 9px 11px; font-size: 13px; }
+  .date-label { min-width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.all-done .confetti span { animation: none; display: none; }
+  .todo-item.flash { animation: none; }
+}
+</style></style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <div class="wrap">
   <div class="topbar">
     <div class="seg" role="tablist" aria-label="화면 선택">
-      <button type="button" data-tab="kid">중1 오늘 루틴</button>
-      <button type="button" data-tab="parent">엄마 확인 · 단어 입력</button>
+      <button type="button" data-tab="todo">오늘 루틴</button>
+      <button type="button" data-tab="vocab">영단어</button>
+      <button type="button" data-tab="parent">엄마 확인</button>
     </div>
     <div class="date-nav">
       <button type="button" class="icon-btn" id="prevDay" aria-label="이전 날">
@@ -511,39 +744,37 @@ textarea {
     </div>
   </div>
 
-  <div id="kidView">
-    <div class="card hero">
+  <div id="todoView">
+    <div class="card hero" id="heroCard">
+      <div class="confetti" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="hero-top">
         <div>
-          <div class="hero-title">중1 오늘의 루틴</div>
+          <div class="hero-title" id="heroTitle">중1 오늘의 루틴</div>
           <div class="hero-figure" id="heroFigure"></div>
         </div>
-        <button type="button" class="btn small" id="addTaskBtn" style="background:rgba(255,255,255,.18);color:#fff;">
-          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-          할 일 추가
-        </button>
+        <div class="hero-badge hidden" id="heroBadge">🎉 오늘 완성!</div>
       </div>
       <div class="bar-track"><div class="bar-fill" id="heroBar"></div></div>
       <div class="hero-sub" id="heroSub"></div>
     </div>
 
-    <div id="addTaskPanel" class="card hidden" style="margin-top:12px;">
-      <div class="section-head">
-        <h2 class="section-title">할 일 추가하기</h2>
-        <button type="button" class="icon-btn" id="closeAddBtn" aria-label="닫기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
-      </div>
-      <div class="field-row">
-        <input type="text" id="newTaskTitle" placeholder="과목이나 할 일 (예: 사회 프린트)">
-        <input type="text" id="newTaskGoal" placeholder="오늘 분량/목표 (예: 2쪽 풀기)">
-        <button type="button" class="btn primary" id="saveNewTaskBtn" style="width:100%;">추가</button>
-      </div>
-    </div>
+    <div id="starterNote" class="notice hidden" style="margin-top:12px;"></div>
 
-    <div class="task-list" id="taskList" style="margin-top:12px;"></div>
+    <div class="task-list" id="subjectList" style="margin-top:12px;"></div>
+
+    <div class="card helper-card" id="helperCard" style="margin-top:12px;">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2 class="section-title">목록 도우미</h2>
+      </div>
+      <div class="helper-row">
+        <button type="button" class="btn small" id="loadPrevBtn"></button>
+        <button type="button" class="btn small" id="fillExampleBtn">✨ 예시 목록 채우기</button>
+      </div>
+      <div class="muted" id="helperHint"></div>
+    </div>
   </div>
 
+  <div id="vocabView" class="hidden"></div>
   <div id="parentView" class="hidden"></div>
 </div>
 
@@ -563,7 +794,8 @@ textarea {
     var p = iso.split('-').map(Number);
     var d = new Date(p[0], p[1] - 1, p[2]);
     var days = ['일', '월', '화', '수', '목', '금', '토'];
-    return (iso === localToday() ? '오늘 · ' : '') + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + days[d.getDay()] + ')';
+    var prefix = iso === localToday() ? '오늘 · ' : (iso === shiftDate(localToday(), -1) ? '어제 · ' : '');
+    return prefix + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + days[d.getDay()] + ')';
   }
 
   var DAY33_WORDS = [
@@ -630,39 +862,18 @@ textarea {
     EX_MAP[norm] = { en: pair[2], ko: pair[3] };
   });
 
-  var DEFAULTS = [
-    {
-      id: 'academy', kind: 'academy', title: '릴리잉글리쉬 학원숙제', goal: '숙제 8개 빠짐없이 체크하기', pic: 'checklist-clipboard', done: false,
-      subs: [
-        { text: 'LC 244 - 253p. Dictation', done: false },
-        { text: 'LC 17회', done: false },
-        { text: '영작 150p.', done: false },
-        { text: 'LC 11회 258 ~ 269p.', done: false },
-        { text: '리더스 64-65p', done: true },
-        { text: '리더스 144 - 146p 해석', done: false },
-        { text: 'GR 152 - 159p.', done: false },
-        { text: '오답 & 클카필수! (영작·리더스·GR)', done: false }
-      ]
-    },
-    { id: 'vocab', kind: 'vocab', title: '영단어 (능률VOCA DAY 33)', goal: '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트', pic: 'notebook', done: false },
-    {
-      id: 'math', kind: 'math', title: '수학', goal: '디딤돌·교달·연산·수달·오답 체크 + 모르는 문제 생각 후 별표', pic: 'calculator', done: false,
-      subs: [
-        { text: '디딤돌', done: false },
-        { text: '교달', done: false },
-        { text: '연산', done: false },
-        { text: '수달', done: false },
-        { text: '오답', done: false }
-      ]
-    },
-    { id: 'reading', kind: 'reading', title: '독서', goal: '30분 읽고 한 줄 기록 남기기', pic: 'open-book', done: false }
+  var SUBJECTS = [
+    { id: 'math', num: '1', name: '수학', cls: 'subject-math', chips: ['디딤돌', '구몬', '연산'], placeholder: '수학 할 일 직접 입력 (예: 교과서 p.42)' },
+    { id: 'eng', num: '2', name: '영어', cls: 'subject-eng', chips: ['Voca', 'Grammar', 'LC'], placeholder: '영어 할 일 직접 입력 (예: 워크북 p.14)' },
+    { id: 'read', num: '3', name: '독서', cls: 'subject-read', chips: ['세계사', '고전'], placeholder: '읽을 책이나 할 일 직접 입력 (예: 삼국유사)' }
   ];
+  var TODO_PREFIX = 'm1_todo_';
 
-  var activeTab = sessionStorage.getItem('m1_tab') || 'kid';
+  var activeTab = sessionStorage.getItem('m1_tab') || 'todo';
+  if (activeTab === 'kid') activeTab = 'todo';
+  if (['todo', 'vocab', 'parent'].indexOf(activeTab) === -1) activeTab = 'todo';
   var activeDate = sessionStorage.getItem('m1_date') || localToday();
-  var openTaskId = null;
-  var editingTaskId = null;
-  var mathTimers = {};
+  var editingItemId = null;
   var currentAudio = null;
   var repeatTimer = null;
   var isPlaying4x = false;
@@ -673,50 +884,145 @@ textarea {
       return r ? JSON.parse(r) : fb;
     } catch (e) { return fb; }
   }
-  function setJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-
-  function tKey(d) { return 'm1_tasks_' + d; }
-  function vKey(d) { return 'm1_vocab_' + d; }
-  function mKey(d) { return 'm1_math_' + d; }
-  function rKey(d) { return 'm1_read_' + d; }
-  var TPL_KEY = 'm1_tpl';
-
-  function loadTasks(d) {
-    var s = getJSON(tKey(d), null);
-    if (s) return s;
-    var tpl = getJSON(TPL_KEY, null) || DEFAULTS;
-    return tpl.map(function(t) {
-      return Object.assign({}, t, { done: false, subs: t.subs ? t.subs.map(function(x){ return { text: x.text, done: !!x.done }; }) : undefined });
-    });
+  function setJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
   }
-  function saveTasks(d, tasks) { setJSON(tKey(d), tasks); }
-  function saveTpl(tasks) {
-    setJSON(TPL_KEY, tasks.map(function(t) {
-      return Object.assign({}, t, { done: false, subs: t.subs ? t.subs.map(function(x){ return { text: x.text, done: false }; }) : undefined });
-    }));
+
+  function todoKey(d) { return TODO_PREFIX + d; }
+  function vKey(d) { return 'm1_vocab_' + d; }
+
+  function newItem(text) {
+    return { id: 'it_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7), text: text, done: false };
+  }
+  function emptyDayState() {
+    return { math: [], eng: [], read: [] };
+  }
+  function normalizeDay(raw) {
+    var s = emptyDayState();
+    if (!raw) return s;
+    SUBJECTS.forEach(function(sub) {
+      var list = raw[sub.id];
+      if (Array.isArray(list)) {
+        s[sub.id] = list.filter(function(it) { return it && typeof it.text === 'string'; }).map(function(it) {
+          return { id: it.id || newItem(it.text).id, text: it.text, done: !!it.done };
+        });
+      }
+    });
+    return s;
+  }
+  function starterDayState() {
+    var s = emptyDayState();
+    SUBJECTS.forEach(function(sub) {
+      s[sub.id] = sub.chips.map(function(chip) { return newItem(chip); });
+    });
+    return s;
+  }
+  function loadSavedDay(d) {
+    var raw = getJSON(todoKey(d), null);
+    return raw ? normalizeDay(raw) : null;
+  }
+  function saveDay(d, state) { setJSON(todoKey(d), state); }
+
+  // 오늘 아직 저장된 목록이 없으면 예시 목록을 편집 가능한 시작 목록으로 보여준다.
+  function loadKidDay(d) {
+    var saved = loadSavedDay(d);
+    if (saved) return { state: saved, seeded: false };
+    if (d === localToday()) return { state: starterDayState(), seeded: true };
+    return { state: emptyDayState(), seeded: false };
+  }
+
+  function dayCounts(state) {
+    var done = 0, total = 0, missed = [];
+    SUBJECTS.forEach(function(sub) {
+      (state[sub.id] || []).forEach(function(it) {
+        total += 1;
+        if (it.done) done += 1; else missed.push(it.text);
+      });
+    });
+    return { done: done, total: total, missed: missed };
+  }
+  function subjectStats(state, sub) {
+    var list = state[sub.id] || [];
+    var done = list.filter(function(it) { return it.done; }).length;
+    return { done: done, total: list.length };
+  }
+  function hasAnyItem(state) {
+    return SUBJECTS.some(function(sub) { return (state[sub.id] || []).length > 0; });
+  }
+  function savedTodoDates() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(TODO_PREFIX) === 0) {
+          var d = k.slice(TODO_PREFIX.length);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.push(d);
+        }
+      }
+    } catch (e) {}
+    return out.sort().reverse();
+  }
+  function findPrevDay(beforeDate) {
+    var d = beforeDate;
+    for (var i = 0; i < 31; i++) {
+      d = shiftDate(d, -1);
+      var st = loadSavedDay(d);
+      if (st && hasAnyItem(st)) return { date: d, state: st };
+    }
+    return null;
+  }
+  function shortDate(iso) {
+    var p = iso.split('-').map(Number);
+    return p[1] + '/' + p[2];
+  }
+  function sameText(a, b) {
+    return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  }
+  function countMissingExamples(state) {
+    var n = 0;
+    SUBJECTS.forEach(function(sub) {
+      var list = state[sub.id] || [];
+      sub.chips.forEach(function(chip) {
+        if (!list.some(function(it) { return sameText(it.text, chip); })) n += 1;
+      });
+    });
+    return n;
+  }
+  function commitDay(state, mutate) {
+    if (mutate) mutate(state);
+    saveDay(activeDate, state);
+    render();
+  }
+  function flashItem(id) {
+    var el = document.querySelector('.todo-item[data-id="' + id + '"]');
+    if (!el) return;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function() { el.classList.remove('flash'); }, 950);
   }
 
   function loadVocab(d) {
-    return getJSON(vKey(d), {
-      wordsText: DAY33_WORDS.map(function(x){ return x[0] + ' - ' + x[1]; }).join('\n'),
-      step: 1,
-      cardIdx: 0,
-      listenCounts: {},
-      writeCounts: {},
-      quizQueue: [],
-      quizIdx: 0,
-      quizShowMeaning: false,
-      wrongList: [],
-      firstWrongSnapshot: []
-    });
+    var v = getJSON(vKey(d), null);
+    if (!v) {
+      v = {
+        wordsText: DAY33_WORDS.map(function(x){ return x[0] + ' - ' + x[1]; }).join('\n'),
+        step: 1,
+        cardIdx: 0,
+        listenCounts: {},
+        writeCounts: {},
+        quizQueue: [],
+        quizIdx: 0,
+        quizShowMeaning: false,
+        wrongList: [],
+        firstWrongSnapshot: []
+      };
+    }
+    if (v.done === undefined) v.done = (v.step === 5);
+    return v;
   }
   function saveVocab(d, v) { setJSON(vKey(d), v); }
 
-  function loadMath(d) { return getJSON(mKey(d), { stars: [] }); }
-  function saveMath(d, m) { setJSON(mKey(d), m); }
-
-  function loadReading(d) { return getJSON(rKey(d), { book: '', pages: '', note: '' }); }
-  function saveReading(d, r) { setJSON(rKey(d), r); }
 
   function parseWords(text) {
     return text.split('\n').map(function(line) {
@@ -811,290 +1117,327 @@ textarea {
     });
     document.getElementById('dateLabel').textContent = formatDateLabel(activeDate);
 
-    var kidView = document.getElementById('kidView');
+    var todoView = document.getElementById('todoView');
+    var vocabView = document.getElementById('vocabView');
     var parentView = document.getElementById('parentView');
 
-    if (activeTab === 'parent') {
-      kidView.classList.add('hidden');
-      parentView.classList.remove('hidden');
-      renderParent();
-    } else {
-      parentView.classList.add('hidden');
-      kidView.classList.remove('hidden');
-      renderKid();
-    }
+    todoView.classList.toggle('hidden', activeTab !== 'todo');
+    vocabView.classList.toggle('hidden', activeTab !== 'vocab');
+    parentView.classList.toggle('hidden', activeTab !== 'parent');
+
+    if (activeTab === 'todo') renderTodo();
+    else if (activeTab === 'vocab') renderVocabView();
+    else renderParent();
   }
 
-  function renderKid() {
-    var tasks = loadTasks(activeDate);
-    var doneCount = tasks.filter(function(t){ return t.done; }).length;
-    var total = tasks.length;
-    var pct = total ? Math.round(doneCount / total * 100) : 0;
+  function renderTodo() {
+    var loaded = loadKidDay(activeDate);
+    var state = loaded.state;
+    var seeded = loaded.seeded;
+    var counts = dayCounts(state);
+    var pct = counts.total ? Math.round(counts.done / counts.total * 100) : 0;
+    var allDone = counts.total > 0 && counts.done === counts.total;
+    var isToday = activeDate === localToday();
 
-    document.getElementById('heroFigure').innerHTML = doneCount + ' <span>/ ' + total + ' 완료</span>';
+    document.getElementById('heroTitle').textContent = isToday ? '중1 오늘의 루틴' : '중1 ' + shortDate(activeDate) + ' 루틴';
+    document.getElementById('heroFigure').innerHTML = counts.done + ' <span>/ ' + counts.total + ' 완료</span>';
     document.getElementById('heroBar').style.width = pct + '%';
+    document.getElementById('heroCard').classList.toggle('all-done', allDone);
+    document.getElementById('heroBadge').classList.toggle('hidden', !allDone);
 
-    var rem = tasks.filter(function(t){ return !t.done; }).map(function(t){ return t.title; });
-    document.getElementById('heroSub').textContent = rem.length === 0
-      ? '오늘 할 일을 빠짐없이 다 끝냈어요!'
-      : '남은 할 일: ' + rem.join(' · ');
+    var subEl = document.getElementById('heroSub');
+    if (counts.total === 0) {
+      subEl.textContent = '아래 과목별 버튼으로 오늘의 할 일을 추가해 보세요.';
+    } else if (allDone) {
+      subEl.textContent = '오늘 루틴 완성! 스스로 끝까지 해냈어요. 정말 멋져요! 🎉';
+    } else {
+      subEl.textContent = '남은 할 일: ' + counts.missed.join(' · ');
+    }
 
-    var listEl = document.getElementById('taskList');
-    listEl.innerHTML = '';
+    var noteEl = document.getElementById('starterNote');
+    if (seeded) {
+      noteEl.textContent = '오늘의 예시 목록이에요. 체크하거나, 필요 없는 건 지우고 바꿔서 나만의 목록으로 만들어 보세요.';
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.classList.add('hidden');
+    }
 
-    tasks.forEach(function(task) {
-      var card = document.createElement('div');
-      card.className = 'task-card';
+    var wrap = document.getElementById('subjectList');
+    wrap.innerHTML = '';
+    SUBJECTS.forEach(function(sub) {
+      wrap.appendChild(renderSubjectCard(state, sub));
+    });
 
-      var row = document.createElement('div');
-      row.className = 'task-row';
+    var prev = findPrevDay(activeDate);
+    var prevBtn = document.getElementById('loadPrevBtn');
+    var hint = document.getElementById('helperHint');
+    if (prev) {
+      var yesterdayIso = shiftDate(activeDate, -1);
+      var label = prev.date === yesterdayIso ? ('어제(' + shortDate(prev.date) + ')') : shortDate(prev.date);
+      prevBtn.textContent = '↩ ' + label + ' 목록 불러오기';
+      prevBtn.classList.remove('hidden');
+      prevBtn.disabled = false;
+      hint.textContent = '예시 항목이 빠졌을 때 다시 채우거나, 이전 날 목록을 가져올 수 있어요.';
+    } else {
+      prevBtn.classList.add('hidden');
+      hint.textContent = '예시 목록에서 빠진 항목을 다시 채울 수 있어요.';
+    }
 
-      var chk = document.createElement('input');
-      chk.type = 'checkbox';
-      chk.className = 'chk';
-      chk.checked = !!task.done;
-      chk.addEventListener('change', function() {
-        if (chk.checked && (task.kind === 'academy' || task.kind === 'math') && task.subs && task.subs.some(function(s){ return !s.done; })) {
-          chk.checked = false;
-          openTaskId = task.id;
-          render();
-          return;
-        }
-        if (chk.checked && task.kind === 'reading') {
-          var r = loadReading(activeDate);
-          if (!r.note.trim()) {
-            chk.checked = false;
-            openTaskId = task.id;
-            render();
-            return;
-          }
-        }
-        task.done = chk.checked;
-        saveTasks(activeDate, tasks);
-        render();
+    var fillBtn = document.getElementById('fillExampleBtn');
+    var missingExamples = countMissingExamples(state);
+    fillBtn.disabled = missingExamples === 0;
+    fillBtn.textContent = missingExamples > 0 ? ('✨ 예시 목록 채우기 (' + missingExamples + ')') : '✨ 예시 목록이 모두 있어요';
+  }
+
+  function renderSubjectCard(state, sub) {
+    var list = state[sub.id] || [];
+    var stats = subjectStats(state, sub);
+    var card = document.createElement('section');
+    card.className = 'card subject ' + sub.cls;
+
+    var head = document.createElement('div');
+    head.className = 'subject-head';
+    var titleWrap = document.createElement('div');
+    titleWrap.className = 'subject-title';
+    var num = document.createElement('span');
+    num.className = 'subject-num';
+    num.textContent = sub.num;
+    var h = document.createElement('h2');
+    h.textContent = sub.name;
+    titleWrap.appendChild(num);
+    titleWrap.appendChild(h);
+    head.appendChild(titleWrap);
+
+    var tag = document.createElement('span');
+    var tagCls = '';
+    var tagText = stats.total === 0 ? '할 일 없음' : (stats.done === stats.total ? '완료 ✓' : stats.done + ' / ' + stats.total + ' 완료');
+    if (stats.total > 0 && stats.done === stats.total) tagCls = 'green';
+    else if (stats.done > 0) tagCls = 'amber';
+    tag.className = 'tag ' + tagCls;
+    tag.textContent = tagText;
+    head.appendChild(tag);
+    card.appendChild(head);
+
+    var prog = document.createElement('div');
+    prog.className = 'sub-progress';
+    var fill = document.createElement('div');
+    fill.className = 'sub-progress-fill';
+    fill.style.width = (stats.total ? Math.round(stats.done / stats.total * 100) : 0) + '%';
+    prog.appendChild(fill);
+    card.appendChild(prog);
+
+    var itemsEl = document.createElement('div');
+    itemsEl.className = 'todo-items';
+    if (list.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'todo-empty';
+      empty.textContent = '아직 할 일이 없어요. 아래 버튼을 눌러 추가해 보세요.';
+      itemsEl.appendChild(empty);
+    } else {
+      list.forEach(function(item) {
+        itemsEl.appendChild(renderTodoItem(state, sub, list, item));
       });
+    }
+    card.appendChild(itemsEl);
 
-      var pic = document.createElement('img');
-      pic.className = 'task-pic';
-      pic.src = '_platform/pictures/' + (task.pic || 'checklist-clipboard') + '.png';
-      pic.alt = '';
-
-      var main = document.createElement('div');
-      main.className = 'task-main';
-      main.addEventListener('click', function() {
-        stopAudio();
-        openTaskId = (openTaskId === task.id) ? null : task.id;
-        editingTaskId = null;
-        render();
-      });
-
-      var nameEl = document.createElement('div');
-      nameEl.className = 'task-name' + (task.done ? ' done' : '');
-      nameEl.textContent = task.title;
-
-      var badge = getBadge(task);
-      if (badge) {
-        var tag = document.createElement('span');
-        tag.className = 'tag ' + badge.cls;
-        tag.textContent = badge.text;
-        nameEl.appendChild(tag);
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    sub.chips.forEach(function(chipText) {
+      var exists = list.some(function(it) { return sameText(it.text, chipText); });
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (exists ? ' added' : '');
+      chip.textContent = (exists ? '✓ ' : '+ ') + chipText;
+      if (exists) {
+        chip.disabled = true;
+      } else {
+        chip.addEventListener('click', function() {
+          commitDay(state, function(st) {
+            st[sub.id].push(newItem(chipText));
+          });
+        });
       }
-
-      var meta = document.createElement('div');
-      meta.className = 'task-meta';
-      meta.textContent = task.goal || '눌러서 진행하기';
-
-      main.appendChild(nameEl);
-      main.appendChild(meta);
-
-      var editBtn = document.createElement('button');
-      editBtn.type = 'button';
-      editBtn.className = 'icon-btn';
-      editBtn.setAttribute('aria-label', '수정');
-      editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
-      editBtn.addEventListener('click', function() {
-        stopAudio();
-        editingTaskId = (editingTaskId === task.id) ? null : task.id;
-        openTaskId = null;
-        render();
-      });
-
-      row.appendChild(chk);
-      row.appendChild(pic);
-      row.appendChild(main);
-      row.appendChild(editBtn);
-      card.appendChild(row);
-
-      if (editingTaskId === task.id) {
-        card.appendChild(renderEditPanel(tasks, task));
-      } else if (openTaskId === task.id) {
-        if (task.kind === 'academy') card.appendChild(renderAcademyPanel(tasks, task));
-        else if (task.kind === 'vocab') card.appendChild(renderVocabPanel(tasks, task));
-        else if (task.kind === 'math') card.appendChild(renderMathPanel(tasks, task));
-        else if (task.kind === 'reading') card.appendChild(renderReadingPanel(tasks, task));
-        else card.appendChild(renderCustomPanel(task));
-      }
-
-      listEl.appendChild(card);
+      chips.appendChild(chip);
     });
-  }
-
-  function getBadge(task) {
-    if (task.done) return { cls: 'green', text: '완료' };
-    if (task.kind === 'academy' && task.subs && task.subs.length) {
-      var d = task.subs.filter(function(s){ return s.done; }).length;
-      return { cls: 'amber', text: d + '/' + task.subs.length };
-    }
-    if (task.kind === 'vocab') {
-      var v = loadVocab(activeDate);
-      var cnt = parseWords(v.wordsText).length;
-      if (v.step === 5) return { cls: 'green', text: cnt + '개 통과' };
-      if (cnt === 0) return { cls: 'amber', text: '단어 입력 대기' };
-      return { cls: 'amber', text: cnt + '개 · ' + v.step + '단계' };
-    }
-    if (task.kind === 'math') {
-      var m = loadMath(activeDate);
-      var subs = task.subs || [];
-      var dCnt = subs.filter(function(s){ return s.done; }).length;
-      if (subs.length) return { cls: 'amber', text: dCnt + '/' + subs.length + (m.stars.length ? ' · 별표 ' + m.stars.length : '') };
-      if (m.stars.length) return { cls: 'amber', text: '별표 ' + m.stars.length + '개' };
-    }
-    return null;
-  }
-
-  function renderEditPanel(tasks, task) {
-    var p = document.createElement('div');
-    p.className = 'panel';
-
-    var tIn = document.createElement('input');
-    tIn.type = 'text';
-    tIn.value = task.title;
-    tIn.placeholder = '할 일 이름';
-
-    var gIn = document.createElement('input');
-    gIn.type = 'text';
-    gIn.value = task.goal || '';
-    gIn.placeholder = '분량 / 메모';
-
-    var row = document.createElement('div');
-    row.className = 'field-row';
-
-    var saveB = document.createElement('button');
-    saveB.type = 'button';
-    saveB.className = 'btn primary';
-    saveB.style.flex = '1';
-    saveB.textContent = '저장';
-    saveB.addEventListener('click', function() {
-      if (tIn.value.trim()) task.title = tIn.value.trim();
-      task.goal = gIn.value.trim();
-      saveTasks(activeDate, tasks);
-      saveTpl(tasks);
-      editingTaskId = null;
-      render();
-    });
-    row.appendChild(saveB);
-
-    if (tasks.length > 1) {
-      var delB = document.createElement('button');
-      delB.type = 'button';
-      delB.className = 'btn danger';
-      delB.textContent = '삭제';
-      delB.addEventListener('click', function() {
-        var next = tasks.filter(function(x){ return x.id !== task.id; });
-        saveTasks(activeDate, next);
-        saveTpl(next);
-        editingTaskId = null;
-        render();
-      });
-      row.appendChild(delB);
-    }
-
-    p.appendChild(tIn);
-    p.appendChild(gIn);
-    p.appendChild(row);
-    return p;
-  }
-
-  function renderAcademyPanel(tasks, task) {
-    var p = document.createElement('div');
-    p.className = 'panel';
-    var info = document.createElement('div');
-    info.className = 'muted';
-    info.textContent = '숙제 항목을 적어두고, 전부 체크해야 학원숙제가 완료돼요.';
-    p.appendChild(info);
-
-    var subs = task.subs || [];
-    var subList = document.createElement('div');
-    subList.className = 'sub-list';
-
-    subs.forEach(function(sub, idx) {
-      var item = document.createElement('div');
-      item.className = 'sub-item';
-      var c = document.createElement('input');
-      c.type = 'checkbox';
-      c.className = 'chk';
-      c.checked = !!sub.done;
-      c.addEventListener('change', function() {
-        sub.done = c.checked;
-        task.done = subs.length > 0 && subs.every(function(s){ return s.done; });
-        saveTasks(activeDate, tasks);
-        render();
-      });
-      var sp = document.createElement('span');
-      sp.className = sub.done ? 'done' : '';
-      sp.textContent = sub.text;
-
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'icon-btn';
-      rm.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
-      rm.addEventListener('click', function(e) {
-        e.stopPropagation();
-        subs.splice(idx, 1);
-        task.subs = subs;
-        task.done = subs.length > 0 && subs.every(function(s){ return s.done; });
-        saveTasks(activeDate, tasks);
-        render();
-      });
-
-      item.appendChild(c);
-      item.appendChild(sp);
-      item.appendChild(rm);
-      subList.appendChild(item);
-    });
-    p.appendChild(subList);
+    card.appendChild(chips);
 
     var addRow = document.createElement('div');
-    addRow.className = 'field-row';
-    var inp = document.createElement('input');
-    inp.type = 'text';
-    inp.style.flex = '1';
-    inp.placeholder = '예: 영어 워크북 p.14~16';
-    var addB = document.createElement('button');
-    addB.type = 'button';
-    addB.className = 'btn primary';
-    addB.textContent = '추가';
-    addB.addEventListener('click', function() {
-      if (!inp.value.trim()) return;
-      task.subs = task.subs || [];
-      task.subs.push({ text: inp.value.trim(), done: false });
-      task.done = false;
-      saveTasks(activeDate, tasks);
+    addRow.className = 'add-row';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = sub.placeholder;
+    input.setAttribute('aria-label', sub.name + ' 할 일 추가');
+    var addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn primary';
+    addBtn.textContent = '+ 추가';
+    function doAdd() {
+      var text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      var dup = list.filter(function(it) { return sameText(it.text, text); })[0];
+      if (dup) {
+        input.value = '';
+        flashItem(dup.id);
+        return;
+      }
+      commitDay(state, function(st) {
+        st[sub.id].push(newItem(text));
+      });
+    }
+    addBtn.addEventListener('click', doAdd);
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); doAdd(); }
+    });
+    addRow.appendChild(input);
+    addRow.appendChild(addBtn);
+    card.appendChild(addRow);
+
+    return card;
+  }
+
+  function renderTodoItem(state, sub, list, item) {
+    var row = document.createElement('div');
+    row.className = 'todo-item' + (item.done ? ' done' : '');
+    row.dataset.id = item.id;
+
+    if (editingItemId === item.id) {
+      var editWrap = document.createElement('div');
+      editWrap.className = 'todo-edit-row';
+      var eIn = document.createElement('input');
+      eIn.type = 'text';
+      eIn.value = item.text;
+      eIn.setAttribute('aria-label', '할 일 수정');
+      var saveB = document.createElement('button');
+      saveB.type = 'button';
+      saveB.className = 'btn small primary';
+      saveB.textContent = '저장';
+      var cancelB = document.createElement('button');
+      cancelB.type = 'button';
+      cancelB.className = 'btn small';
+      cancelB.textContent = '취소';
+      function saveEdit() {
+        var text = eIn.value.trim();
+        if (!text) { eIn.focus(); return; }
+        var dup = list.some(function(it) { return it.id !== item.id && sameText(it.text, text); });
+        if (dup) { flashItem(item.id); return; }
+        editingItemId = null;
+        commitDay(state, function(st) {
+          var target = st[sub.id].filter(function(it) { return it.id === item.id; })[0];
+          if (target) target.text = text;
+        });
+      }
+      saveB.addEventListener('click', saveEdit);
+      cancelB.addEventListener('click', function() {
+        editingItemId = null;
+        render();
+      });
+      eIn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); saveEdit(); }
+        else if (e.key === 'Escape') { editingItemId = null; render(); }
+      });
+      editWrap.appendChild(eIn);
+      editWrap.appendChild(saveB);
+      editWrap.appendChild(cancelB);
+      row.appendChild(editWrap);
+      setTimeout(function() {
+        eIn.focus();
+        try { eIn.setSelectionRange(eIn.value.length, eIn.value.length); } catch (err) {}
+      }, 0);
+      return row;
+    }
+
+    var chkBtn = document.createElement('button');
+    chkBtn.type = 'button';
+    chkBtn.className = 'chk-btn' + (item.done ? ' on' : '');
+    chkBtn.setAttribute('role', 'checkbox');
+    chkBtn.setAttribute('aria-checked', item.done ? 'true' : 'false');
+    chkBtn.setAttribute('aria-label', item.text + ' 완료 체크');
+    chkBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+    function toggle() {
+      commitDay(state, function(st) {
+        var target = st[sub.id].filter(function(it) { return it.id === item.id; })[0];
+        if (target) target.done = !target.done;
+      });
+    }
+    chkBtn.addEventListener('click', toggle);
+
+    var txt = document.createElement('span');
+    txt.className = 'todo-text';
+    txt.textContent = item.text;
+    txt.addEventListener('click', toggle);
+
+    var editB = document.createElement('button');
+    editB.type = 'button';
+    editB.className = 'icon-btn';
+    editB.setAttribute('aria-label', '수정');
+    editB.innerHTML = '<svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
+    editB.addEventListener('click', function() {
+      editingItemId = item.id;
       render();
     });
-    addRow.appendChild(inp);
-    addRow.appendChild(addB);
-    p.appendChild(addRow);
 
-    return p;
+    var delB = document.createElement('button');
+    delB.type = 'button';
+    delB.className = 'icon-btn';
+    delB.setAttribute('aria-label', '삭제');
+    delB.innerHTML = '<svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
+    delB.addEventListener('click', function() {
+      editingItemId = null;
+      commitDay(state, function(st) {
+        st[sub.id] = st[sub.id].filter(function(it) { return it.id !== item.id; });
+      });
+    });
+
+    row.appendChild(chkBtn);
+    row.appendChild(txt);
+    row.appendChild(editB);
+    row.appendChild(delB);
+    return row;
   }
 
   function isWordDone(v, idx) {
     return (v.listenCounts[idx] || 0) >= 4 && (v.writeCounts[idx] || 0) >= 4;
   }
 
-  function renderVocabPanel(tasks, task) {
+  function renderVocabView() {
+    var el = document.getElementById('vocabView');
+    el.innerHTML = '';
     var v = loadVocab(activeDate);
+
+    var headCard = document.createElement('div');
+    headCard.className = 'card';
+    headCard.style.display = 'flex';
+    headCard.style.flexDirection = 'column';
+    headCard.style.gap = '8px';
+
+    var head = document.createElement('div');
+    head.className = 'section-head';
+    head.style.marginBottom = '0';
+    var h = document.createElement('h2');
+    h.className = 'section-title';
+    h.textContent = '영단어 (능률VOCA DAY 33)';
+    var tag = document.createElement('span');
+    tag.className = 'tag ' + (v.done ? 'green' : 'amber');
+    tag.textContent = v.done ? '완료 ✓' : ('진행 ' + Math.min(v.step, 4) + '단계');
+    head.appendChild(h);
+    head.appendChild(tag);
+    headCard.appendChild(head);
+
+    var desc = document.createElement('div');
+    desc.className = 'muted';
+    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트. 오늘의 영어 단어를 차근차근 끝내 보세요.';
+    headCard.appendChild(desc);
+
+    el.appendChild(headCard);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'card';
+    wrap.style.marginTop = '12px';
+    wrap.appendChild(buildVocabPanel(v));
+    el.appendChild(wrap);
+  }
+
+  function buildVocabPanel(v) {
     v.listenCounts = v.listenCounts || {};
     v.writeCounts = v.writeCounts || {};
     var p = document.createElement('div');
@@ -1351,12 +1694,11 @@ textarea {
       quickDoneB.type = 'button';
       quickDoneB.className = 'btn';
       quickDoneB.style.width = '100%';
-      quickDoneB.textContent = task.done ? '✓ 영단어 완료됨 (다시 해제)' : '✅ 오늘 영단어 학습 완료 체크하기';
+      quickDoneB.textContent = v.done ? '✓ 영단어 완료됨 (다시 해제)' : '✅ 오늘 영단어 학습 완료 체크하기';
       quickDoneB.addEventListener('click', function() {
         stopAudio();
-        task.done = !task.done;
-        saveTasks(activeDate, tasks);
-        if (task.done) openTaskId = null;
+        v.done = !v.done;
+        saveVocab(activeDate, v);
         render();
       });
       p.appendChild(quickDoneB);
@@ -1565,8 +1907,7 @@ textarea {
             if (v.mockIdx >= v.mockQuestions.length) {
               v.lastMockResult = v.mockScore + ' / ' + v.mockQuestions.length + ' (' + Math.round(v.mockScore / v.mockQuestions.length * 100) + '%)';
               v.step = 5;
-              task.done = true;
-              saveTasks(activeDate, tasks);
+              v.done = true;
             }
             saveVocab(activeDate, v);
             render();
@@ -1606,9 +1947,8 @@ textarea {
         v.cardIdx = 0;
         v.listenCounts = {};
         v.writeCounts = {};
-        task.done = false;
+        v.done = false;
         saveVocab(activeDate, v);
-        saveTasks(activeDate, tasks);
         render();
       });
       btnRow2.appendChild(retryMock);
@@ -1619,276 +1959,106 @@ textarea {
     return p;
   }
 
-  function renderMathPanel(tasks, task) {
-    var m = loadMath(activeDate);
-    var p = document.createElement('div');
-    p.className = 'panel';
-
-    if (!task.subs) {
-      task.subs = [
-        { text: '디딤돌', done: false },
-        { text: '교달', done: false },
-        { text: '연산', done: false },
-        { text: '수달', done: false },
-        { text: '오답', done: false }
-      ];
-      saveTasks(activeDate, tasks);
-    }
-    var subTitle = document.createElement('div');
-    subTitle.style.fontSize = '13px';
-    subTitle.style.fontWeight = '700';
-    subTitle.textContent = '수학 숙제 영역 체크리스트';
-    p.appendChild(subTitle);
-
-    var subList = document.createElement('div');
-    subList.className = 'sub-list';
-    task.subs.forEach(function(sub, idx) {
-      var item = document.createElement('div');
-      item.className = 'sub-item';
-      var c = document.createElement('input');
-      c.type = 'checkbox';
-      c.className = 'chk';
-      c.checked = !!sub.done;
-      c.addEventListener('change', function() {
-        sub.done = c.checked;
-        task.done = task.subs.length > 0 && task.subs.every(function(s){ return s.done; });
-        saveTasks(activeDate, tasks);
-        render();
-      });
-      var sp = document.createElement('span');
-      sp.className = sub.done ? 'done' : '';
-      sp.textContent = sub.text;
-
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'icon-btn';
-      rm.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>';
-      rm.addEventListener('click', function() {
-        task.subs.splice(idx, 1);
-        task.done = task.subs.length > 0 && task.subs.every(function(s){ return s.done; });
-        saveTasks(activeDate, tasks);
-        render();
-      });
-
-      item.appendChild(c);
-      item.appendChild(sp);
-      item.appendChild(rm);
-      subList.appendChild(item);
-    });
-    p.appendChild(subList);
-
-    var addMathRow = document.createElement('div');
-    addMathRow.className = 'field-row';
-    var addMathIn = document.createElement('input');
-    addMathIn.type = 'text';
-    addMathIn.style.flex = '1';
-    addMathIn.placeholder = '수학 숙제 항목 추가';
-    var addMathB = document.createElement('button');
-    addMathB.type = 'button';
-    addMathB.className = 'btn small';
-    addMathB.textContent = '추가';
-    addMathB.addEventListener('click', function() {
-      if (!addMathIn.value.trim()) return;
-      task.subs.push({ text: addMathIn.value.trim(), done: false });
-      task.done = false;
-      saveTasks(activeDate, tasks);
-      render();
-    });
-    addMathRow.appendChild(addMathIn);
-    addMathRow.appendChild(addMathB);
-    p.appendChild(addMathRow);
-
-    var note = document.createElement('div');
-    note.className = 'muted';
-    note.style.marginTop = '4px';
-    note.textContent = '모르는 문제가 나와도 바로 별표 치지 말고, 구하려는 것과 조건을 적은 뒤 60초만 스스로 생각해 봐요.';
-    p.appendChild(note);
-
-    var numIn = document.createElement('input');
-    numIn.type = 'text';
-    numIn.placeholder = '문제 번호 (예: p.42 8번)';
-
-    var wantIn = document.createElement('input');
-    wantIn.type = 'text';
-    wantIn.placeholder = '① 이 문제에서 구하려는 것은?';
-
-    var condIn = document.createElement('input');
-    condIn.type = 'text';
-    condIn.placeholder = '② 문제에 나온 조건이나 힌트는?';
-
-    var mathMsg = document.createElement('div');
-    mathMsg.className = 'muted hidden';
-    mathMsg.style.color = 'var(--red)';
-
-    if (!mathTimers[activeDate]) {
-      mathTimers[activeDate] = { sec: 60, running: false, unlocked: false, iv: null };
-    }
-    var mt = mathTimers[activeDate];
-
-    var tbox = document.createElement('div');
-    tbox.className = 'timer-box';
-    var tnum = document.createElement('div');
-    tnum.className = 'timer-num';
-    tnum.textContent = mt.unlocked ? '생각 완료!' : (mt.sec + '초');
-    var tbtn = document.createElement('button');
-    tbtn.type = 'button';
-    tbtn.className = 'btn small';
-    tbtn.textContent = mt.unlocked ? '별표 가능' : (mt.running ? '생각하는 중...' : '60초 생각 시작');
-    tbtn.disabled = mt.running || mt.unlocked;
-
-    var starBtn = document.createElement('button');
-    starBtn.type = 'button';
-    starBtn.className = 'btn primary';
-    starBtn.textContent = '별표 문제로 등록';
-    starBtn.disabled = !mt.unlocked;
-
-    tbtn.addEventListener('click', function() {
-      if (!numIn.value.trim() || wantIn.value.trim().length < 2 || condIn.value.trim().length < 2) {
-        mathMsg.textContent = '먼저 문제 번호와 구하려는 것, 조건을 적어주세요!';
-        mathMsg.classList.remove('hidden');
-        return;
-      }
-      mathMsg.classList.add('hidden');
-      mt.running = true;
-      tbtn.disabled = true;
-      tbtn.textContent = '생각하는 중...';
-      mt.iv = setInterval(function() {
-        mt.sec -= 1;
-        tnum.textContent = mt.sec + '초';
-        if (mt.sec <= 0) {
-          clearInterval(mt.iv);
-          mt.running = false;
-          mt.unlocked = true;
-          tnum.textContent = '생각 완료!';
-          tbtn.textContent = '별표 가능';
-          starBtn.disabled = false;
-        }
-      }, 1000);
-    });
-
-    starBtn.addEventListener('click', function() {
-      if (!numIn.value.trim() || !wantIn.value.trim() || !condIn.value.trim()) return;
-      m.stars.push({
-        id: Date.now(),
-        num: numIn.value.trim(),
-        want: wantIn.value.trim(),
-        cond: condIn.value.trim(),
-        solved: false
-      });
-      saveMath(activeDate, m);
-      mt.sec = 60;
-      mt.unlocked = false;
-      render();
-    });
-
-    tbox.appendChild(tnum);
-    tbox.appendChild(tbtn);
-
-    p.appendChild(numIn);
-    p.appendChild(wantIn);
-    p.appendChild(condIn);
-    p.appendChild(mathMsg);
-    p.appendChild(tbox);
-    p.appendChild(starBtn);
-
-    if (m.stars.length) {
-      var sl = document.createElement('div');
-      sl.className = 'sub-list';
-      m.stars.forEach(function(st) {
-        var row = document.createElement('div');
-        row.className = 'sub-item';
-        var c = document.createElement('input');
-        c.type = 'checkbox';
-        c.className = 'chk';
-        c.checked = !!st.solved;
-        c.addEventListener('change', function() {
-          st.solved = c.checked;
-          saveMath(activeDate, m);
-          render();
-        });
-        var sp = document.createElement('span');
-        sp.className = st.solved ? 'done' : '';
-        sp.innerHTML = '<strong>' + escapeHtml(st.num) + '</strong> · 구할 것: ' + escapeHtml(st.want) + ' / 조건: ' + escapeHtml(st.cond);
-        row.appendChild(c);
-        row.appendChild(sp);
-        sl.appendChild(row);
-      });
-      p.appendChild(sl);
-    }
-
-    return p;
-  }
-
-  function renderReadingPanel(tasks, task) {
-    var r = loadReading(activeDate);
-    var p = document.createElement('div');
-    p.className = 'panel';
-
-    var bIn = document.createElement('input');
-    bIn.type = 'text';
-    bIn.value = r.book;
-    bIn.placeholder = '읽은 책 제목';
-
-    var pIn = document.createElement('input');
-    pIn.type = 'text';
-    pIn.value = r.pages;
-    pIn.placeholder = '읽은 쪽수 또는 시간 (예: p.30~58 / 30분)';
-
-    var nIn = document.createElement('textarea');
-    nIn.value = r.note;
-    nIn.placeholder = '오늘 읽은 내용 한 줄 기록 (작성해야 독서 완료 체크가 돼요)';
-
-    var saveB = document.createElement('button');
-    saveB.type = 'button';
-    saveB.className = 'btn primary';
-    saveB.textContent = '독서 기록 저장 & 완료';
-    saveB.addEventListener('click', function() {
-      r.book = bIn.value.trim();
-      r.pages = pIn.value.trim();
-      r.note = nIn.value.trim();
-      saveReading(activeDate, r);
-      if (r.note) {
-        task.done = true;
-        saveTasks(activeDate, tasks);
-      }
-      render();
-    });
-
-    p.appendChild(bIn);
-    p.appendChild(pIn);
-    p.appendChild(nIn);
-    p.appendChild(saveB);
-    return p;
-  }
-
-  function renderCustomPanel(task) {
-    var p = document.createElement('div');
-    p.className = 'panel';
-    var m = document.createElement('div');
-    m.className = 'muted';
-    m.textContent = task.goal || '체크박스를 눌러 완료 표시해 주세요.';
-    p.appendChild(m);
-    return p;
-  }
-
   function renderParent() {
     var pv = document.getElementById('parentView');
     pv.innerHTML = '';
 
-    var tasks = loadTasks(activeDate);
-    var done = tasks.filter(function(t){ return t.done; }).length;
-    var missed = tasks.filter(function(t){ return !t.done; }).map(function(t){ return t.title; });
+    var saved = loadSavedDay(activeDate);
+    var detailCard = document.createElement('div');
+    detailCard.className = 'card';
+    detailCard.style.display = 'flex';
+    detailCard.style.flexDirection = 'column';
+    detailCard.style.gap = '10px';
+
+    var detailHead = document.createElement('div');
+    detailHead.className = 'section-head';
+    detailHead.style.marginBottom = '0';
+    var counts = saved ? dayCounts(saved) : { done: 0, total: 0, missed: [] };
+    var detailTitle = document.createElement('h2');
+    detailTitle.className = 'section-title';
+    detailTitle.textContent = activeDate === localToday() ? '오늘 확인' : (shortDate(activeDate) + ' 확인');
+    var statusTag = document.createElement('span');
+    var hasRecord = saved && counts.total > 0;
+    statusTag.className = 'tag ' + (!hasRecord ? '' : (counts.done === counts.total ? 'green' : 'amber'));
+    statusTag.textContent = !hasRecord ? '기록 없음' : (counts.done + ' / ' + counts.total + ' 완료');
+    detailHead.appendChild(detailTitle);
+    detailHead.appendChild(statusTag);
+    detailCard.appendChild(detailHead);
+
+    if (!hasRecord) {
+      var noRec = document.createElement('div');
+      noRec.className = 'muted';
+      noRec.textContent = '아직 저장된 할 일 목록이 없어요.';
+      detailCard.appendChild(noRec);
+    } else {
+      var missLine = document.createElement('div');
+      missLine.className = 'stat-row';
+      missLine.style.padding = '0';
+      missLine.innerHTML = '<span class="muted">아직 안 한 것</span><strong>' + (counts.missed.length ? escapeHtml(counts.missed.join(', ')) : '없음 🎉') + '</strong>';
+      detailCard.appendChild(missLine);
+      SUBJECTS.forEach(function(sub) {
+        var detail = buildDaySubjectDetail(saved, sub);
+        if (detail) detailCard.appendChild(detail);
+      });
+    }
+    pv.appendChild(detailCard);
+
+    var recentDates = savedTodoDates().filter(function(d) {
+      if (d === activeDate) return false;
+      var st = loadSavedDay(d);
+      return st && hasAnyItem(st);
+    }).slice(0, 7);
+
+    var recentHead = document.createElement('div');
+    recentHead.className = 'section-head';
+    recentHead.style.margin = '18px 2px 8px';
+    recentHead.innerHTML = '<h2 class="section-title">최근 기록</h2><span class="muted">최근 ' + recentDates.length + '일</span>';
+    pv.appendChild(recentHead);
+
+    if (recentDates.length === 0) {
+      var noRecent = document.createElement('div');
+      noRecent.className = 'card muted';
+      noRecent.textContent = '최근 기록이 아직 없어요.';
+      pv.appendChild(noRecent);
+    } else {
+      var list = document.createElement('div');
+      list.className = 'recent-list';
+      recentDates.forEach(function(d) {
+        var st = loadSavedDay(d);
+        var c = dayCounts(st);
+        var card = document.createElement('div');
+        card.className = 'card day-card';
+
+        var dh = document.createElement('div');
+        dh.className = 'day-head';
+        var dTitle = document.createElement('div');
+        dTitle.className = 'day-date';
+        dTitle.textContent = formatDateLabel(d);
+        var dTag = document.createElement('span');
+        dTag.className = 'tag ' + (c.total > 0 && c.done === c.total ? 'green' : (c.done > 0 ? 'amber' : ''));
+        dTag.textContent = c.done + ' / ' + c.total + ' 완료';
+        dh.appendChild(dTitle);
+        dh.appendChild(dTag);
+        card.appendChild(dh);
+
+        SUBJECTS.forEach(function(sub) {
+          var detail = buildDaySubjectDetail(st, sub);
+          if (detail) card.appendChild(detail);
+        });
+        list.appendChild(card);
+      });
+      pv.appendChild(list);
+    }
+
+    // 영단어 진행 상황 + 단어 목록 입력
     var v = loadVocab(activeDate);
     var words = parseWords(v.wordsText);
-    var m = loadMath(activeDate);
-    var r = loadReading(activeDate);
-
     var vCard = document.createElement('div');
     vCard.className = 'card';
     vCard.style.display = 'flex';
     vCard.style.flexDirection = 'column';
     vCard.style.gap = '10px';
-    vCard.style.marginBottom = '14px';
+    vCard.style.marginTop = '18px';
 
     var vHead = document.createElement('div');
     vHead.className = 'section-head';
@@ -1897,9 +2067,18 @@ textarea {
       + '<span class="tag ' + (words.length >= 30 ? 'green' : 'amber') + '" id="wordCountTag">현재 ' + words.length + '개</span>';
     vCard.appendChild(vHead);
 
+    var vocabLine = document.createElement('div');
+    vocabLine.className = 'stat-row';
+    vocabLine.style.padding = '0';
+    vocabLine.innerHTML = '<span class="muted">영단어 진행</span><span>'
+      + (v.done || v.step === 5 ? ('완료 ✓ · 모의 테스트 ' + escapeHtml(v.lastMockResult || '완료')) : ('진행 중 · ' + Math.min(v.step, 4) + '단계'))
+      + (v.firstWrongSnapshot && v.firstWrongSnapshot.length ? ' · 1차 오답: ' + escapeHtml(v.firstWrongSnapshot.join(', ')) : '')
+      + '</span>';
+    vCard.appendChild(vocabLine);
+
     var vDesc = document.createElement('div');
     vDesc.className = 'muted';
-    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 수정하거나 새로 붙여넣을 수 있어요.';
+    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 수정하거나 새로 붙여넣을 수 있어요. 저장하면 영단어 학습이 1단계부터 새로 시작돼요.';
     vCard.appendChild(vDesc);
 
     var vTa = document.createElement('textarea');
@@ -1908,8 +2087,10 @@ textarea {
     vTa.addEventListener('input', function() {
       var cnt = parseWords(vTa.value).length;
       var tag = document.getElementById('wordCountTag');
-      tag.textContent = '현재 ' + cnt + '개';
-      tag.className = 'tag ' + (cnt >= 30 ? 'green' : 'amber');
+      if (tag) {
+        tag.textContent = '현재 ' + cnt + '개';
+        tag.className = 'tag ' + (cnt >= 30 ? 'green' : 'amber');
+      }
     });
     vCard.appendChild(vTa);
 
@@ -1932,61 +2113,36 @@ textarea {
       v.quizShowMeaning = false;
       v.wrongList = [];
       v.firstWrongSnapshot = [];
+      v.done = false;
       saveVocab(activeDate, v);
-      tasks.forEach(function(t) {
-        if (t.kind === 'vocab') t.done = false;
-      });
-      saveTasks(activeDate, tasks);
       vSaveMsg.textContent = parseWords(v.wordsText).length + '개 단어가 저장되었어요!';
       vSaveMsg.classList.remove('hidden');
+      vocabLine.innerHTML = '<span class="muted">영단어 진행</span><span>진행 중 · 1단계</span>';
     });
     vCard.appendChild(vSaveMsg);
     vCard.appendChild(vSaveBtn);
     pv.appendChild(vCard);
+  }
 
-    var card = document.createElement('div');
-    card.className = 'card';
-    card.style.display = 'flex';
-    card.style.flexDirection = 'column';
-    card.style.gap = '10px';
-
-    var head = document.createElement('div');
-    head.className = 'section-head';
-    head.style.marginBottom = '0';
-    head.innerHTML = '<h2 class="section-title">중1 오늘 확인</h2>'
-      + '<span class="tag ' + (missed.length === 0 ? 'green' : 'amber') + '">' + done + ' / ' + tasks.length + ' 완료</span>';
-    card.appendChild(head);
-
-    var missLine = document.createElement('div');
-    missLine.className = 'stat-row';
-    missLine.innerHTML = '<span class="muted">누락(미완료)</span><strong>' + (missed.length ? escapeHtml(missed.join(', ')) : '없음') + '</strong>';
-    card.appendChild(missLine);
-
-    var vocabLine = document.createElement('div');
-    vocabLine.className = 'stat-row';
-    vocabLine.innerHTML = '<span class="muted">영단어 (' + words.length + '개)</span><span>'
-      + (v.step === 5 ? ('완료 · 모의 테스트 ' + escapeHtml(v.lastMockResult || '')) : v.step + '단계 진행 중')
-      + (v.firstWrongSnapshot && v.firstWrongSnapshot.length ? ' · 1차 오답: ' + escapeHtml(v.firstWrongSnapshot.join(', ')) : '')
-      + '</span>';
-    card.appendChild(vocabLine);
-
-    var readLine = document.createElement('div');
-    readLine.className = 'stat-row';
-    readLine.innerHTML = '<span class="muted">독서</span><span>' + (r.book ? escapeHtml(r.book) + ' (' + escapeHtml(r.note || '메모 없음') + ')' : '기록 없음') + '</span>';
-    card.appendChild(readLine);
-
-    var mathBox = document.createElement('div');
-    mathBox.className = 'panel';
-    if (m.stars.length === 0) {
-      mathBox.innerHTML = '<div class="muted">수학 별표 문제 없음</div>';
-    } else {
-      mathBox.innerHTML = '<div style="font-size:13px;font-weight:700;">수학 별표 문제 (' + m.stars.length + '개)</div>'
-        + m.stars.map(function(st) {
-          return '<div style="font-size:13px;"><strong>' + escapeHtml(st.num) + '</strong>' + (st.solved ? ' (해결)' : '') + '<br><span class="muted">구할 것: ' + escapeHtml(st.want) + ' / 조건: ' + escapeHtml(st.cond) + '</span></div>';
-        }).join('');
-    }
-    card.appendChild(mathBox);
-    pv.appendChild(card);
+  function buildDaySubjectDetail(state, sub) {
+    var list = state[sub.id] || [];
+    if (!list.length) return null;
+    var box = document.createElement('div');
+    box.className = 'detail-subject';
+    var name = document.createElement('div');
+    name.className = 'detail-subject-name';
+    name.textContent = sub.num + '. ' + sub.name;
+    var items = document.createElement('div');
+    items.className = 'detail-items';
+    list.forEach(function(it) {
+      var pill = document.createElement('span');
+      pill.className = 'detail-pill' + (it.done ? ' done' : '');
+      pill.textContent = (it.done ? '✓ ' : '○ ') + it.text;
+      items.appendChild(pill);
+    });
+    box.appendChild(name);
+    box.appendChild(items);
+    return box;
   }
 
   document.querySelectorAll('.seg button').forEach(function(b) {
@@ -1994,8 +2150,7 @@ textarea {
       stopAudio();
       activeTab = b.dataset.tab;
       sessionStorage.setItem('m1_tab', activeTab);
-      openTaskId = null;
-      editingTaskId = null;
+      editingItemId = null;
       render();
     });
   });
@@ -2004,8 +2159,7 @@ textarea {
     stopAudio();
     activeDate = shiftDate(activeDate, -1);
     sessionStorage.setItem('m1_date', activeDate);
-    openTaskId = null;
-    editingTaskId = null;
+    editingItemId = null;
     render();
   });
 
@@ -2013,35 +2167,55 @@ textarea {
     stopAudio();
     activeDate = shiftDate(activeDate, 1);
     sessionStorage.setItem('m1_date', activeDate);
-    openTaskId = null;
-    editingTaskId = null;
+    editingItemId = null;
     render();
   });
 
-  document.getElementById('addTaskBtn').addEventListener('click', function() {
-    document.getElementById('addTaskPanel').classList.toggle('hidden');
-  });
-  document.getElementById('closeAddBtn').addEventListener('click', function() {
-    document.getElementById('addTaskPanel').classList.add('hidden');
-  });
-  document.getElementById('saveNewTaskBtn').addEventListener('click', function() {
-    var t = document.getElementById('newTaskTitle').value.trim();
-    var g = document.getElementById('newTaskGoal').value.trim();
-    if (!t) return;
-    var tasks = loadTasks(activeDate);
-    tasks.push({
-      id: 'custom_' + Date.now(),
-      kind: 'custom',
-      title: t,
-      goal: g,
-      pic: 'sticky-notes',
-      done: false
+  document.getElementById('fillExampleBtn').addEventListener('click', function() {
+    var state = loadKidDay(activeDate).state;
+    SUBJECTS.forEach(function(sub) {
+      if (!state[sub.id]) state[sub.id] = [];
+      sub.chips.forEach(function(chipText) {
+        if (!state[sub.id].some(function(it) { return sameText(it.text, chipText); })) {
+          state[sub.id].push(newItem(chipText));
+        }
+      });
     });
-    saveTasks(activeDate, tasks);
-    saveTpl(tasks);
-    document.getElementById('newTaskTitle').value = '';
-    document.getElementById('newTaskGoal').value = '';
-    document.getElementById('addTaskPanel').classList.add('hidden');
+    editingItemId = null;
+    saveDay(activeDate, state);
+    render();
+  });
+
+  document.getElementById('loadPrevBtn').addEventListener('click', function() {
+    var loaded = loadKidDay(activeDate);
+    var prev = findPrevDay(activeDate);
+    if (!prev) return;
+    var state = loaded.seeded ? emptyDayState() : loaded.state;
+    SUBJECTS.forEach(function(sub) {
+      if (!state[sub.id]) state[sub.id] = [];
+      (prev.state[sub.id] || []).forEach(function(it) {
+        if (!state[sub.id].some(function(x) { return sameText(x.text, it.text); })) {
+          state[sub.id].push(newItem(it.text));
+        }
+      });
+    });
+    editingItemId = null;
+    saveDay(activeDate, state);
+    render();
+  });
+
+  var lastKnownToday = localToday();
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState !== 'visible') return;
+    var nowToday = localToday();
+    if (nowToday === lastKnownToday) return;
+    var wasViewingToday = activeDate === lastKnownToday;
+    lastKnownToday = nowToday;
+    if (wasViewingToday) {
+      activeDate = nowToday;
+      sessionStorage.setItem('m1_date', activeDate);
+    }
+    editingItemId = null;
     render();
   });
 
