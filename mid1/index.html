@@ -1008,10 +1008,13 @@ textarea {
   }
 
   function loadVocab(d) {
+    var customWords = localStorage.getItem('m1_custom_words');
+    var customVer = localStorage.getItem('m1_custom_words_ver') || '';
     var v = getJSON(vKey(d), null);
-    if (!v) {
+    if (!v || (customWords && v.customVer !== customVer)) {
       v = {
-        wordsText: DAY33_WORDS.map(function(x){ return x[0] + ' - ' + x[1]; }).join('\n'),
+        wordsText: customWords || DAY33_WORDS.map(function(x){ return x[0] + ' - ' + x[1]; }).join('\n'),
+        customVer: customVer,
         step: 1,
         cardIdx: 0,
         listenCounts: {},
@@ -1420,7 +1423,7 @@ textarea {
     head.style.marginBottom = '0';
     var h = document.createElement('h2');
     h.className = 'section-title';
-    h.textContent = '영단어 (능률VOCA DAY 33)';
+    h.textContent = localStorage.getItem('m1_custom_title') || '영단어 (능률VOCA DAY 33)';
     var tag = document.createElement('span');
     tag.className = 'tag ' + (v.done ? 'green' : 'amber');
     tag.textContent = v.done ? '완료 ✓' : ('진행 ' + Math.min(v.step, 4) + '단계');
@@ -1430,8 +1433,16 @@ textarea {
 
     var desc = document.createElement('div');
     desc.className = 'muted';
-    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트. 오늘의 영어 단어를 차근차근 끝내 보세요.';
+    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트. 새 단어장 사진을 채팅으로 보내시면 바로 바꿔 드려요.';
     headCard.appendChild(desc);
+
+    var photoPrompt = document.createElement('a');
+    photoPrompt.href = 'prompt:이 사진 속 영단어 목록을 중1 공부 루틴 영단어 탭에 반영해 줘';
+    photoPrompt.className = 'btn ghost';
+    photoPrompt.style.textDecoration = 'none';
+    photoPrompt.style.textAlign = 'center';
+    photoPrompt.textContent = '📸 단어장 사진 보내서 반영하기';
+    headCard.appendChild(photoPrompt);
 
     el.appendChild(headCard);
 
@@ -2083,8 +2094,16 @@ textarea {
 
     var vDesc = document.createElement('div');
     vDesc.className = 'muted';
-    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 수정하거나 새로 붙여넣을 수 있어요. 저장하면 영단어 학습이 1단계부터 새로 시작돼요.';
+    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 수정하거나, 아래 버튼으로 단어장 사진을 찍어 보내시면 바로 반영해 드려요.';
     vCard.appendChild(vDesc);
+
+    var vPhotoPrompt = document.createElement('a');
+    vPhotoPrompt.href = 'prompt:이 사진 속 영단어 목록을 중1 공부 루틴 영단어 탭에 반영해 줘';
+    vPhotoPrompt.className = 'btn ghost';
+    vPhotoPrompt.style.textDecoration = 'none';
+    vPhotoPrompt.style.textAlign = 'center';
+    vPhotoPrompt.textContent = '📸 단어장 사진 보내서 반영하기';
+    vCard.appendChild(vPhotoPrompt);
 
     var vTa = document.createElement('textarea');
     vTa.style.minHeight = '160px';
