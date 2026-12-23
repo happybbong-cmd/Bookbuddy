@@ -547,7 +547,8 @@ textarea {
   resize: vertical;
 }
 .steps {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 .step-pill {
@@ -711,15 +712,137 @@ textarea {
 .muted { color: var(--quiet); font-size: 13px; line-height: 1.5; }
 .hidden { display: none !important; }
 
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px solid var(--fill);
+  background: var(--fill);
+  color: var(--quiet);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.filter-btn:active { transform: scale(.97); }
+.filter-btn.active {
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--on-key);
+}
+.filter-btn:disabled { opacity: .45; cursor: not-allowed; }
+.tag.blue { background: var(--blue-bg); color: var(--blue); }
+.blank-word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 2px;
+}
+.letter-tile {
+  min-width: 34px;
+  height: 48px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  border-radius: 10px;
+  background: var(--fill);
+}
+.letter-tile.punct {
+  background: transparent;
+  min-width: 16px;
+  padding: 0 2px;
+  color: var(--quiet);
+}
+.letter-gap { width: 14px; height: 10px; display: inline-block; }
+input.blank-input {
+  width: 44px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  border-radius: 10px;
+  border: 2px dashed var(--blue);
+  background: var(--card);
+  color: var(--text);
+  text-transform: lowercase;
+}
+input.blank-input:focus { box-shadow: 0 0 0 2px var(--blue); border-style: solid; }
+input.blank-input.ok { border: 2px solid var(--green); background: var(--green-bg); color: var(--green); }
+input.blank-input.bad { border: 2px solid var(--red); background: var(--red-bg); color: var(--red); }
+input.blank-input.revealed { border: 2px solid var(--amber); background: var(--amber-bg); color: var(--amber); }
+.blank-feedback { font-size: 15px; font-weight: 700; line-height: 1.4; min-height: 21px; }
+.blank-feedback.ok { color: var(--green); }
+.blank-feedback.bad { color: var(--red); }
+.set-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--blue-bg);
+  color: var(--blue);
+  white-space: nowrap;
+}
+.set-done {
+  background: var(--green-bg);
+  color: var(--green);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.selfcheck-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.selfcheck-row input[type="checkbox"] {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  margin: 0;
+  accent-color: var(--key);
+  cursor: pointer;
+}
+.selfcheck-row.checked { background: var(--green-bg); color: var(--green); }
+
 @media (max-width: 430px) {
   .seg button { padding: 9px 11px; font-size: 13px; }
   .date-label { min-width: 96px; }
+  .step-pill { font-size: 11px; padding: 8px 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero.all-done .confetti span { animation: none; display: none; }
   .todo-item.flash { animation: none; }
 }
-</style></style>
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -803,7 +926,8 @@ textarea {
     return prefix + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + days[d.getDay()] + ')';
   }
 
-  var DAY33_WORDS = [
+  // DAY 33 원어민 발음·예문 mp3 스프라이트가 들어 있는 목록 (오디오 전용)
+  var AUDIO_DAY33_WORDS = [
     ["series", "[명] 1. 연속, 일련 2. (TV, 책 등의) 연속물, 시리즈", "She showed me a series.", "그녀는 나에게 시리즈 한 편을 보여주었다. (4형식)"],
     ["terrible", "[형] 1. 끔찍한 2. 형편없는", "I found the movie terrible.", "나는 그 영화가 형편없다고 생각했다. (5형식)"],
     ["tribe", "[명] 종족, 부족", "He told us a tribe story.", "그는 우리에게 한 부족 이야기를 들려주었다. (4형식)"],
@@ -854,13 +978,76 @@ textarea {
     ["turn down", "1. (소리 등을) 낮추다, 줄이다 2. 거절하다", "She asked me to turn down music.", "그녀는 나에게 음악 소리를 낮춰달라고 부탁했다. (5형식)"]
   ];
 
+  // 능률VOCA 중등 필수 [2025] DAY 35 (48개) — unknown: true = 파란 형광펜 모르는 단어 25개
+  var WORDS_VER = 'day35-v1';
+  var DEFAULT_TITLE = '영단어 (능률VOCA DAY 35)';
+  var DAY35_WORDS = [
+    { w: 'fame', m: '[명] 명성, 명예', unknown: true },
+    { w: 'object', m: '[명] 1. 물건, 물체 2. 목표, 목적 [동] 반대하다', unknown: false },
+    { w: 'stare', m: '[동] 응시하다, 빤히 쳐다보다', unknown: true },
+    { w: 'college', m: '[명] (단과) 대학', unknown: false },
+    { w: 'probably', m: '[부] 아마도', unknown: false },
+    { w: 'debt', m: '[명] 1. 빚, 부채 2. 빚진 상태', unknown: true },
+    { w: 'experience', m: '[명] 경험 [동] 경험하다, 겪다', unknown: false },
+    { w: 'bacteria', m: '[명] 박테리아, 세균', unknown: false },
+    { w: 'appropriate', m: '[형] 적절한, 적합한', unknown: true },
+    { w: 'comment', m: '[명] 의견, 논평 [동] 논평하다', unknown: true },
+    { w: 'comfortable', m: '[형] 편안한, 안락한', unknown: false },
+    { w: 'education', m: '[명] 교육', unknown: false },
+    { w: 'schedule', m: '[명] 1. 일정, 예정 2. 시간표', unknown: false },
+    { w: 'magnet', m: '[명] 자석', unknown: false },
+    { w: 'wool', m: '[명] 1. (양, 염소 등의) 털 2. 털실', unknown: true },
+    { w: 'wisdom', m: '[명] 현명함, 지혜', unknown: true },
+    { w: 'afterward', m: '[부] (그) 후에, 나중에', unknown: true },
+    { w: 'slip', m: '[동] 미끄러지다', unknown: false },
+    { w: 'damage', m: '[동] 1. 손상을 입히다, 피해를 끼치다 [명] 손상, 피해', unknown: false },
+    { w: 'spell', m: '[동] 철자를 말하다[쓰다]', unknown: false },
+    { w: 'jaw', m: '[명] 턱', unknown: true },
+    { w: 'hang on', m: '1. 매달리다, 붙잡다 2. (전화를) 끊지 않고 기다리다', unknown: true },
+    { w: 'get used to', m: '...에 익숙해지다', unknown: true },
+    { w: 'team up (with)', m: '(...와) 팀을 이루다, 협력하다', unknown: false },
+    { w: 'figure', m: '[명] 1. 수치 2. 숫자 3. (중요한) 인물', unknown: true },
+    { w: 'consume', m: '[동] 소비[소모]하다', unknown: true },
+    { w: 'blame', m: '[동] 탓하다, 비난하다', unknown: true },
+    { w: 'valuable', m: '[형] 1. 유용한, 귀중한 2. 값비싼', unknown: true },
+    { w: 'closet', m: '[명] 벽장', unknown: false },
+    { w: 'brief', m: '[형] 1. (시간이) 짧은 2. (말, 글이) 간결한, 간단한', unknown: true },
+    { w: 'gap', m: '[명] 1. (공간적) 틈, 간격 2. (시간적) 공백 3. 격차, 차이', unknown: true },
+    { w: 'satisfy', m: '[동] 1. (사람을) 만족시키다 2. (요구 등을) 채우다, 충족시키다', unknown: true },
+    { w: 'realize', m: '[동] 1. 깨닫다, 인식하다 2. (목표 등을) 실현[달성]하다', unknown: true },
+    { w: 'attract', m: '[동] 1. (관광객 등을) 끌어들이다 2. (주의, 흥미를) 끌다', unknown: false },
+    { w: 'tend', m: '[동] ...하는 경향이 있다, ...하기 쉽다', unknown: false },
+    { w: 'separate', m: '[형] 1. 분리된 2. 다른, 별개의 [동] 분리되다, 분리하다', unknown: true },
+    { w: 'proud', m: '[형] 1. 자랑스러워하는, 자랑스러운 2. 거만한', unknown: false },
+    { w: 'freedom', m: '[명] 자유', unknown: false },
+    { w: 'hardly', m: '[부] 거의 ...않다[아니다], 거의 ...할 수 없다', unknown: true },
+    { w: 'discuss', m: '[동] 논의하다, 토론하다', unknown: false },
+    { w: 'moonlight', m: '[명] 달빛', unknown: false },
+    { w: 'pity', m: '[명] 동정, 연민 [동] 동정하다', unknown: false },
+    { w: 'scold', m: '[동] 꾸짖다, 야단치다', unknown: true },
+    { w: 'sink', m: '[명] (부엌의) 싱크대, 개수대 [동] 가라앉다', unknown: false },
+    { w: 'argument', m: '[명] 1. 언쟁, 논쟁 2. 주장', unknown: true },
+    { w: 'one another', m: '(셋 이상) 서로', unknown: false },
+    { w: 'take part in', m: '...에 참여[참가]하다', unknown: true },
+    { w: 'pull out', m: '1. (이, 마개 등을) 빼다, 뽑다 2. (사업 등에서) 손을 떼다', unknown: true }
+  ];
+  function normWordKey(w) {
+    return String(w).toLowerCase().replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  var UNKNOWN_MAP = {};
+  DAY35_WORDS.forEach(function(x) { UNKNOWN_MAP[normWordKey(x.w)] = !!x.unknown; });
+  function isUnknownWord(w) { return !!UNKNOWN_MAP[normWordKey(w)]; }
+  function defaultWordsText() {
+    return DAY35_WORDS.map(function(x) { return x.w + ' - ' + x.m; }).join('\n');
+  }
+
   var W_SPRITES = {"0": [0, 0.0, 1.242], "1": [0, 1.592, 3.095], "2": [0, 3.445, 4.981], "3": [0, 5.331, 6.986], "4": [0, 7.336, 8.997], "5": [0, 9.347, 10.976], "6": [0, 11.326, 12.803], "7": [0, 13.153, 14.83], "8": [0, 15.18, 17.022], "9": [0, 17.372, 18.872], "10": [0, 19.222, 20.689], "11": [0, 21.039, 21.92], "12": [1, 0.0, 1.123], "13": [1, 1.473, 3.131], "14": [1, 3.481, 5.067], "15": [1, 5.417, 7.187], "16": [1, 7.537, 8.991], "17": [1, 9.341, 11.153], "18": [1, 11.503, 13.156], "19": [1, 13.506, 15.127], "20": [1, 15.477, 17.076], "21": [1, 17.426, 19.368], "22": [1, 19.718, 21.66], "23": [1, 22.01, 23.151], "24": [2, 0.0, 1.315], "25": [2, 1.665, 3.575], "26": [2, 3.925, 5.814], "27": [2, 6.164, 7.981], "28": [2, 8.331, 10.166], "29": [2, 10.516, 12.297], "30": [2, 12.647, 14.446], "31": [2, 14.796, 16.63], "32": [2, 16.98, 18.77], "33": [2, 19.12, 20.869], "34": [2, 21.219, 22.85], "35": [2, 23.2, 24.32], "36": [3, 0.0, 0.992], "37": [3, 1.342, 2.706], "38": [3, 3.056, 4.743], "39": [3, 5.093, 6.648], "40": [3, 6.998, 8.457], "41": [3, 8.807, 10.355], "42": [3, 10.705, 12.164], "43": [3, 12.514, 13.827], "44": [3, 14.177, 15.767], "45": [3, 16.117, 17.67], "46": [3, 18.02, 19.915], "47": [3, 20.265, 21.371]};
   var S_SPRITES = {"0": [0, 0.0, 2.016], "1": [0, 2.366, 5.265], "2": [0, 5.615, 8.381], "3": [0, 8.731, 10.733], "4": [0, 11.083, 13.802], "5": [0, 14.152, 16.596], "6": [0, 16.946, 19.202], "7": [0, 19.552, 21.5], "8": [0, 21.85, 24.077], "9": [0, 24.427, 27.045], "10": [0, 27.395, 30.202], "11": [0, 30.552, 31.981], "12": [1, 0.0, 2.149], "13": [1, 2.499, 4.685], "14": [1, 5.035, 7.31], "15": [1, 7.66, 10.007], "16": [1, 10.357, 12.41], "17": [1, 12.76, 15.191], "18": [1, 15.541, 17.567], "19": [1, 17.917, 20.341], "20": [1, 20.691, 22.93], "21": [1, 23.28, 25.625], "22": [1, 25.975, 28.18], "23": [1, 28.53, 30.34], "24": [2, 0.0, 2.398], "25": [2, 2.748, 5.034], "26": [2, 5.384, 7.712], "27": [2, 8.062, 10.553], "28": [2, 10.903, 13.629], "29": [2, 13.979, 17.04], "30": [2, 17.39, 20.165], "31": [2, 20.515, 22.797], "32": [2, 23.147, 25.361], "33": [2, 25.711, 28.129], "34": [2, 28.479, 30.689], "35": [2, 31.039, 33.181], "36": [3, 0.0, 1.898], "37": [3, 2.248, 5.114], "38": [3, 5.464, 8.238], "39": [3, 8.588, 10.415], "40": [3, 10.765, 13.151], "41": [3, 13.501, 15.897], "42": [3, 16.247, 18.722], "43": [3, 19.072, 20.87], "44": [3, 21.22, 23.464], "45": [3, 23.814, 26.219], "46": [3, 26.569, 28.743], "47": [3, 29.093, 31.051]};
 
   var AUDIO_MAP = {};
   var SENT_MAP = {};
   var EX_MAP = {};
-  DAY33_WORDS.forEach(function(pair, i) {
+  AUDIO_DAY33_WORDS.forEach(function(pair, i) {
     var norm = pair[0].toLowerCase().replace(/[()]/g, '').trim();
     AUDIO_MAP[norm] = W_SPRITES[String(i)];
     SENT_MAP[norm] = S_SPRITES[String(i)];
@@ -895,6 +1082,13 @@ textarea {
 
   function todoKey(d) { return TODO_PREFIX + d; }
   function vKey(d) { return 'm1_vocab_' + d; }
+  function selfCheckKey(d) { return 'm1_selfcheck_' + d; }
+  function loadSelfCheck(d) {
+    try { return localStorage.getItem(selfCheckKey(d)) === '1'; } catch (e) { return false; }
+  }
+  function saveSelfCheck(d, on) {
+    try { localStorage.setItem(selfCheckKey(d), on ? '1' : '0'); } catch (e) {}
+  }
 
   function newItem(text) {
     return { id: 'it_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7), text: text, done: false };
@@ -1007,29 +1201,151 @@ textarea {
     setTimeout(function() { el.classList.remove('flash'); }, 950);
   }
 
+  function makeFreshVocab(customWords, customVer) {
+    return {
+      wordsText: customWords || defaultWordsText(),
+      customVer: customVer,
+      listVer: WORDS_VER,
+      step: 1,
+      cardIdx: 0,
+      listenCounts: {},
+      writeCounts: {},
+      quizQueue: [],
+      quizIdx: 0,
+      quizShowMeaning: false,
+      wrongList: [],
+      firstWrongSnapshot: [],
+      filter: 'all',
+      blankQueue: [],
+      blankIdx: 0,
+      blankStatus: 'new',
+      blankDraftValues: [],
+      blankWrongWords: [],
+      lastBlankResult: '',
+      mockQuestions: null,
+      mockIdx: 0,
+      mockScore: 0,
+      mockWrongs: [],
+      mockPicked: null,
+      lastMockResult: ''
+    };
+  }
   function loadVocab(d) {
     var customWords = localStorage.getItem('m1_custom_words');
     var customVer = localStorage.getItem('m1_custom_words_ver') || '';
     var v = getJSON(vKey(d), null);
-    if (!v || (customWords && v.customVer !== customVer)) {
-      v = {
-        wordsText: customWords || DAY33_WORDS.map(function(x){ return x[0] + ' - ' + x[1]; }).join('\n'),
-        customVer: customVer,
-        step: 1,
-        cardIdx: 0,
-        listenCounts: {},
-        writeCounts: {},
-        quizQueue: [],
-        quizIdx: 0,
-        quizShowMeaning: false,
-        wrongList: [],
-        firstWrongSnapshot: []
-      };
+    if (!v) return makeFreshVocab(customWords, customVer);
+    if (customWords && v.customVer !== customVer) return makeFreshVocab(customWords, customVer);
+    if (!customWords && v.listVer !== WORDS_VER) {
+      // 오늘 화면에 예전 단어 목록(DAY 33)이 저장돼 있으면 새 DAY 35 목록으로 새로 시작한다.
+      if (d === localToday()) return makeFreshVocab(null, '');
+      // 지난 날짜 기록은 그대로 두고 단계 번호만 새 흐름(5=빈칸, 6=완료)에 맞춘다.
+      if (v.step === 5 && v.done) v.step = 6;
+      v.listVer = WORDS_VER;
     }
-    if (v.done === undefined) v.done = (v.step === 5);
+    if (v.filter !== 'unknown') v.filter = 'all';
+    if (v.blankStatus !== 'wrong' && v.blankStatus !== 'correct' && v.blankStatus !== 'revealed') v.blankStatus = 'new';
+    if (v.blankIdx === undefined) v.blankIdx = 0;
+    if (!Array.isArray(v.blankQueue)) v.blankQueue = [];
+    if (!Array.isArray(v.blankDraftValues)) v.blankDraftValues = [];
+    if (!Array.isArray(v.blankWrongWords)) v.blankWrongWords = [];
+    if (v.lastBlankResult === undefined) v.lastBlankResult = '';
+    if (v.done === undefined) v.done = (v.step >= 6);
+    if (v.step > 6) v.step = 6;
     return v;
   }
   function saveVocab(d, v) { setJSON(vKey(d), v); }
+
+  function getScopeWords(v, allWords) {
+    var onlyUnknown = v.filter === 'unknown';
+    var out = [];
+    allWords.forEach(function(item, idx) {
+      var unk = isUnknownWord(item.w);
+      if (onlyUnknown && !unk) return;
+      out.push({ w: item.w, m: item.m, idx: idx, unknown: unk });
+    });
+    if (out.length === 0 && onlyUnknown) {
+      allWords.forEach(function(item, idx) {
+        out.push({ w: item.w, m: item.m, idx: idx, unknown: isUnknownWord(item.w) });
+      });
+    }
+    return out;
+  }
+
+  function applyFilterChange(v, filter) {
+    v.filter = filter === 'unknown' ? 'unknown' : 'all';
+    v.cardIdx = 0;
+    var allWords = parseWords(v.wordsText);
+    var scope = getScopeWords(v, allWords);
+    if (v.step === 2 || v.step === 3) {
+      v.quizQueue = scope.map(function(x) { return { w: x.w, m: x.m, unknown: x.unknown, idx: x.idx }; });
+      v.quizIdx = 0;
+      v.quizShowMeaning = false;
+      v.wrongList = [];
+      v.firstWrongSnapshot = [];
+      if (v.step === 3) v.step = 2;
+    } else if (v.step === 4) {
+      v.mockQuestions = null;
+    } else if (v.step === 5) {
+      startBlankQuiz(v, scope);
+    }
+  }
+
+  var SET_SIZE = 5;
+
+  // 스펠링 빈칸 위치: 글자(알파벳)만 세고, 3~4글자는 2개, 5글자 이상은 3개를 빈칸으로 둔다.
+  // 단어 첫 글자와 (5글자 이상은) 마지막 글자는 보여 준다.
+  function blankLetterPositions(word) {
+    var letterIdx = [];
+    for (var i = 0; i < word.length; i++) {
+      if (/[A-Za-z]/.test(word[i])) letterIdx.push(i);
+    }
+    var n = letterIdx.length;
+    if (n <= 1) return [];
+    var need = n <= 4 ? 2 : 3;
+    var chosen = [];
+    if (n === 3 || n === 4) {
+      chosen = [1, 2];
+    } else {
+      var cand = [];
+      for (var j = 1; j <= n - 2; j++) cand.push(j);
+      if (cand.length <= need) {
+        chosen = cand.slice();
+      } else {
+        for (var k = 0; k < need; k++) {
+          var pos = Math.round(k * (cand.length - 1) / (need - 1));
+          var pick = cand[pos];
+          while (chosen.indexOf(pick) !== -1 && pos < cand.length - 1) { pos += 1; pick = cand[pos]; }
+          while (chosen.indexOf(pick) !== -1 && pos > 0) { pos -= 1; pick = cand[pos]; }
+          if (chosen.indexOf(pick) === -1) chosen.push(pick);
+        }
+        chosen.sort(function(a, b) { return a - b; });
+      }
+    }
+    return chosen.map(function(ci) { return letterIdx[ci]; });
+  }
+  function makeBlankQuestion(item) {
+    return {
+      w: item.w,
+      m: item.m,
+      idx: item.idx,
+      unknown: item.unknown,
+      blanks: blankLetterPositions(item.w)
+    };
+  }
+  function blankAnswerLetters(q) {
+    return q.blanks.map(function(ci) { return q.w[ci].toLowerCase(); });
+  }
+  function startBlankQuiz(v, scopeWords) {
+    v.blankQueue = scopeWords.map(makeBlankQuestion);
+    v.blankIdx = 0;
+    v.blankStatus = 'new';
+    v.blankDraftValues = [];
+    v.blankWrongWords = [];
+    v.lastBlankResult = '';
+    v.step = 5;
+    v.done = false;
+  }
 
 
   function parseWords(text) {
@@ -1423,18 +1739,42 @@ textarea {
     head.style.marginBottom = '0';
     var h = document.createElement('h2');
     h.className = 'section-title';
-    h.textContent = localStorage.getItem('m1_custom_title') || '영단어 (능률VOCA DAY 33)';
+    h.textContent = localStorage.getItem('m1_custom_title') || DEFAULT_TITLE;
     var tag = document.createElement('span');
-    tag.className = 'tag ' + (v.done ? 'green' : 'amber');
-    tag.textContent = v.done ? '완료 ✓' : ('진행 ' + Math.min(v.step, 4) + '단계');
+    tag.className = 'tag ' + ((v.done || v.step >= 6) ? 'green' : 'amber');
+    tag.textContent = (v.done || v.step >= 6) ? '완료 ✓' : ('진행 ' + Math.min(v.step, 5) + '단계');
     head.appendChild(h);
     head.appendChild(tag);
     headCard.appendChild(head);
 
     var desc = document.createElement('div');
     desc.className = 'muted';
-    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트.';
+    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 뜻 테스트 → 모의 테스트 → 스펠링 빈칸 → 셀프테스트.';
     headCard.appendChild(desc);
+
+    var allWords = parseWords(v.wordsText);
+    var unknownCount = allWords.filter(function(x) { return isUnknownWord(x.w); }).length;
+    var filterRow = document.createElement('div');
+    filterRow.className = 'filter-row';
+    filterRow.setAttribute('role', 'group');
+    filterRow.setAttribute('aria-label', '단어 범위 선택');
+    [['all', '전체 (' + allWords.length + '개)'], ['unknown', '모르는 단어만 (' + unknownCount + '개)']].forEach(function(pair) {
+      var fb = document.createElement('button');
+      fb.type = 'button';
+      fb.className = 'filter-btn' + (v.filter === pair[0] ? ' active' : '');
+      fb.textContent = pair[1];
+      fb.dataset.filter = pair[0];
+      if (pair[0] === 'unknown' && unknownCount === 0) fb.disabled = true;
+      fb.addEventListener('click', function() {
+        if (v.filter === pair[0]) return;
+        stopAudio();
+        applyFilterChange(v, pair[0]);
+        saveVocab(activeDate, v);
+        render();
+      });
+      filterRow.appendChild(fb);
+    });
+    headCard.appendChild(filterRow);
 
     el.appendChild(headCard);
 
@@ -1443,6 +1783,53 @@ textarea {
     wrap.style.marginTop = '12px';
     wrap.appendChild(buildVocabPanel(v));
     el.appendChild(wrap);
+
+    if (allWords.length > 0) el.appendChild(buildSelfCheckCard());
+  }
+
+  function buildSelfCheckCard() {
+    var checked = loadSelfCheck(activeDate);
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginTop = '12px';
+    card.style.display = 'flex';
+    card.style.flexDirection = 'column';
+    card.style.gap = '10px';
+
+    var head = document.createElement('div');
+    head.className = 'section-head';
+    head.style.marginBottom = '0';
+    var title = document.createElement('h2');
+    title.className = 'section-title';
+    title.textContent = '마지막 단계 · 셀프테스트';
+    var tag = document.createElement('span');
+    tag.className = 'tag ' + (checked ? 'green' : '');
+    tag.textContent = checked ? '체크 완료 ✓' : '아직 안 함';
+    head.appendChild(title);
+    head.appendChild(tag);
+    card.appendChild(head);
+
+    var desc = document.createElement('div');
+    desc.className = 'muted';
+    desc.textContent = '모르는 단어를 노트에 직접 쓰면서 스스로 테스트해 봤나요? 다 하면 아래에 체크해 주세요.';
+    card.appendChild(desc);
+
+    var row = document.createElement('label');
+    row.className = 'selfcheck-row' + (checked ? ' checked' : '');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'selfCheckBox';
+    cb.checked = checked;
+    var txt = document.createElement('span');
+    txt.textContent = '✍️ 모르는 단어 쓰면서 셀프테스트 보기';
+    cb.addEventListener('change', function() {
+      saveSelfCheck(activeDate, cb.checked);
+      render();
+    });
+    row.appendChild(cb);
+    row.appendChild(txt);
+    card.appendChild(row);
+    return card;
   }
 
   function buildVocabPanel(v) {
@@ -1451,8 +1838,8 @@ textarea {
     var p = document.createElement('div');
     p.className = 'panel';
 
-    var words = parseWords(v.wordsText);
-    if (words.length === 0) {
+    var allWords = parseWords(v.wordsText);
+    if (allWords.length === 0) {
       var emptyMsg = document.createElement('div');
       emptyMsg.className = 'muted';
       emptyMsg.textContent = '아직 오늘의 영단어 리스트가 없어요. [엄마 확인 · 단어 입력] 탭에서 오늘의 단어를 입력해 주세요!';
@@ -1470,10 +1857,11 @@ textarea {
       p.appendChild(goParent);
       return p;
     }
+    var words = getScopeWords(v, allWords);
 
     var stepsBar = document.createElement('div');
     stepsBar.className = 'steps';
-    ['1. 4듣·4말·4쓰·예문', '2. 뜻 테스트', '3. 오답 재시험', '4. 모의 테스트'].forEach(function(label, i) {
+    ['1. 4듣·4말·4쓰', '2. 뜻 테스트', '3. 오답 재시험', '4. 모의 테스트', '5. 스펠링 빈칸', '6. 셀프테스트'].forEach(function(label, i) {
       var st = i + 1;
       var el = document.createElement('div');
       el.className = 'step-pill' + (v.step > st ? ' done' : (v.step === st ? ' active' : ''));
@@ -1485,9 +1873,10 @@ textarea {
     if (v.step === 1) {
       var idx = Math.min(v.cardIdx || 0, words.length - 1);
       var item = words[idx];
-      var lCnt = v.listenCounts[idx] || 0;
-      var wCnt = v.writeCounts[idx] || 0;
-      var doneTotal = words.filter(function(_, i){ return isWordDone(v, i); }).length;
+      var wKey = item.idx;
+      var lCnt = v.listenCounts[wKey] || 0;
+      var wCnt = v.writeCounts[wKey] || 0;
+      var doneTotal = words.filter(function(x){ return isWordDone(v, x.idx); }).length;
 
       var qbox = document.createElement('div');
       qbox.className = 'quiz-box';
@@ -1503,6 +1892,13 @@ textarea {
       var qm = document.createElement('div');
       qm.className = 'quiz-meaning';
       qm.textContent = item.m;
+      var badgeRow1 = document.createElement('div');
+      if (item.unknown) {
+        var unkBadge1 = document.createElement('span');
+        unkBadge1.className = 'tag blue';
+        unkBadge1.textContent = '모르는 단어';
+        badgeRow1.appendChild(unkBadge1);
+      }
 
       var audioRow = document.createElement('div');
       audioRow.className = 'field-row';
@@ -1515,7 +1911,7 @@ textarea {
       listen1Btn.addEventListener('click', function() {
         stopAudio();
         playWordOnce(item.w);
-        v.listenCounts[idx] = Math.min(4, (v.listenCounts[idx] || 0) + 1);
+        v.listenCounts[wKey] = Math.min(4, (v.listenCounts[wKey] || 0) + 1);
         saveVocab(activeDate, v);
         render();
       });
@@ -1541,7 +1937,7 @@ textarea {
             return;
           }
           count += 1;
-          v.listenCounts[idx] = Math.min(4, Math.max(v.listenCounts[idx] || 0, count));
+          v.listenCounts[wKey] = Math.min(4, Math.max(v.listenCounts[wKey] || 0, count));
           saveVocab(activeDate, v);
           playWordOnce(item.w, function() {
             if (!isPlaying4x) return;
@@ -1573,9 +1969,9 @@ textarea {
           b.className = 'count-pill' + (wCnt >= num ? ' done' : '');
           b.textContent = num + '번';
           b.addEventListener('click', function() {
-            v.writeCounts[idx] = (wCnt === num) ? num - 1 : num;
+            v.writeCounts[wKey] = (wCnt === num) ? num - 1 : num;
             saveVocab(activeDate, v);
-            if (isWordDone(v, idx) && idx + 1 < words.length) {
+            if (isWordDone(v, wKey) && idx + 1 < words.length) {
               v.cardIdx = idx + 1;
               saveVocab(activeDate, v);
             }
@@ -1617,6 +2013,7 @@ textarea {
 
       qbox.appendChild(prog);
       qbox.appendChild(qw);
+      if (item.unknown) qbox.appendChild(badgeRow1);
       qbox.appendChild(qm);
       qbox.appendChild(audioRow);
 
@@ -1667,8 +2064,8 @@ textarea {
       words.forEach(function(wItem, i) {
         var ch = document.createElement('button');
         ch.type = 'button';
-        ch.className = 'word-chip' + (i === idx ? ' cur' : (isWordDone(v, i) ? ' done' : ''));
-        ch.textContent = (i + 1) + '. ' + wItem.w;
+        ch.className = 'word-chip' + (i === idx ? ' cur' : (isWordDone(v, wItem.idx) ? ' done' : ''));
+        ch.textContent = (i + 1) + '. ' + wItem.w + (wItem.unknown ? ' ★' : '');
         ch.addEventListener('click', function() {
           stopAudio();
           v.cardIdx = i;
@@ -1679,7 +2076,7 @@ textarea {
       });
       p.appendChild(chips);
 
-      var allDone = words.every(function(_, i){ return isWordDone(v, i); });
+      var allDone = words.every(function(x){ return isWordDone(v, x.idx); });
       var nextB = document.createElement('button');
       nextB.type = 'button';
       nextB.className = 'btn primary';
@@ -1688,11 +2085,17 @@ textarea {
       nextB.addEventListener('click', function() {
         stopAudio();
         v.step = 2;
-        v.quizQueue = words.map(function(x){ return { w: x.w, m: x.m }; });
+        v.quizQueue = words.map(function(x){ return { w: x.w, m: x.m, unknown: x.unknown, idx: x.idx }; });
         v.quizIdx = 0;
         v.quizShowMeaning = false;
         v.wrongList = [];
         v.firstWrongSnapshot = [];
+        v.blankQueue = [];
+        v.blankIdx = 0;
+        v.blankStatus = 'new';
+        v.blankDraftValues = [];
+        v.blankWrongWords = [];
+        v.lastBlankResult = '';
         saveVocab(activeDate, v);
         render();
       });
@@ -1740,13 +2143,31 @@ textarea {
 
       var qbox = document.createElement('div');
       qbox.className = 'quiz-box';
+      if (v.step === 2 && v.quizIdx > 0 && v.quizIdx % SET_SIZE === 0) {
+        var setDone2 = document.createElement('div');
+        setDone2.className = 'set-done';
+        setDone2.textContent = '🎉 5문제 세트 완료! ' + v.quizIdx + '문제 끝났어요. 다음 세트 가요!';
+        qbox.appendChild(setDone2);
+      }
       var prog = document.createElement('div');
       prog.className = 'muted';
-      prog.textContent = (v.step === 2 ? '2단계 1차 테스트' : '3단계 오답 재시험') + ' · ' + (v.quizIdx + 1) + ' / ' + v.quizQueue.length;
+      prog.textContent = (v.step === 2 ? '2단계 1차 테스트' : '3단계 오답 재시험') + ' · ' + (v.quizIdx + 1) + ' / ' + v.quizQueue.length
+        + (v.step === 2 ? ' · 세트 ' + (Math.floor(v.quizIdx / SET_SIZE) + 1) + '/' + Math.ceil(v.quizQueue.length / SET_SIZE) : '');
 
       var qw = document.createElement('div');
       qw.className = 'quiz-word';
       qw.textContent = cur.w;
+      if (cur.unknown) {
+        var unkBadge2 = document.createElement('span');
+        unkBadge2.className = 'tag blue';
+        unkBadge2.textContent = '모르는 단어';
+        qbox.appendChild(prog);
+        qbox.appendChild(qw);
+        qbox.appendChild(unkBadge2);
+      } else {
+        qbox.appendChild(prog);
+        qbox.appendChild(qw);
+      }
 
       var listenQuizBtn = document.createElement('button');
       listenQuizBtn.type = 'button';
@@ -1757,8 +2178,6 @@ textarea {
         playWordOnce(cur.w);
       });
 
-      qbox.appendChild(prog);
-      qbox.appendChild(qw);
       qbox.appendChild(listenQuizBtn);
 
       if (!v.quizShowMeaning) {
@@ -1914,8 +2333,7 @@ textarea {
             v.mockPicked = null;
             if (v.mockIdx >= v.mockQuestions.length) {
               v.lastMockResult = v.mockScore + ' / ' + v.mockQuestions.length + ' (' + Math.round(v.mockScore / v.mockQuestions.length * 100) + '%)';
-              v.step = 5;
-              v.done = true;
+              startBlankQuiz(v, words);
             }
             saveVocab(activeDate, v);
             render();
@@ -1924,18 +2342,264 @@ textarea {
         }
         p.appendChild(mbox);
       }
+    } else if (v.step === 5) {
+      if (!v.blankQueue || v.blankQueue.length === 0) {
+        startBlankQuiz(v, words);
+        saveVocab(activeDate, v);
+        render();
+        return p;
+      }
+      var bq = v.blankQueue;
+      if (v.blankIdx >= bq.length) {
+        var solvedAll = bq.length - v.blankWrongWords.length;
+        v.lastBlankResult = solvedAll + ' / ' + bq.length + ' (' + Math.round(solvedAll / bq.length * 100) + '%)';
+        v.step = 6;
+        v.done = true;
+        saveVocab(activeDate, v);
+        render();
+        return p;
+      }
+      var bcur = bq[v.blankIdx];
+      var bStatus = v.blankStatus || 'new';
+      var answers = blankAnswerLetters(bcur);
+      if (!v.blankDraftValues || v.blankDraftValues.length !== answers.length) {
+        v.blankDraftValues = answers.map(function(){ return ''; });
+      }
+      var bbox = document.createElement('div');
+      bbox.className = 'quiz-box';
+
+      var bTop = document.createElement('div');
+      bTop.style.display = 'flex';
+      bTop.style.alignItems = 'center';
+      bTop.style.justifyContent = 'space-between';
+      bTop.style.gap = '8px';
+      var bProg = document.createElement('div');
+      bProg.className = 'muted';
+      bProg.style.textAlign = 'left';
+      var setTotal = Math.ceil(bq.length / SET_SIZE);
+      var setNo = Math.floor(v.blankIdx / SET_SIZE) + 1;
+      var inSet = (v.blankIdx % SET_SIZE) + 1;
+      bProg.textContent = '5단계 스펠링 빈칸 · ' + (v.blankIdx + 1) + ' / ' + bq.length;
+      var setBadge = document.createElement('span');
+      setBadge.className = 'set-badge';
+      setBadge.textContent = '세트 ' + setNo + '/' + setTotal + ' · ' + inSet + '/' + Math.min(SET_SIZE, bq.length - (setNo - 1) * SET_SIZE);
+      bTop.appendChild(bProg);
+      bTop.appendChild(setBadge);
+      bbox.appendChild(bTop);
+
+      var bTitle = document.createElement('div');
+      bTitle.className = 'muted';
+      bTitle.textContent = '뜻을 보고, 빈칸에 알맞은 알파벳을 하나씩 넣어 보세요.';
+      bbox.appendChild(bTitle);
+
+      var bMeaning = document.createElement('div');
+      bMeaning.className = 'quiz-meaning';
+      bMeaning.textContent = bcur.m;
+      bbox.appendChild(bMeaning);
+
+      if (bcur.unknown) {
+        var unkBadge3 = document.createElement('span');
+        unkBadge3.className = 'tag blue';
+        unkBadge3.textContent = '모르는 단어';
+        bbox.appendChild(unkBadge3);
+      }
+
+      var tileRow = document.createElement('div');
+      tileRow.className = 'blank-word';
+      tileRow.setAttribute('aria-label', '스펠링 빈칸');
+      var fb = document.createElement('div');
+      fb.className = 'blank-feedback';
+      var inputEls = [];
+      var checkBlank = function() {
+        if (bStatus !== 'new' && bStatus !== 'wrong') return;
+        var vals = answers.map(function(_, bi) {
+          var el = inputEls[bi];
+          var val = el ? el.value.replace(/[^A-Za-z]/g, '').slice(0, 1).toLowerCase() : '';
+          if (el) el.value = val;
+          v.blankDraftValues[bi] = val;
+          return val;
+        });
+        if (vals.some(function(x) { return !x; })) {
+          fb.className = 'blank-feedback bad';
+          fb.textContent = '빈칸을 모두 채워 주세요.';
+          return;
+        }
+        var allOk = vals.every(function(x, bi) { return x === answers[bi]; });
+        if (allOk) {
+          v.blankStatus = 'correct';
+        } else {
+          if (v.blankWrongWords.indexOf(bcur.w) === -1) v.blankWrongWords.push(bcur.w);
+          v.blankStatus = 'wrong';
+        }
+        saveVocab(activeDate, v);
+        render();
+      };
+      var blankPosSet = {};
+      bcur.blanks.forEach(function(ci) { blankPosSet[ci] = true; });
+      var blankOrder = 0;
+      var wordStr = bcur.w;
+      for (var ci = 0; ci < wordStr.length; ci++) {
+        var ch = wordStr[ci];
+        if (ch === ' ') {
+          var gapEl = document.createElement('span');
+          gapEl.className = 'letter-gap';
+          tileRow.appendChild(gapEl);
+        } else if (/[A-Za-z]/.test(ch) && blankPosSet[ci]) {
+          (function(bi) {
+            var inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'blank-input';
+            inp.maxLength = 1;
+            inp.inputMode = 'latin';
+            inp.setAttribute('autocapitalize', 'off');
+            inp.setAttribute('autocomplete', 'off');
+            inp.setAttribute('spellcheck', 'false');
+            inp.setAttribute('autocorrect', 'off');
+            inp.setAttribute('aria-label', (bi + 1) + '번째 빈칸');
+            inp.dataset.blank = String(bi);
+            inp.value = v.blankDraftValues[bi] || '';
+            if (bStatus === 'correct') inp.classList.add('ok');
+            else if (bStatus === 'revealed') inp.classList.add('revealed');
+            else if (bStatus === 'wrong' && inp.value && inp.value.toLowerCase() !== answers[bi]) inp.classList.add('bad');
+            if (bStatus !== 'new' && bStatus !== 'wrong') inp.disabled = true;
+            inp.addEventListener('input', function() {
+              var val = inp.value.replace(/[^A-Za-z]/g, '').slice(0, 1).toLowerCase();
+              inp.value = val;
+              inp.classList.remove('bad');
+              v.blankDraftValues[bi] = val;
+              if (val) {
+                var nextEl = inputEls[bi + 1];
+                if (nextEl) { try { nextEl.focus(); } catch (e) {} }
+              }
+            });
+            inp.addEventListener('keydown', function(e) {
+              if (e.key === 'Backspace' && !inp.value) {
+                var prevEl = inputEls[bi - 1];
+                if (prevEl) { e.preventDefault(); try { prevEl.focus(); } catch (err) {} }
+              } else if (e.key === 'Enter') {
+                e.preventDefault();
+                checkBlank();
+              }
+            });
+            inputEls[bi] = inp;
+            tileRow.appendChild(inp);
+          })(blankOrder);
+          blankOrder += 1;
+        } else {
+          var tEl = document.createElement('span');
+          tEl.className = 'letter-tile' + (/[A-Za-z]/.test(ch) ? '' : ' punct');
+          tEl.textContent = ch;
+          tileRow.appendChild(tEl);
+        }
+      }
+      bbox.appendChild(tileRow);
+
+      if (bStatus === 'correct') {
+        fb.className = 'blank-feedback ok';
+        fb.textContent = '정답이에요! 🎉';
+      } else if (bStatus === 'revealed') {
+        fb.className = 'blank-feedback bad';
+        fb.textContent = '정답을 확인했어요. ' + bcur.w + ' — 다음에는 꼭 맞혀 봐요!';
+      } else if (bStatus === 'wrong') {
+        fb.className = 'blank-feedback bad';
+        fb.textContent = '아쉬워요! 빨간 칸을 다시 확인하고 고쳐서 다시 눌러 봐요.';
+      }
+      bbox.appendChild(fb);
+
+      var ttsBtn = document.createElement('button');
+      ttsBtn.type = 'button';
+      ttsBtn.className = 'btn small';
+      ttsBtn.style.alignSelf = 'center';
+      ttsBtn.textContent = '🔊 발음 듣기';
+      ttsBtn.addEventListener('click', function() {
+        stopAudio();
+        playWordOnce(bcur.w);
+      });
+      bbox.appendChild(ttsBtn);
+
+      if (bStatus === 'new' || bStatus === 'wrong') {
+        var checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'btn primary';
+        checkBtn.textContent = '정답 확인';
+        checkBtn.addEventListener('click', checkBlank);
+        bbox.appendChild(checkBtn);
+      }
+      if (bStatus === 'wrong') {
+        var revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.className = 'btn';
+        revealBtn.textContent = '정답 보기';
+        revealBtn.addEventListener('click', function() {
+          v.blankDraftValues = answers.slice();
+          if (v.blankWrongWords.indexOf(bcur.w) === -1) v.blankWrongWords.push(bcur.w);
+          v.blankStatus = 'revealed';
+          saveVocab(activeDate, v);
+          render();
+        });
+        bbox.appendChild(revealBtn);
+      }
+      if (bStatus === 'correct' || bStatus === 'revealed') {
+        var nextIdx = v.blankIdx + 1;
+        var setBoundary = nextIdx < bq.length && nextIdx % SET_SIZE === 0;
+        if (setBoundary) {
+          var setDone3 = document.createElement('div');
+          setDone3.className = 'set-done';
+          setDone3.textContent = '🎉 5문제 세트 완료! ' + nextIdx + '문제 끝났어요. 조금 쉬었다가 다음 세트 가요!';
+          bbox.appendChild(setDone3);
+        }
+        var nextBlank = document.createElement('button');
+        nextBlank.type = 'button';
+        nextBlank.className = 'btn primary';
+        nextBlank.textContent = nextIdx >= bq.length ? '결과 보기' : (setBoundary ? '다음 세트 시작 →' : '다음 문제 →');
+        nextBlank.addEventListener('click', function() {
+          if (nextIdx >= bq.length) {
+            var solved = bq.length - v.blankWrongWords.length;
+            v.lastBlankResult = solved + ' / ' + bq.length + ' (' + Math.round(solved / bq.length * 100) + '%)';
+            v.blankIdx = nextIdx;
+            v.step = 6;
+            v.done = true;
+          } else {
+            v.blankIdx = nextIdx;
+            v.blankStatus = 'new';
+            v.blankDraftValues = [];
+          }
+          saveVocab(activeDate, v);
+          render();
+        });
+        bbox.appendChild(nextBlank);
+      }
+      p.appendChild(bbox);
+      if (bStatus === 'wrong') {
+        setTimeout(function() {
+          var firstBad = bbox.querySelector('.blank-input.bad');
+          if (firstBad) { try { firstBad.focus(); } catch (e) {} }
+        }, 0);
+      }
     } else {
       var doneBox = document.createElement('div');
       doneBox.className = 'quiz-box';
-      doneBox.innerHTML = '<div style="font-size:18px;font-weight:700;color:var(--green);">영단어 4단계 & 모의 테스트 완료!</div>'
-        + '<div style="font-size:24px;font-weight:700;">' + escapeHtml(v.lastMockResult || '') + '</div>'
-        + (v.mockWrongs && v.mockWrongs.length ? '<div class="muted">틀린 단어: ' + escapeHtml(v.mockWrongs.join(', ')) + '</div>' : '<div class="muted">모의 테스트 만점이에요!</div>');
+      doneBox.innerHTML = '<div style="font-size:18px;font-weight:700;color:var(--green);">영단어 5단계 & 모의 테스트 완료!</div>'
+        + (v.lastMockResult ? '<div class="muted">모의 테스트: ' + escapeHtml(v.lastMockResult) + '</div>' : '')
+        + (v.lastBlankResult ? '<div style="font-size:22px;font-weight:700;">스펠링 빈칸: ' + escapeHtml(v.lastBlankResult) + '</div>' : '')
+        + (v.blankWrongWords && v.blankWrongWords.length ? '<div class="muted">빈칸에서 틀린 단어: ' + escapeHtml(v.blankWrongWords.join(', ')) + '</div>' : '<div class="muted">스펠링 빈칸도 만점이에요!</div>')
+        + '<div class="muted">아래 <strong>✍️ 모르는 단어 쓰면서 셀프테스트 보기</strong>까지 체크하면 오늘 영단어 학습 끝!</div>';
 
       var btnRow2 = document.createElement('div');
       btnRow2.className = 'field-row';
+      var retryBlank = document.createElement('button');
+      retryBlank.type = 'button';
+      retryBlank.className = 'btn primary';
+      retryBlank.style.flex = '1';
+      retryBlank.textContent = '스펠링 빈칸 다시 보기';
+      retryBlank.addEventListener('click', function() {
+        startBlankQuiz(v, words);
+        saveVocab(activeDate, v);
+        render();
+      });
       var retryMock = document.createElement('button');
       retryMock.type = 'button';
-      retryMock.className = 'btn primary';
+      retryMock.className = 'btn';
       retryMock.style.flex = '1';
       retryMock.textContent = '모의 테스트 다시 보기';
       retryMock.addEventListener('click', function() {
@@ -1955,10 +2619,23 @@ textarea {
         v.cardIdx = 0;
         v.listenCounts = {};
         v.writeCounts = {};
+        v.quizQueue = [];
+        v.quizIdx = 0;
+        v.quizShowMeaning = false;
+        v.wrongList = [];
+        v.firstWrongSnapshot = [];
+        v.mockQuestions = null;
+        v.blankQueue = [];
+        v.blankIdx = 0;
+        v.blankStatus = 'new';
+        v.blankDraftValues = [];
+        v.blankWrongWords = [];
+        v.lastBlankResult = '';
         v.done = false;
         saveVocab(activeDate, v);
         render();
       });
+      btnRow2.appendChild(retryBlank);
       btnRow2.appendChild(retryMock);
       btnRow2.appendChild(resetB);
       doneBox.appendChild(btnRow2);
@@ -2079,14 +2756,22 @@ textarea {
     vocabLine.className = 'stat-row';
     vocabLine.style.padding = '0';
     vocabLine.innerHTML = '<span class="muted">영단어 진행</span><span>'
-      + (v.done || v.step === 5 ? ('완료 ✓ · 모의 테스트 ' + escapeHtml(v.lastMockResult || '완료')) : ('진행 중 · ' + Math.min(v.step, 4) + '단계'))
+      + (v.done || v.step >= 6 ? ('완료 ✓ · 모의 테스트 ' + escapeHtml(v.lastMockResult || '완료') + (v.lastBlankResult ? ' · 빈칸 ' + escapeHtml(v.lastBlankResult) : '')) : ('진행 중 · ' + Math.min(v.step, 5) + '단계'))
       + (v.firstWrongSnapshot && v.firstWrongSnapshot.length ? ' · 1차 오답: ' + escapeHtml(v.firstWrongSnapshot.join(', ')) : '')
       + '</span>';
     vCard.appendChild(vocabLine);
 
+    var scChecked = loadSelfCheck(activeDate);
+    var scLine = document.createElement('div');
+    scLine.className = 'stat-row';
+    scLine.style.padding = '0';
+    scLine.innerHTML = '<span class="muted">모르는 단어 쓰면서 셀프테스트 (' + (activeDate === localToday() ? '오늘' : escapeHtml(shortDate(activeDate))) + ')</span>'
+      + '<strong id="selfCheckStatus" style="color:' + (scChecked ? 'var(--green)' : 'var(--quiet)') + ';">' + (scChecked ? '✅ 체크함' : '○ 아직 안 함') + '</strong>';
+    vCard.appendChild(scLine);
+
     var vDesc = document.createElement('div');
     vDesc.className = 'muted';
-    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 직접 수정할 수 있어요. 새 단어장은 체리 채팅창에 사진으로 보내 주시면 바로 반영해 드려요.';
+    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 직접 수정할 수 있어요. 단어를 고치고 저장하면 1단계부터 다시 시작해요.';
     vCard.appendChild(vDesc);
 
     var vTa = document.createElement('textarea');
@@ -2121,6 +2806,14 @@ textarea {
       v.quizShowMeaning = false;
       v.wrongList = [];
       v.firstWrongSnapshot = [];
+      v.blankQueue = [];
+      v.blankIdx = 0;
+      v.blankStatus = 'new';
+      v.blankDraftValues = [];
+      v.blankWrongWords = [];
+      v.lastBlankResult = '';
+      v.mockQuestions = null;
+      v.lastMockResult = '';
       v.done = false;
       saveVocab(activeDate, v);
       vSaveMsg.textContent = parseWords(v.wordsText).length + '개 단어가 저장되었어요!';
