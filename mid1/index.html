@@ -1433,16 +1433,8 @@ textarea {
 
     var desc = document.createElement('div');
     desc.className = 'muted';
-    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트. 새 단어장 사진을 채팅으로 보내시면 바로 바꿔 드려요.';
+    desc.textContent = '4번 듣고 · 4번 따라하고 · 4번 쓰고 → 테스트. 새 단어장은 체리 채팅창에 사진으로 보내 주시면 바로 반영해 드려요.';
     headCard.appendChild(desc);
-
-    var photoPrompt = document.createElement('a');
-    photoPrompt.href = 'prompt:이 사진 속 영단어 목록을 중1 공부 루틴 영단어 탭에 반영해 줘';
-    photoPrompt.className = 'btn ghost';
-    photoPrompt.style.textDecoration = 'none';
-    photoPrompt.style.textAlign = 'center';
-    photoPrompt.textContent = '📸 단어장 사진 보내서 반영하기';
-    headCard.appendChild(photoPrompt);
 
     el.appendChild(headCard);
 
@@ -2094,16 +2086,8 @@ textarea {
 
     var vDesc = document.createElement('div');
     vDesc.className = 'muted';
-    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 수정하거나, 아래 버튼으로 단어장 사진을 찍어 보내시면 바로 반영해 드려요.';
+    vDesc.textContent = '한 줄에 하나씩 "단어 - 뜻" 형식으로 직접 수정할 수 있어요. 새 단어장은 체리 채팅창에 사진으로 보내 주시면 바로 반영해 드려요.';
     vCard.appendChild(vDesc);
-
-    var vPhotoPrompt = document.createElement('a');
-    vPhotoPrompt.href = 'prompt:이 사진 속 영단어 목록을 중1 공부 루틴 영단어 탭에 반영해 줘';
-    vPhotoPrompt.className = 'btn ghost';
-    vPhotoPrompt.style.textDecoration = 'none';
-    vPhotoPrompt.style.textAlign = 'center';
-    vPhotoPrompt.textContent = '📸 단어장 사진 보내서 반영하기';
-    vCard.appendChild(vPhotoPrompt);
 
     var vTa = document.createElement('textarea');
     vTa.style.minHeight = '160px';
