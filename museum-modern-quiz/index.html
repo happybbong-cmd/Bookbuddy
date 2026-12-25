@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모던 아트 5문제 퀴즈</title>
+<style>
+/* own-look
+   이 페이지가 될 수 있는 것 셋:
+   ① 미술관 벽에 걸린 작품과 이름표 — 회벽, 프레임, 스포트라이트 (스크린샷
+   ② 그림책 두 쪽에 얹힌 그림과 문제 — 크림 종이, 붓글씨 같은 제목, 책등 접힘
+   ③ 전시장 보물찾기 도장 카드 — 크림 판지, 5칸 도장, 머스터드/테라코타 잉크
+   고른 것: ①+③ 《모던 아트의 탄생》 전시 가족 코너의 '그림 엽서 문제 카드'.
+   바탕은 크림 #F4ECDC, 글은 딥네이비 #1D2743, 포인트는 머스터드·테라코타.
+   문제마다 한 장의 그림 엽서(인라인 SVG)가 액자에 걸리고, 아래에 문제와 보기,
+   다 풀면 도장 5칸이 찍힌 결과 카드가 놓인다.
+   어두운 모드는 같은 벽에 조명만 끈 밤의 갤러리(딥네이비 바탕, 크림 글).
+*/
+:root{
+  color-scheme: light;
+  --paper:#F4ECDC;
+  --paper-wash:#FCF6E8;
+  --card:#FFFBF1;
+  --ink:#1D2743;
+  --ink-soft:#414B65;
+  --muted:#6A6049;
+  --strong:#1F2B4D;
+  --strong-soft:#E7EBF4;
+  --on-strong:#FFF8E7;
+  --gold:#8A5B07;
+  --gold-bg:#F8EAC6;
+  --gold-line:#DDB86A;
+  --green:#1F5C3B;
+  --green-bg:#DDEFE2;
+  --green-line:#8EBCA0;
+  --green-solid:#1F5C3B;
+  --green-on:#FFFFFF;
+  --red:#9E2F27;
+  --red-bg:#F8DFDA;
+  --red-line:#DC9E93;
+  --red-solid:#9E2F27;
+  --red-on:#FFFFFF;
+  --line:#E0D2B4;
+  --line-strong:#C9B78F;
+  --shadow:0 10px 24px rgba(58,42,16,.10);
+  --display:'Hahmlet','Nanum Myeongjo','Batang',Georgia,serif;
+  --round:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --read:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#10162B;
+    --paper-wash:#151C36;
+    --card:#1B2340;
+    --ink:#F5EEDF;
+    --ink-soft:#D4CEBF;
+    --muted:#ADA895;
+    --strong:#F5EEDF;
+    --strong-soft:#2B3353;
+    --on-strong:#1B2340;
+    --gold:#EDBB57;
+    --gold-bg:#3A3117;
+    --gold-line:#7A6127;
+    --green:#86D9A4;
+    --green-bg:#1E3A2C;
+    --green-line:#3E7A5A;
+    --green-solid:#86D9A4;
+    --green-on:#10162B;
+    --red:#F49A8C;
+    --red-bg:#43211D;
+    --red-line:#8A4A42;
+    --red-solid:#F49A8C;
+    --red-on:#10162B;
+    --line:#343D5D;
+    --line-strong:#4D5679;
+    --shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;max-width:100%;overflow-x:hidden;}
+body{
+  background:
+    radial-gradient(120% 60% at 8% 0%, var(--paper-wash) 0%, rgba(252,246,232,0) 55%),
+    radial-gradient(90% 50% at 95% 12%, var(--gold-bg) 0%, rgba(248,234,198,0) 55%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--read);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  min-height:100vh;
+  min-height:100dvh;
+}
+@media (prefers-color-scheme: dark){
+  body{
+    background:
+      radial-gradient(120% 60% at 8% 0%, var(--paper-wash) 0%, rgba(21,28,54,0) 55%),
+      radial-gradient(90% 50% at 95% 12%, #241F14 0%, rgba(36,31,20,0) 55%),
+      var(--paper);
+  }
+}
+[hidden]{display:none !important;}
+.display{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;}
+button{font-family:inherit;color:inherit;}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+.app{
+  max-width:600px;
+  margin:0 auto;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));
+  min-width:0;
+}
+
+/* ============ 머리말 ============ */
+.top{text-align:center;padding:6px 0 14px;}
+.kicker{
+  display:inline-block;margin:0 0 6px;padding:3px 12px;border-radius:999px;
+  background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line);
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;
+}
+.top h1{margin:0;font-size:29px;line-height:1.25;color:var(--strong);word-break:keep-all;}
+.top .sub{margin:6px 0 0;font-size:13px;color:var(--muted);word-break:keep-all;}
+
+/* ============ 진행 표시 ============ */
+.progress-wrap{margin:2px 0 12px;}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;}
+.pdots{display:flex;gap:7px;align-items:center;}
+.pdot{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:2px solid var(--line-strong);
+  transition:background .2s, border-color .2s;
+}
+.pdot.pcur{box-shadow:0 0 0 3px var(--gold-bg);border-color:var(--strong);transform:scale(1.15);}
+.pdot.pok{background:var(--green-solid);border-color:var(--green-solid);}
+.pdot.pno{background:var(--red-solid);border-color:var(--red-solid);}
+.progress-text{
+  margin:0;font-family:var(--round);font-size:16px;color:var(--strong);
+  letter-spacing:.02em;white-space:nowrap;
+}
+.pbar{height:8px;border-radius:999px;background:var(--card);border:1px solid var(--line-strong);overflow:hidden;}
+.pbar-fill{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg, var(--gold-line), var(--gold));
+  transition:width .35s ease;
+}
+
+/* ============ 문제 카드 ============ */
+.qcard{
+  background:var(--card);border:1.5px solid var(--strong);border-radius:20px;
+  padding:14px 16px 18px;box-shadow:var(--shadow);min-width:0;
+}
+.frame{
+  border-radius:12px;border:1.5px solid var(--strong);overflow:hidden;
+  background:var(--card);
+  padding:6px;
+}
+.frame svg{display:block;width:100%;height:clamp(96px,27vw,150px);border-radius:7px;}
+.frame-cap{
+  margin:5px 2px 0;font-size:11.5px;color:var(--muted);text-align:right;
+  letter-spacing:.01em;line-height:1.4;
+}
+.q-head{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;}
+.chip{
+  display:inline-block;padding:2px 10px;border-radius:999px;
+  background:var(--strong-soft);color:var(--strong);border:1px solid var(--line-strong);
+  font-size:12px;font-weight:800;letter-spacing:.01em;line-height:1.5;
+}
+.q-title{margin:0;font-size:20px;line-height:1.35;color:var(--strong);word-break:keep-all;}
+.q-text{margin:8px 0 0;font-size:16.5px;line-height:1.68;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.q-text strong{
+  font-weight:800;color:var(--strong);
+  background:linear-gradient(transparent 62%, var(--gold-bg) 0);
+  padding:0 2px;border-radius:3px;
+}
+
+/* ============ 보기 ============ */
+.options{display:grid;gap:10px;margin-top:14px;}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:58px;
+  padding:13px 14px;border-radius:14px;text-align:left;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--line-strong);
+  color:var(--ink);font-size:17px;font-weight:600;line-height:1.45;
+  word-break:keep-all;overflow-wrap:anywhere;
+  box-shadow:0 2px 0 rgba(58,42,16,.07);
+  transition:transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+}
+@media (hover:hover){
+  .opt:not(.locked):hover{background:var(--strong-soft);border-color:var(--strong);}
+}
+.opt:not(.locked):active{transform:scale(.985);}
+.opt:disabled{cursor:default;}
+.opt-num{flex:none;width:26px;text-align:center;font-size:21px;line-height:1;color:var(--strong);}
+.opt-label{flex:1;min-width:0;}
+.opt-mark{
+  flex:none;display:none;padding:3px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.5;
+}
+.opt.dim{opacity:.48;}
+.opt.correct{background:var(--green-bg);border-color:var(--green);box-shadow:none;}
+.opt.correct .opt-num{color:var(--green);}
+.opt.correct .opt-mark{display:inline-block;background:var(--green-solid);color:var(--green-on);}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);box-shadow:none;}
+.opt.wrong .opt-num{color:var(--red);}
+.opt.wrong .opt-mark{display:inline-block;background:var(--red-solid);color:var(--red-on);}
+.opt.correct .opt-label{color:var(--green);font-weight:700;}
+.opt.wrong .opt-label{color:var(--red);font-weight:700;}
+
+/* ============ 피드백 ============ */
+.feedback{
+  margin-top:14px;padding:13px 16px 14px;border-radius:14px;border:1.5px solid;
+  animation:fbIn .22s ease-out;
+}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.feedback.ok{background:var(--green-bg);border-color:var(--green-line);}
+.feedback.no{background:var(--red-bg);border-color:var(--red-line);}
+.fb-head{margin:0 0 4px;font-family:var(--round);font-size:19px;line-height:1.4;word-break:keep-all;}
+.feedback.ok .fb-head{color:var(--green);}
+.feedback.no .fb-head{color:var(--red);}
+.fb-exp{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.fb-exp b{color:var(--ink-soft);font-weight:800;margin-right:4px;}
+
+/* ============ 다음 버튼 ============ */
+.primary-btn{
+  display:block;width:100%;min-height:56px;margin-top:14px;
+  padding:14px 18px;border-radius:16px;border:1.5px solid var(--strong);
+  background:var(--strong);color:var(--on-strong);
+  font-family:var(--round);font-size:19px;letter-spacing:.01em;
+  cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.16);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.primary-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.16);}
+
+/* ============ 결과 ============ */
+.score-card{
+  position:relative;text-align:center;
+  background-color:var(--card);
+  background-image:radial-gradient(rgba(185,127,22,.09) 1px, transparent 1px);
+  background-size:14px 14px;
+  border:1.5px solid var(--strong);border-radius:20px;
+  padding:22px 20px 22px;box-shadow:var(--shadow);
+}
+.score-kicker{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--gold);}
+.score-num{margin:4px 0 2px;font-size:58px;line-height:1.15;color:var(--strong);}
+.score-num .score-max{font-size:28px;color:var(--muted);font-family:var(--read);font-weight:700;}
+.stamps{display:flex;justify-content:center;gap:12px;margin:12px 0 4px;}
+.stamp{
+  position:relative;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;
+  border:2px dashed var(--line-strong);color:var(--muted);background:var(--card);
+}
+.stamp.ok{border-style:solid;border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.stamp.no{border-style:solid;border-color:var(--red);background:var(--red-bg);color:var(--red);}
+.stamp-no{
+  position:absolute;top:-5px;left:-5px;width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1.5px solid var(--line-strong);
+  color:var(--ink-soft);font-size:11.5px;font-weight:800;line-height:1;
+}
+@keyframes stampIn{0%{transform:scale(0);}70%{transform:scale(1.18);}100%{transform:scale(1);}}
+.stamp{animation:stampIn .34s cubic-bezier(.3,1.4,.5,1) both;}
+.stamp:nth-child(2){animation-delay:.07s;}
+.stamp:nth-child(3){animation-delay:.14s;}
+.stamp:nth-child(4){animation-delay:.21s;}
+.stamp:nth-child(5){animation-delay:.28s;}
+.score-msg{margin:8px 0 0;font-family:var(--round);font-size:19px;line-height:1.45;color:var(--strong);word-break:keep-all;}
+
+.review-head{margin:26px 0 10px;font-size:20px;color:var(--strong);}
+.review-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.rev-item{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;}
+.rev-top{display:flex;align-items:center;gap:8px;}
+.rev-badge{
+  flex:none;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;line-height:1;
+}
+.rev-item.ok .rev-badge{background:var(--green-solid);color:var(--green-on);}
+.rev-item.no .rev-badge{background:var(--red-solid);color:var(--red-on);}
+.rev-no{flex:none;font-family:var(--round);font-size:16px;color:var(--gold);}
+.rev-title{font-size:15.5px;font-weight:800;color:var(--ink);word-break:keep-all;}
+.rev-ans{margin:6px 0 2px;font-size:14.5px;font-weight:700;line-height:1.5;word-break:keep-all;}
+.rev-ans .ans-ok{color:var(--green);}
+.rev-ans .ans-mine{color:var(--red);}
+.rev-item.ok .rev-ans .ans-ok{color:var(--green);}
+.rev-exp{margin:2px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+
+/* ============ 출처 표기 ============ */
+.credit{
+  margin:28px auto 0;max-width:600px;
+  text-align:center;font-size:13px;font-weight:700;letter-spacing:.01em;
+  color:var(--ink-soft);line-height:1.6;word-break:keep-all;
+}
+.credit::before{
+  content:'';display:block;width:28px;height:3px;border-radius:3px;
+  background:var(--gold-line);opacity:.8;margin:0 auto 9px;
+}
+.credit-label{
+  display:inline-block;margin-right:5px;padding:1px 8px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;vertical-align:1px;
+}
+
+@media (min-width:520px){
+  .app{padding-left:22px;padding-right:22px;}
+  .top h1{font-size:32px;}
+  .qcard{padding:16px 20px 22px;}
+  .frame svg{height:clamp(120px,24vw,168px);}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="kicker">《모던 아트의 탄생》 복습 퀴즈</p>
+    <h1 class="display">모던 아트 5문제</h1>
+    <p class="sub">2022 개정 교육과정 · 초4~중1 눈높이</p>
+  </header>
+
+  <section id="quizView" aria-label="퀴즈">
+    <div class="progress-wrap">
+      <div class="progress-row">
+        <div class="pdots" id="progressDots" aria-hidden="true"></div>
+        <p class="progress-text" id="progressText">1 / 5</p>
+      </div>
+      <div class="pbar" aria-hidden="true"><div class="pbar-fill" id="pbarFill"></div></div>
+    </div>
+
+    <article class="qcard">
+      <div class="frame" id="frame"></div>
+      <p class="frame-cap" id="frameCap"></p>
+      <div class="q-head">
+        <span class="chip" id="qChip"></span>
+        <h2 class="q-title display" id="qTitle"></h2>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="options" role="group" aria-label="보기 선택"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+        <p class="fb-head" id="fbHead"></p>
+        <p class="fb-exp"><b>해설</b><span id="fbExp"></span></p>
+      </div>
+      <button class="primary-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+    </article>
+  </section>
+
+  <section id="resultView" aria-label="결과" hidden>
+    <div class="score-card">
+      <p class="score-kicker">오늘의 점수</p>
+      <p class="score-num display" id="scoreNum"></p>
+      <div class="stamps" id="stamps" aria-hidden="true"></div>
+      <p class="score-msg" id="scoreMsg"></p>
+      <button class="primary-btn" id="retryBtn" type="button">다시 풀기</button>
+    </div>
+
+    <h2 class="review-head display">5문제 한눈에 보기</h2>
+    <ol class="review-list" id="reviewList"></ol>
+  </section>
+
+  <p class="credit"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MARKS = ['①', '②', '③', '④'];
+
+  var ART = {
+    camera:
+      '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="빈티지 사진기 그림">' +
+      '<rect width="400" height="160" fill="#F8EAC6"/>' +
+      '<circle cx="66" cy="42" r="34" fill="#F2DDA4"/>' +
+      '<circle cx="348" cy="118" r="46" fill="#F2DDA4"/>' +
+      '<line x1="40" y1="142" x2="360" y2="142" stroke="#C9B78F" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>' +
+      '<line x1="200" y1="112" x2="150" y2="144" stroke="#1F2B4D" stroke-width="5" stroke-linecap="round"/>' +
+      '<line x1="200" y1="112" x2="250" y2="144" stroke="#1F2B4D" stroke-width="5" stroke-linecap="round"/>' +
+      '<line x1="200" y1="112" x2="200" y2="146" stroke="#1F2B4D" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M118 76 L150 62 L150 114 L118 100 Z" fill="#B0492A"/>' +
+      '<line x1="128" y1="72" x2="128" y2="104" stroke="#FFFBF1" stroke-width="3"/>' +
+      '<line x1="139" y1="67" x2="139" y2="109" stroke="#FFFBF1" stroke-width="3"/>' +
+      '<rect x="150" y="54" width="104" height="74" rx="10" fill="#1F2B4D"/>' +
+      '<circle cx="204" cy="92" r="27" fill="#FFFBF1" stroke="#1F2B4D" stroke-width="5"/>' +
+      '<circle cx="204" cy="92" r="15" fill="#B97F16"/>' +
+      '<circle cx="204" cy="92" r="7" fill="#1F2B4D"/>' +
+      '<circle cx="198" cy="86" r="3" fill="#FFFBF1"/>' +
+      '<rect x="230" y="62" width="16" height="12" rx="3" fill="#B97F16"/>' +
+      '<g stroke="#B0492A" stroke-width="4" stroke-linecap="round">' +
+      '<line x1="286" y1="42" x2="286" y2="58"/>' +
+      '<line x1="278" y1="50" x2="294" y2="50"/>' +
+      '<line x1="280" y1="44" x2="292" y2="56"/>' +
+      '<line x1="292" y1="44" x2="280" y2="56"/>' +
+      '</g></svg>',
+
+    monet:
+      '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="석양 빛 아래 국회의사당 그림">' +
+      '<defs>' +
+      '<linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#F9D98B"/><stop offset="0.55" stop-color="#F0A06A"/><stop offset="1" stop-color="#D9705F"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="mSea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#E58E70"/><stop offset="1" stop-color="#9E4E63"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      '<rect width="400" height="160" fill="url(#mSky)"/>' +
+      '<circle cx="292" cy="58" r="24" fill="#FFE9A8"/>' +
+      '<circle cx="292" cy="58" r="14" fill="#FFF7D6"/>' +
+      '<g fill="#5A3B63" opacity="0.92">' +
+      '<rect x="150" y="74" width="120" height="28"/>' +
+      '<polygon points="150,74 165,58 180,74"/>' +
+      '<rect x="196" y="42" width="16" height="60"/>' +
+      '<polygon points="196,42 204,28 212,42"/>' +
+      '<polygon points="236,74 254,52 272,74"/>' +
+      '<rect x="120" y="86" width="30" height="16"/>' +
+      '</g>' +
+      '<rect y="102" width="400" height="58" fill="url(#mSea)"/>' +
+      '<g stroke-linecap="round">' +
+      '<line x1="266" y1="112" x2="316" y2="112" stroke="#FFE29A" stroke-width="7"/>' +
+      '<line x1="276" y1="124" x2="306" y2="124" stroke="#FFD27A" stroke-width="6"/>' +
+      '<line x1="282" y1="136" x2="300" y2="136" stroke="#FFE29A" stroke-width="5"/>' +
+      '<line x1="160" y1="116" x2="250" y2="116" stroke="#6E4668" stroke-width="5" opacity="0.75"/>' +
+      '<line x1="150" y1="128" x2="240" y2="128" stroke="#6E4668" stroke-width="4" opacity="0.55"/>' +
+      '<line x1="176" y1="142" x2="226" y2="142" stroke="#6E4668" stroke-width="4" opacity="0.4"/>' +
+      '<line x1="40" y1="120" x2="100" y2="120" stroke="#F7B286" stroke-width="4" opacity="0.7"/>' +
+      '<line x1="30" y1="138" x2="110" y2="138" stroke="#C9707B" stroke-width="4" opacity="0.7"/>' +
+      '</g></svg>',
+
+    cubist:
+      '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="여러 시점에서 쪼개 본 얼굴 그림">' +
+      '<rect width="400" height="160" fill="#E7EBF4"/>' +
+      '<polygon points="0,0 140,0 70,160 0,160" fill="#F8EAC6"/>' +
+      '<polygon points="140,0 400,0 300,70 210,30" fill="#F6DFD3"/>' +
+      '<polygon points="0,160 90,96 190,160" fill="#DCE6D9"/>' +
+      '<polygon points="300,70 400,60 400,160 250,160" fill="#F2DDA4"/>' +
+      '<polygon points="150,36 216,54 196,120 158,142 132,96" fill="#FFFBF1" stroke="#1F2B4D" stroke-width="5" stroke-linejoin="round"/>' +
+      '<polygon points="216,44 292,54 300,104 246,146 202,120" fill="#EADDC3" stroke="#1F2B4D" stroke-width="5" stroke-linejoin="round"/>' +
+      '<circle cx="176" cy="78" r="11" fill="#1F2B4D"/>' +
+      '<circle cx="176" cy="78" r="4" fill="#FFFBF1"/>' +
+      '<circle cx="252" cy="64" r="9" fill="#1F2B4D"/>' +
+      '<circle cx="252" cy="64" r="3.5" fill="#FFFBF1"/>' +
+      '<polygon points="214,66 232,112 200,112" fill="#B0492A" stroke="#1F2B4D" stroke-width="4" stroke-linejoin="round"/>' +
+      '<polygon points="180,126 252,118 256,134 184,142" fill="#B97F16" stroke="#1F2B4D" stroke-width="4" stroke-linejoin="round"/>' +
+      '<line x1="60" y1="40" x2="110" y2="120" stroke="#1F2B4D" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="90" cy="70" r="22" fill="none" stroke="#B0492A" stroke-width="5"/>' +
+      '<line x1="330" y1="32" x2="368" y2="96" stroke="#1F2B4D" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="350" cy="118" r="20" fill="#E7EBF4" stroke="#B97F16" stroke-width="5"/>' +
+      '</svg>',
+
+    kandinsky:
+      '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="점·선·면과 색으로 가득한 추상 그림">' +
+      '<rect width="400" height="160" fill="#1D2743"/>' +
+      '<circle cx="88" cy="82" r="52" fill="#E7A93C"/>' +
+      '<circle cx="88" cy="82" r="30" fill="#D8653F"/>' +
+      '<circle cx="88" cy="82" r="10" fill="#FFFBF1"/>' +
+      '<polygon points="210,132 250,48 292,132" fill="#3F8E64"/>' +
+      '<polygon points="226,122 250,76 274,122" fill="#F8EAC6"/>' +
+      '<circle cx="342" cy="54" r="26" fill="none" stroke="#E7A93C" stroke-width="7"/>' +
+      '<circle cx="332" cy="114" r="20" fill="#D8653F"/>' +
+      '<circle cx="372" cy="104" r="8" fill="#8FB8E0"/>' +
+      '<line x1="140" y1="20" x2="330" y2="142" stroke="#F8EAC6" stroke-width="5" stroke-linecap="round"/>' +
+      '<line x1="150" y1="142" x2="260" y2="26" stroke="#8FB8E0" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M164 94 q16 -20 32 0 t32 0" fill="none" stroke="#F8EAC6" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="298" y="18" width="26" height="26" fill="#3F8E64" transform="rotate(18 311 31)"/>' +
+      '<g fill="#F8EAC6"><circle cx="36" cy="28" r="5"/><circle cx="168" cy="34" r="5"/><circle cx="198" cy="140" r="5"/><circle cx="384" cy="22" r="5"/><circle cx="142" cy="110" r="4"/></g>' +
+      '<g fill="#E7A93C"><circle cx="30" cy="140" r="5"/><circle cx="300" cy="146" r="5"/><circle cx="186" cy="14" r="4"/></g>' +
+      '</svg>',
+
+    apple:
+      '<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="방을 가득 채운 커다란 초록 사과 그림">' +
+      '<defs>' +
+      '<linearGradient id="rWall" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#DFE6F1"/><stop offset="1" stop-color="#C8D3E4"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="aGreen" cx="0.35" cy="0.3" r="0.8">' +
+      '<stop offset="0" stop-color="#8FCB8E"/><stop offset="0.6" stop-color="#3F8E5C"/><stop offset="1" stop-color="#2C6A48"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<rect width="400" height="160" fill="url(#rWall)"/>' +
+      '<path d="M0 26 L400 26" stroke="#9FB0C9" stroke-width="3"/>' +
+      '<path d="M300 26 L300 160" stroke="#9FB0C9" stroke-width="3"/>' +
+      '<path d="M26 26 L26 160" stroke="#9FB0C9" stroke-width="3"/>' +
+      '<rect y="134" width="400" height="26" fill="#B4A48A"/>' +
+      '<line x1="342" y1="110" x2="342" y2="150" stroke="#6B6149" stroke-width="4"/>' +
+      '<polygon points="326,108 358,108 350,84 334,84" fill="#E7A93C" stroke="#6B6149" stroke-width="3"/>' +
+      '<ellipse cx="200" cy="148" rx="110" ry="9" fill="#8E7F66" opacity="0.55"/>' +
+      '<ellipse cx="200" cy="84" rx="124" ry="56" fill="url(#aGreen)"/>' +
+      '<path d="M200 32 q4 -14 22 -18" fill="none" stroke="#6E4A2A" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M206 22 q22 -16 36 2 q-20 12 -36 -2 z" fill="#2C6A48"/>' +
+      '<ellipse cx="144" cy="58" rx="26" ry="11" fill="#BFE3BA" opacity="0.55" transform="rotate(-18 144 58)"/>' +
+      '</svg>'
+  };
+
+  var QUESTIONS = [
+    {
+      chip: '사회·역사 × 미술',
+      title: '기술의 변화와 미술',
+      cap: '19세기 사진기 · 상상 그림',
+      text: '19세기에 이 기계가 발명되면서 화가들은 "눈에 보이는 대로 똑같이 그릴 필요가 있을까?" 하고 고민하기 시작했어요. 모던 아트가 탄생하게 된 결정적인 계기는 무엇일까요?',
+      options: ['텔레비전', '사진기', '인쇄기', '망원경'],
+      answer: 1,
+      explain: '똑같이 찍어 내는 사진기가 나오자, 화가들은 감정·빛·생각을 그리기 시작했어요.',
+      art: ART.camera
+    },
+    {
+      chip: '모네 · 인상주의',
+      title: '빛과 순간의 인상',
+      cap: '모네 〈국회의사당, 석양〉 · 상상 그림',
+      text: '전시장에서 본 모네의 〈국회의사당, 석양〉처럼, 사물의 또렷한 선보다 시간에 따라 변하는 빛과 색의 느낌을 빠르게 담아낸 미술 흐름을 무엇이라고 할까요?',
+      options: ['입체주의', '인상주의', '초현실주의', '고전주의'],
+      answer: 1,
+      explain: '해 질 녘 순간의 빛을 붓 터치로 잡아낸 것이 포인트예요.',
+      art: ART.monet
+    },
+    {
+      chip: '세잔·피카소 · 입체주의',
+      title: '여러 시점에서 본 사물',
+      cap: '피카소식 입체주의 · 상상 그림',
+      text: '앞에서 본 모습, 옆에서 본 모습, 위에서 본 모습을 한 화면에 쪼개어 함께 그린 피카소의 그림 방식은 무엇의 변화를 보여 줄까요?',
+      options: ['물감의 재료', '그림의 크기', '바라보는 시점(관점)', '액자의 모양'],
+      answer: 2,
+      explain: '한쪽에서만 보던 고정된 시선(원근법)을 깬 게 입체주의예요.',
+      art: ART.cubist
+    },
+    {
+      chip: '칸딘스키 · 추상미술',
+      title: '형태 없이 색과 선으로',
+      cap: '칸딘스키식 추상 · 상상 그림',
+      text: "사람이나 풍경처럼 알아볼 수 있는 사물을 전혀 그리지 않고, 점·선·면과 색채만으로 음악처럼 마음을 표현한 그림을 무엇이라고 할까요?",
+      options: ['정물화', '풍경화', '추상화', '인물화'],
+      answer: 2,
+      explain: "2022 미술 교과에서 강조하는 '대상 없이 조형 요소(점·선·면·색)로 표현하기'예요.",
+      art: ART.kandinsky
+    },
+    {
+      chip: '마그리트 · 초현실주의',
+      title: '현실을 넘어선 상상',
+      cap: '마그리트 〈청취실〉 · 상상 그림',
+      text: '거대한 초록 사과가 방 안을 가득 채운 마그리트의 〈청취실〉처럼, 익숙한 사물을 엉뚱한 크기나 낯선 공간에 놓아 새로운 상상을 불러일으키는 표현 방법은 무엇일까요?',
+      options: ['데페이즈망(낯설게 하기)', '원근법', '명암법', '소묘'],
+      answer: 0,
+      explain: '익숙한 사과를 방만큼 커다랗게 키워 낯설게 만드는 초현실주의 기법이에요.',
+      art: ART.apple
+    }
+  ];
+
+  // 문제마다 강조할 부분 (마커 펜 밑줄 느낌)
+  var HIGHLIGHTS = [
+    ['이 기계'],
+    ['시간에 따라 변하는 빛과 색의 느낌'],
+    ['한 화면에 쪼개어 함께 그린'],
+    ['알아볼 수 있는 사물을 전혀 그리지 않고'],
+    ['새로운 상상']
+  ];
+
+  var state = { idx: 0, answers: [null, null, null, null, null] };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var quizView = $('quizView'), resultView = $('resultView');
+  var frame = $('frame'), frameCap = $('frameCap');
+  var qChip = $('qChip'), qTitle = $('qTitle'), qText = $('qText');
+  var optionsBox = $('options');
+  var feedback = $('feedback'), fbHead = $('fbHead'), fbExp = $('fbExp');
+  var nextBtn = $('nextBtn'), retryBtn = $('retryBtn');
+  var progressText = $('progressText'), pbarFill = $('pbarFill'), progressDots = $('progressDots');
+
+  function escapedHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function questionHtml(i) {
+    var html = escapedHtml(QUESTIONS[i].text);
+    HIGHLIGHTS[i].forEach(function (phrase) {
+      var safe = escapedHtml(phrase);
+      if (html.indexOf(safe) !== -1) html = html.replace(safe, '<strong>' + safe + '</strong>');
+    });
+    return html;
+  }
+
+  function renderProgress() {
+    var done = state.answers.filter(function (a) { return a !== null; }).length;
+    pbarFill.style.width = (done / QUESTIONS.length * 100) + '%';
+    progressText.textContent = Math.min(state.idx + 1, QUESTIONS.length) + ' / ' + QUESTIONS.length;
+    var html = '';
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var cls = 'pdot';
+      if (state.answers[i] !== null) cls += state.answers[i] === QUESTIONS[i].answer ? ' pok' : ' pno';
+      if (i === state.idx) cls += ' pcur';
+      html += '<span class="' + cls + '"></span>';
+    }
+    progressDots.innerHTML = html;
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[state.idx];
+    quizView.hidden = false;
+    resultView.hidden = true;
+
+    frame.innerHTML = q.art;
+    frameCap.textContent = q.cap;
+    qChip.textContent = q.chip;
+    qTitle.textContent = q.title;
+    qText.innerHTML = questionHtml(state.idx);
+
+    optionsBox.innerHTML = '';
+    q.options.forEach(function (label, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.setAttribute('data-i', String(i));
+      b.innerHTML = '<span class="opt-num">' + MARKS[i] + '</span><span class="opt-label"></span><span class="opt-mark" aria-hidden="true"></span>';
+      b.querySelector('.opt-label').textContent = label;
+      b.addEventListener('click', function () { choose(i); });
+      optionsBox.appendChild(b);
+    });
+
+    feedback.hidden = true;
+    feedback.className = 'feedback';
+    fbHead.textContent = '';
+    fbExp.textContent = '';
+    nextBtn.hidden = true;
+    nextBtn.textContent = state.idx === QUESTIONS.length - 1 ? '결과 보기' : '다음 문제';
+
+    renderProgress();
+  }
+
+  function choose(i) {
+    if (state.answers[state.idx] !== null) return;
+    var q = QUESTIONS[state.idx];
+    state.answers[state.idx] = i;
+    var ok = i === q.answer;
+
+    Array.prototype.forEach.call(optionsBox.children, function (btn, k) {
+      btn.disabled = true;
+      btn.classList.add('locked');
+      if (k === q.answer) {
+        btn.classList.add('correct');
+        btn.querySelector('.opt-mark').textContent = '정답';
+      } else if (k === i) {
+        btn.classList.add('wrong');
+        btn.querySelector('.opt-mark').textContent = '내 답';
+      } else {
+        btn.classList.add('dim');
+      }
+    });
+
+    fbHead.textContent = ok
+      ? '정답이에요!'
+      : '아쉬워요! 정답은 ' + MARKS[q.answer] + ' ' + q.options[q.answer] + '예요.';
+    fbExp.textContent = q.explain;
+    feedback.className = 'feedback ' + (ok ? 'ok' : 'no');
+    feedback.hidden = false;
+
+    nextBtn.hidden = false;
+    renderProgress();
+
+    try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
+    if (nextBtn.scrollIntoView) {
+      nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function showResult() {
+    quizView.hidden = true;
+    resultView.hidden = false;
+
+    var score = 0;
+    state.answers.forEach(function (a, i) { if (a === QUESTIONS[i].answer) score++; });
+    $('scoreNum').innerHTML = score + ' <span class="score-max">/ ' + QUESTIONS.length + '</span>';
+
+    var stampsHtml = '';
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var ok = state.answers[i] === QUESTIONS[i].answer;
+      stampsHtml += '<div class="stamp ' + (ok ? 'ok' : 'no') + '"><span class="stamp-no">' + (i + 1) + '</span>' +
+        '<span class="stamp-mark" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span></div>';
+    }
+    $('stamps').innerHTML = stampsHtml;
+
+    var msg;
+    if (score === 5) msg = '만점이에요! 모던 아트 박사님이네요!';
+    else if (score === 4) msg = '정말 잘했어요! 한 문제만 더 맞히면 만점!';
+    else if (score === 3) msg = '잘했어요! 조금만 더 알면 완벽해요!';
+    else msg = '괜찮아요! 한 번 더 풀어 보면 기억에 쏙쏙 남아요!';
+    $('scoreMsg').textContent = msg;
+
+    var list = $('reviewList');
+    list.innerHTML = '';
+    QUESTIONS.forEach(function (q, i) {
+      var chosen = state.answers[i];
+      var ok = chosen === q.answer;
+      var li = document.createElement('li');
+      li.className = 'rev-item ' + (ok ? 'ok' : 'no');
+      li.innerHTML =
+        '<div class="rev-top">' +
+        '<span class="rev-badge" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span>' +
+        '<span class="rev-no">' + (i + 1) + '.</span>' +
+        '<span class="rev-title"></span>' +
+        '</div>' +
+        '<p class="rev-ans"><span class="ans-ok"></span><span class="ans-mine"></span></p>' +
+        '<p class="rev-exp"></p>';
+      li.querySelector('.rev-title').textContent = q.title;
+      li.querySelector('.ans-ok').textContent = '정답 ' + MARKS[q.answer] + ' ' + q.options[q.answer];
+      if (!ok) {
+        li.querySelector('.ans-mine').textContent = ' · 내 답 ' + MARKS[chosen] + ' ' + q.options[chosen];
+      }
+      li.querySelector('.rev-exp').textContent = '해설 · ' + q.explain;
+      list.appendChild(li);
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  function reset() {
+    state.idx = 0;
+    state.answers = [null, null, null, null, null];
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  nextBtn.addEventListener('click', function () {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      showResult();
+    }
+  });
+
+  retryBtn.addEventListener('click', reset);
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
