@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모던 아트의 탄생 · 30분 예습</title>
+<style>
+/* own-look
+   이 페이지가 될 수 있는 것 셋:
+   ① 미술관 입장권 한 장 — 크림빛 종이, 절취선, 도장 자국
+   ② 갤러리 벽에 걸린 액자들 — 회벽 흰색, 스포트라이트
+   ③ 아이 손에 든 보물지도 — 모눈종이, 크레파스 색
+   고른 것: ①+③ 《모던 아트의 탄생》 전시 입장권(크림 #F4ECDC 바탕, 딥네이비 #1F2B4D 잉크,
+   머스터드 #C4881D · 테라코타 #B84D2A 도장 포인트)에 전시장 보물찾기 도장 칸을 얹은 구성.
+   바탕은 크림, 글은 딥네이비, 모든 것이 도록 종이 위에 인쇄된 것처럼 얹힌다.
+*/
+:root{
+  color-scheme: light;
+  --paper:#F4ECDC;
+  --paper-deep:#EADDC3;
+  --card:#FFFBF1;
+  --ink:#1D2743;
+  --ink-soft:#444E68;
+  --muted:#70664F;
+  --navy:#1F2B4D;
+  --navy-soft:#E7EBF4;
+  --mustard:#B97F16;
+  --mustard-soft:#F8EAC6;
+  --terra:#B0492A;
+  --terra-soft:#F6DFD3;
+  --green:#2C6A48;
+  --green-soft:#E0EFE3;
+  --red:#AE3A2C;
+  --red-soft:#F8E0DA;
+  --line:#E0D2B4;
+  --shadow:0 10px 24px rgba(58,42,16,.10);
+  --radius:18px;
+  --display:'Hahmlet','Nanum Myeongjo','Batang',Georgia,serif;
+  --round:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --read:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;max-width:100%;overflow-x:hidden;}
+body{
+  background:
+    radial-gradient(120% 60% at 8% 0%, #FCF6E8 0%, rgba(252,246,232,0) 55%),
+    radial-gradient(90% 50% at 95% 12%, #F1E3C6 0%, rgba(241,227,198,0) 60%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--read);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+[hidden]{display:none !important;}
+.hidden{display:none !important;}
+.display{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;}
+button{font-family:inherit;color:inherit;}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;}
+
+/* ============ 1. 입장권 잠금 화면 ============ */
+.lock-screen{
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+}
+.ticket{
+  width:100%;max-width:400px;
+  background:var(--card);
+  border:1.5px solid var(--navy);
+  border-radius:20px;
+  box-shadow:0 18px 40px rgba(58,42,16,.16);
+  position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(185,127,22,.07) 1px, transparent 1px);
+  background-size:14px 14px;
+}
+.ticket-top{padding:26px 22px 16px;text-align:center;}
+.ticket-emblem{display:block;margin:0 auto 8px;}
+.ticket-kicker{font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--mustard);}
+.ticket-title{font-size:30px;margin:4px 0 4px;line-height:1.25;color:var(--navy);}
+.ticket-sub{font-size:13px;color:var(--muted);margin:0;word-break:keep-all;}
+.ticket-perf{position:relative;height:0;border-top:2px dashed #C9B78F;margin:0 0;}
+.ticket-perf::before,.ticket-perf::after{
+  content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;
+  background:var(--paper);border:1.5px solid var(--navy);
+}
+.ticket-perf::before{left:-14px;}
+.ticket-perf::after{right:-14px;}
+.ticket-bottom{padding:18px 22px 22px;}
+.ticket-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.ticket-tag{font-family:var(--round);font-size:16px;color:var(--navy);background:var(--mustard-soft);border-radius:999px;padding:3px 12px;}
+.ticket-date{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;}
+.ticket-who{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft);}
+.ticket-guide{margin:10px 0 6px;font-size:15px;font-weight:800;color:var(--navy);text-align:center;}
+.code-dots{display:flex;justify-content:center;gap:10px;margin:6px 0 4px;}
+.code-dots .dot{
+  width:46px;height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--round);font-size:26px;color:var(--navy);
+}
+.code-dots .dot.filled{border-color:var(--navy);background:var(--navy-soft);}
+.lock-err{margin:4px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--red);}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px;}
+.key{
+  min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
+  font-family:var(--round);font-size:24px;color:var(--navy);cursor:pointer;
+  transition:transform .08s, background .12s;
+}
+.key:active{transform:scale(.95);background:var(--mustard-soft);}
+.key.util{font-family:var(--read);font-size:15px;font-weight:700;color:var(--ink-soft);background:var(--paper);}
+.ticket-hint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted);}
+.ticket.shake{animation:shake .42s;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+
+/* ============ 2. 앱 본체 ============ */
+.hero{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 10px;}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hero-brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-emblem{flex:none;display:block;}
+.brand-kicker{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--mustard);line-height:1.3;}
+.brand-sub{font-size:12px;color:var(--muted);line-height:1.35;}
+.relock{
+  flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);font-size:13.5px;font-weight:800;color:var(--ink-soft);cursor:pointer;
+}
+.relock:active{transform:scale(.96);}
+.hero-title{font-size:34px;line-height:1.2;margin:10px 0 2px;color:var(--navy);}
+.hero-sub{margin:0;font-size:14.5px;color:var(--ink-soft);}
+.progress{margin-top:14px;}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.progress-label{font-size:13px;font-weight:800;color:var(--ink-soft);}
+.progress-count{font-family:var(--round);font-size:16px;color:var(--navy);}
+.progress-track{height:12px;border-radius:999px;background:var(--paper-deep);border:1px solid var(--line);overflow:hidden;margin-top:4px;}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--mustard),var(--terra) 85%);transition:width .45s cubic-bezier(.2,.8,.3,1);}
+.progress-stages{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.ps{
+  font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.ps.done{background:var(--green-soft);border-color:#A9D3B4;color:var(--green);}
+.ps.done::after{content:' ✓';}
+
+/* 탭 */
+.tabs-wrap{
+  position:sticky;top:0;z-index:30;
+  padding:8px 12px;
+  background:linear-gradient(to bottom, rgba(244,236,220,.97) 70%, rgba(244,236,220,0));
+}
+.tabs{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+@media (min-width:620px){ .tabs{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.tab{
+  min-width:0;min-height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  transition:transform .08s, background .15s, border-color .15s;
+}
+.tab:active{transform:scale(.97);}
+.tab-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.tab-no{
+  width:22px;height:22px;border-radius:50%;background:var(--mustard-soft);color:var(--navy);
+  font-family:var(--round);font-size:13px;display:inline-flex;align-items:center;justify-content:center;
+}
+.tab-state{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.tab-state.ok{color:var(--green);}
+.tab-label{font-size:14.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tab.active{background:var(--navy);border-color:var(--navy);}
+.tab.active .tab-label{color:#FFF8E8;}
+.tab.active .tab-no{background:var(--mustard);color:var(--navy);}
+.tab.active .tab-state{color:#E8DDBF;}
+.tab.active .tab-state.ok{color:#9FE0B4;}
+
+/* 패널 공통 */
+.wrap{max-width:760px;margin:0 auto;padding:4px 14px calc(56px + env(safe-area-inset-bottom));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;margin-top:14px;box-shadow:var(--shadow);min-width:0;
+}
+.card + .card{margin-top:12px;}
+.step-head{padding:10px 4px 0;}
+.step-kicker{font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--terra);}
+.step-title{font-size:24px;margin:2px 0 4px;color:var(--navy);line-height:1.3;}
+.step-sub{margin:0;font-size:14.5px;color:var(--ink-soft);word-break:keep-all;}
+.card-title{font-size:20px;margin:0 0 4px;color:var(--navy);line-height:1.35;}
+.card-sub{margin:0 0 10px;font-size:14px;color:var(--ink-soft);word-break:keep-all;}
+.next-btn{
+  display:block;width:100%;min-height:54px;margin-top:14px;border-radius:14px;border:0;
+  background:var(--navy);color:#FFF8E8;font-size:16.5px;font-weight:800;cursor:pointer;
+  transition:transform .08s;
+}
+.next-btn:active{transform:scale(.98);}
+.next-btn.ghost{background:var(--card);color:var(--navy);border:1.5px solid var(--navy);}
+.next-btn.terra{background:var(--terra);}
+
+/* 1단계 영상 */
+.video-list{display:flex;flex-direction:column;gap:10px;}
+.video-btn{
+  display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 12px;border-radius:16px;
+  background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);
+  transition:transform .08s, border-color .15s;
+}
+.video-btn:active{transform:scale(.98);border-color:var(--navy);}
+.play-icon{flex:none;display:block;}
+.video-text{display:flex;flex-direction:column;min-width:0;flex:1;}
+.video-title{font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.35;word-break:keep-all;}
+.video-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.video-go{flex:none;font-size:19px;color:var(--terra);font-weight:800;}
+.keylines{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.keylines li{display:flex;gap:12px;align-items:flex-start;}
+.kl-no{
+  flex:none;width:30px;height:30px;border-radius:50%;background:var(--mustard-soft);color:var(--navy);
+  font-family:var(--round);font-size:16px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.keylines p{margin:0;font-size:15.5px;line-height:1.55;word-break:keep-all;}
+.keylines b{color:var(--navy);}
+.check-toggle{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:14px;padding:8px 14px;
+  border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:800;
+  color:var(--ink-soft);cursor:pointer;text-align:left;transition:transform .08s;
+}
+.check-toggle:active{transform:scale(.98);}
+.check-toggle .check-box{
+  flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--navy);background:#fff;position:relative;
+}
+.check-toggle[aria-pressed="true"]{background:var(--green-soft);border-color:#A9D3B4;color:var(--green);}
+.check-toggle[aria-pressed="true"] .check-box{background:var(--green);border-color:var(--green);}
+.check-toggle[aria-pressed="true"] .check-box::after{
+  content:'';position:absolute;left:7px;top:2px;width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg);
+}
+
+/* 2단계 대표작 */
+.art-head{margin-bottom:10px;}
+.art-badge{
+  display:inline-block;font-size:12.5px;font-weight:800;color:var(--terra);background:var(--terra-soft);
+  border-radius:999px;padding:3px 11px;margin-bottom:6px;
+}
+.art-title{font-size:21px;margin:0 0 2px;color:var(--navy);line-height:1.35;word-break:keep-all;}
+.art-artist{margin:0;font-size:13.5px;color:var(--muted);font-weight:700;}
+.frame{
+  background:#FFFDF7;border:1px solid #D8C8A6;border-radius:12px;padding:8px;
+  box-shadow:inset 0 0 0 1px #fff, 0 3px 10px rgba(58,42,16,.10);
+}
+.monet-stage{position:relative;border-radius:8px;overflow:hidden;background:#3A3360;}
+.art-svg{display:block;width:100%;height:auto;}
+.monet-stage .art-svg{transition:transform .8s cubic-bezier(.22,.8,.3,1);transform-origin:37% 42%;transform:scale(1);}
+.monet-stage.zoom .art-svg{transform:scale(2.6);}
+.zoom-caption{
+  position:absolute;left:8px;bottom:8px;right:8px;width:fit-content;max-width:calc(100% - 16px);
+  background:rgba(255,251,241,.94);color:var(--navy);font-size:13px;font-weight:800;
+  padding:5px 11px;border-radius:999px;line-height:1.35;
+}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;background:var(--paper-deep);padding:5px;border-radius:14px;}
+.seg-btn{
+  min-height:46px;border-radius:10px;border:0;background:transparent;font-size:14.5px;font-weight:800;
+  color:var(--ink-soft);cursor:pointer;transition:background .15s;
+}
+.seg-btn.active{background:var(--card);color:var(--navy);box-shadow:0 1px 4px rgba(58,42,16,.15);}
+.art-desc{margin:12px 0 0;font-size:15px;line-height:1.6;word-break:keep-all;}
+.art-desc b{color:var(--terra);}
+
+.magritte-stage{
+  position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;
+  cursor:pointer;font:inherit;text-align:left;
+}
+.magritte-stage .art-svg{transition:transform .3s ease;}
+.magritte-stage:active .art-svg{transform:scale(.985);}
+.apple-hint{
+  position:absolute;left:10px;bottom:10px;background:rgba(255,251,241,.95);color:var(--navy);
+  font-family:var(--round);font-size:15px;padding:6px 13px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none;
+}
+.thought{
+  position:absolute;left:10px;top:10px;max-width:250px;background:#FFFBF1;color:var(--ink);
+  border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.5;font-weight:700;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);opacity:0;transform:scale(.7) translateY(6px);
+  transform-origin:15% 100%;transition:transform .25s cubic-bezier(.3,1.4,.5,1), opacity .2s;pointer-events:none;
+}
+.thought::after{
+  content:'';position:absolute;left:34px;bottom:-7px;width:16px;height:16px;background:#FFFBF1;transform:rotate(45deg);border-radius:3px;
+}
+.magritte-stage.open .thought{opacity:1;transform:scale(1) translateY(0);}
+.magritte-stage.open .apple-hint{display:none;}
+
+/* 마인드맵 */
+.mm{margin-top:12px;}
+.mm-step{
+  border-radius:16px;padding:12px 14px;border:1.5px solid var(--line);background:#fff;min-width:0;
+}
+.mm-step .mm-tag{display:inline-block;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.03em;}
+.mm-step strong{display:block;font-family:var(--display);font-size:19px;color:var(--navy);line-height:1.3;}
+.mm-step p{margin:3px 0 0;font-size:14px;color:var(--ink-soft);word-break:keep-all;}
+.mm-step.mm-old{background:var(--paper);}
+.mm-down{text-align:center;font-size:22px;color:var(--mustard);line-height:1.1;padding:2px 0;}
+.mm-step.mm-camera{background:var(--navy);border-color:var(--navy);color:#FFF8E8;}
+.mm-step.mm-camera .mm-tag{color:#E7C57A;}
+.mm-step.mm-camera strong{color:#FFF8E8;}
+.mm-step.mm-camera p{color:#D9D3C2;}
+.mm-fork-label{margin:12px 0 6px;font-size:13.5px;font-weight:800;color:var(--terra);text-align:center;}
+.mm-branches{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:8px;}
+.mm-branches::before{
+  content:'';position:absolute;left:7px;top:-8px;bottom:26px;border-left:2px dashed #C7A86A;
+}
+.mm-branch{position:relative;min-width:0;}
+.mm-branch::before{
+  content:'';position:absolute;left:-15px;top:28px;width:16px;border-top:2px dashed #C7A86A;
+}
+.mm-btn{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:9px 12px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:left;transition:transform .08s,border-color .15s;
+}
+.mm-btn:active{transform:scale(.985);}
+.mm-dot{
+  flex:none;width:16px;height:16px;border-radius:50%;border:3px solid var(--mustard);background:var(--card);
+}
+.mm-btn[aria-expanded="true"]{border-color:var(--navy);background:var(--navy-soft);}
+.mm-btn[aria-expanded="true"] .mm-dot{background:var(--mustard);}
+.mm-btn-text{flex:1;min-width:0;display:flex;flex-direction:column;}
+.mm-btn-text b{font-family:var(--round);font-weight:400;font-size:17px;color:var(--navy);line-height:1.3;}
+.mm-btn-text small{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:1px;}
+.mm-chev{flex:none;font-size:16px;color:var(--terra);transition:transform .2s;}
+.mm-btn[aria-expanded="true"] .mm-chev{transform:rotate(180deg);}
+.mm-panel{margin-top:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 12px 6px;min-width:0;}
+.mm-sum{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--ink-soft);word-break:keep-all;}
+.artist-list{display:flex;flex-direction:column;gap:8px;padding-bottom:6px;}
+.artist{border-radius:12px;background:var(--paper);padding:10px 12px;min-width:0;}
+.artist-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.artist-name{font-size:16.5px;color:var(--navy);}
+.artist-tag{font-size:11.5px;font-weight:800;color:var(--terra);background:var(--terra-soft);border-radius:999px;padding:1px 9px;}
+.artist p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;}
+
+/* 3단계 보물찾기 */
+.treasure-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 2px;flex-wrap:wrap;}
+.treasure-count{font-family:var(--round);font-size:17px;color:var(--navy);background:var(--mustard-soft);border-radius:999px;padding:3px 13px;}
+.treasure-tip{font-size:13px;color:var(--muted);font-weight:700;}
+.treasure-list{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.tcard{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:92px;padding:14px 14px;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .08s, background .2s, border-color .2s;position:relative;overflow:hidden;
+}
+.tcard:active{transform:scale(.985);}
+.tcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.tcard-zone{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--terra);letter-spacing:.03em;}
+.tcard-name{font-family:var(--display);font-size:19px;color:var(--navy);line-height:1.3;}
+.tcard-works{font-size:14px;font-weight:700;color:var(--ink-soft);line-height:1.45;word-break:keep-all;}
+.tcard-hint{font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all;margin-top:1px;}
+.tcard-stamp{flex:none;width:60px;height:60px;display:flex;align-items:center;justify-content:center;}
+.stamp-ring{
+  width:56px;height:56px;border-radius:50%;border:2px dashed #CBB78D;color:#BFA97A;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--round);font-size:12.5px;line-height:1.15;transform:rotate(-10deg);
+  transition:all .2s;
+}
+.tcard[aria-pressed="true"]{background:#FFF6E3;border-color:var(--terra);}
+.tcard[aria-pressed="true"] .stamp-ring{
+  border:3px double var(--terra);color:var(--terra);background:rgba(240,180,160,.12);
+  font-size:14px;animation:stampIn .32s cubic-bezier(.2,1.6,.4,1);
+}
+.tcard[aria-pressed="true"] .tcard-name{color:var(--terra);}
+@keyframes stampIn{
+  0%{transform:rotate(-10deg) scale(2.1);opacity:0;}
+  100%{transform:rotate(-10deg) scale(1);opacity:1;}
+}
+.zone-no-cam{font-size:11.5px;font-weight:800;color:#fff;background:var(--terra);border-radius:999px;padding:1px 8px;}
+
+/* 4단계 퀴즈 */
+.quiz-chips{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap;}
+.qchip{
+  width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;
+  font-family:var(--round);font-size:17px;color:var(--navy);cursor:pointer;transition:transform .08s;
+}
+.qchip:active{transform:scale(.94);}
+.qchip.current{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy-soft);}
+.qchip.solved{background:var(--green);border-color:var(--green);color:#fff;}
+.quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.quiz-no{font-family:var(--round);font-size:24px;color:var(--navy);}
+.quiz-no small{font-family:var(--read);font-size:13px;color:var(--muted);font-weight:700;}
+.quiz-src{font-size:12px;font-weight:800;color:var(--mustard);background:var(--mustard-soft);border-radius:999px;padding:2px 10px;}
+.quiz-q{margin:0 0 12px;font-size:16.5px;font-weight:800;line-height:1.6;color:var(--ink);word-break:keep-all;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:10px 14px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;font-size:15.5px;font-weight:700;
+  color:var(--ink);transition:transform .08s, border-color .12s, background .12s;
+}
+.opt:active{transform:scale(.985);}
+.opt:disabled{cursor:default;}
+.opt-key{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--round);font-size:14px;color:var(--navy);
+}
+.opt-text{flex:1;min-width:0;word-break:keep-all;}
+.opt.correct{border-color:var(--green);background:var(--green-soft);color:var(--green);}
+.opt.correct .opt-key{background:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red);}
+.opt.wrong .opt-key{background:var(--red);color:#fff;}
+.fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;word-break:keep-all;}
+.fb b{display:block;font-size:16px;margin-bottom:2px;}
+.fb p{margin:0;}
+.fb-ok{background:var(--green-soft);color:#1F4E35;}
+.fb-no{background:var(--red-soft);color:#7A2A20;}
+
+.result{text-align:center;padding:6px 0 4px;}
+.result-stamp{
+  width:132px;height:132px;border-radius:50%;margin:6px auto 10px;border:4px double var(--terra);
+  color:var(--terra);display:flex;align-items:center;justify-content:center;
+  font-family:var(--round);font-size:27px;line-height:1.12;transform:rotate(-10deg);
+  background:rgba(240,180,160,.12);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1);
+}
+.result-title{font-size:25px;margin:0 0 4px;color:var(--navy);}
+.result-sub{margin:0 0 6px;font-size:15px;color:var(--ink-soft);word-break:keep-all;}
+.result-stats{font-family:var(--round);font-size:16px;color:var(--terra);margin:4px 0 0;}
+.remain-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+
+/* 가족 대화 카드 */
+.talk-card{padding:0;overflow:hidden;}
+.talk-toggle{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:14px 16px;border:0;background:transparent;
+  cursor:pointer;text-align:left;
+}
+.talk-toggle:active{background:var(--paper);}
+.talk-emoji{font-size:26px;flex:none;}
+.talk-headtext{flex:1;min-width:0;display:flex;flex-direction:column;}
+.talk-title{font-size:19px;color:var(--navy);line-height:1.3;}
+.talk-sub{font-size:12.5px;color:var(--terra);font-weight:800;margin-top:1px;}
+.talk-toggle .chev{flex:none;font-size:17px;color:var(--terra);transition:transform .2s;}
+.talk-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.talk-body{padding:0 16px 16px;border-top:1.5px dashed var(--line);}
+.talk-key{margin:12px 0 10px;font-family:var(--display);font-size:16px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5;word-break:keep-all;}
+.talk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.talk-list li{background:var(--paper);border-radius:12px;padding:11px 13px;}
+.talk-list b{display:block;font-size:13px;color:var(--terra);margin-bottom:2px;}
+.talk-list p{margin:0;font-size:15px;line-height:1.6;word-break:keep-all;}
+.talk-tip{margin:12px 0 0;font-size:13.5px;color:var(--ink-soft);background:var(--mustard-soft);border-radius:12px;padding:10px 12px;line-height:1.55;word-break:keep-all;}
+
+/* 넓은 화면 */
+@media (min-width:760px){
+  .hero{padding-top:calc(22px + env(safe-area-inset-top));}
+  .hero-title{font-size:40px;}
+  .wrap{padding-left:18px;padding-right:18px;}
+  .art-card .frame{margin-top:2px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 입장권(잠금) ===================== -->
+<div id="lockScreen" class="lock-screen">
+  <div class="ticket" id="ticket">
+    <div class="ticket-top">
+      <svg class="ticket-emblem" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+        <defs><clipPath id="emClipA"><circle cx="32" cy="32" r="29.5"/></clipPath></defs>
+        <circle cx="32" cy="32" r="29.5" fill="#FBEDCB"/>
+        <g clip-path="url(#emClipA)">
+          <rect x="0" y="0" width="64" height="40" fill="#F6D69A"/>
+          <rect x="0" y="40" width="64" height="24" fill="#B65A3C"/>
+          <circle cx="24" cy="30" r="9" fill="#E07C2E"/>
+          <path d="M30 44 V29 l3.5 -8 3.5 8 v15 z" fill="#1F2B4D"/>
+          <path d="M37 44 V32 h14 v12 z" fill="#1F2B4D"/>
+          <path d="M13 47 h20 M17 52 h12" stroke="#F6D69A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <circle cx="32" cy="32" r="29.5" fill="none" stroke="#1F2B4D" stroke-width="2"/>
+      </svg>
+      <div class="ticket-kicker">국립중앙박물관 특별전</div>
+      <h1 class="display ticket-title">모던 아트의 탄생</h1>
+      <p class="ticket-sub">스위스 쿤스트하우스 취리히 소장품 특별전</p>
+    </div>
+    <div class="ticket-perf" aria-hidden="true"></div>
+    <div class="ticket-bottom">
+      <div class="ticket-row">
+        <span class="ticket-tag">30분 예습 입장권</span>
+        <span class="ticket-date">2026. 12. 25.</span>
+      </div>
+      <p class="ticket-who">오늘의 관람객 · 초3 · 초6 두 아이</p>
+      <p class="ticket-guide">비밀번호 4자리를 누르면 입장!</p>
+      <div class="code-dots" id="codeDots" aria-label="입력한 비밀번호">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p class="lock-err" id="lockErr" role="alert" hidden>앗, 비밀번호가 달라요. 다시 눌러 봐!</p>
+      <div class="keypad" id="keypad">
+        <button type="button" class="key" data-key="1">1</button>
+        <button type="button" class="key" data-key="2">2</button>
+        <button type="button" class="key" data-key="3">3</button>
+        <button type="button" class="key" data-key="4">4</button>
+        <button type="button" class="key" data-key="5">5</button>
+        <button type="button" class="key" data-key="6">6</button>
+        <button type="button" class="key" data-key="7">7</button>
+        <button type="button" class="key" data-key="8">8</button>
+        <button type="button" class="key" data-key="9">9</button>
+        <button type="button" class="key util" data-key="clear">지움</button>
+        <button type="button" class="key" data-key="0">0</button>
+        <button type="button" class="key util" data-key="back" aria-label="한 글자 지우기">←</button>
+      </div>
+      <p class="ticket-hint">🎄 힌트: 크리스마스의 날짜 4자리</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 앱 ===================== -->
+<div id="appWrap" class="hidden">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <svg class="brand-emblem" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+          <defs><clipPath id="emClipB"><circle cx="32" cy="32" r="29.5"/></clipPath></defs>
+          <circle cx="32" cy="32" r="29.5" fill="#FBEDCB"/>
+          <g clip-path="url(#emClipB)">
+            <rect x="0" y="0" width="64" height="40" fill="#F6D69A"/>
+            <rect x="0" y="40" width="64" height="24" fill="#B65A3C"/>
+            <circle cx="24" cy="30" r="9" fill="#E07C2E"/>
+            <path d="M30 44 V29 l3.5 -8 3.5 8 v15 z" fill="#1F2B4D"/>
+            <path d="M37 44 V32 h14 v12 z" fill="#1F2B4D"/>
+            <path d="M13 47 h20 M17 52 h12" stroke="#F6D69A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <circle cx="32" cy="32" r="29.5" fill="none" stroke="#1F2B4D" stroke-width="2"/>
+        </svg>
+        <div>
+          <div class="brand-kicker">국립중앙박물관 특별전</div>
+          <div class="brand-sub">차 안에서 30분 미술관 예습</div>
+        </div>
+      </div>
+      <button id="relockBtn" class="relock" type="button" aria-label="잠금 화면으로 돌아가기">🔒 잠금</button>
+    </div>
+    <h1 class="display hero-title">모던 아트의 탄생</h1>
+    <p class="hero-sub">사진기가 생긴 뒤, 화가들은 무엇을 그리기 시작했을까?</p>
+    <div class="progress" aria-label="오늘의 예습 진행도">
+      <div class="progress-head">
+        <span class="progress-label">오늘의 예습 진행</span>
+        <span class="progress-count" id="progText">0 / 15</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-stages">
+        <span class="ps" id="ps1">① 영상</span>
+        <span class="ps" id="ps2">② 대표작·마인드맵</span>
+        <span class="ps" id="ps3">③ 보물찾기</span>
+        <span class="ps" id="ps4">④ 퀴즈</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="예습 단계">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="panel1" id="tabBtn1" data-tab="1">
+        <span class="tab-top"><span class="tab-no">1</span><span class="tab-state" id="tabState1">0/1</span></span>
+        <span class="tab-label">영상 7분</span>
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel2" id="tabBtn2" data-tab="2" tabindex="-1">
+        <span class="tab-top"><span class="tab-no">2</span><span class="tab-state" id="tabState2">0/3</span></span>
+        <span class="tab-label">대표작·마인드맵</span>
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel3" id="tabBtn3" data-tab="3" tabindex="-1">
+        <span class="tab-top"><span class="tab-no">3</span><span class="tab-state" id="tabState3">0/6</span></span>
+        <span class="tab-label">보물찾기</span>
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel4" id="tabBtn4" data-tab="4" tabindex="-1">
+        <span class="tab-top"><span class="tab-no">4</span><span class="tab-state" id="tabState4">0/5</span></span>
+        <span class="tab-label">퀴즈·대화</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ============ 1단계 ============ -->
+    <section id="panel1" class="panel" role="tabpanel" aria-labelledby="tabBtn1">
+      <div class="step-head">
+        <div class="step-kicker">1단계 · 7분</div>
+        <h2 class="display step-title">영상으로 먼저 감 잡기</h2>
+        <p class="step-sub">차에서 두 영상을 보고 나면, 전시장에서 “아, 이거!” 하고 바로 알아볼 거예요.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="display card-title">차에서 바로 여는 영상 2개</h3>
+        <p class="card-sub">① 7분 명화특강부터 → ② 국중박 전시 미리보기 순서를 추천해요.</p>
+        <div class="video-list">
+          <a class="video-btn" href="https://www.youtube.com/watch?v=1joCFvEOBTM" target="_blank" rel="noopener">
+            <svg class="play-icon" viewBox="0 0 48 34" width="46" height="33" aria-hidden="true">
+              <rect x="1" y="1" width="46" height="32" rx="8" fill="#C4302B"/>
+              <path d="M20 10.5 L31 17 L20 23.5 Z" fill="#fff"/>
+            </svg>
+            <span class="video-text">
+              <span class="video-title">7분 명화특강 · 카메라 발명 후 바뀐 미술</span>
+              <span class="video-sub">유튜브에서 열려요 · 약 7분</span>
+            </span>
+            <span class="video-go" aria-hidden="true">↗</span>
+          </a>
+          <a class="video-btn" href="https://youtu.be/U9UQ3CPdFTU" target="_blank" rel="noopener">
+            <svg class="play-icon" viewBox="0 0 48 34" width="46" height="33" aria-hidden="true">
+              <rect x="1" y="1" width="46" height="32" rx="8" fill="#C4302B"/>
+              <path d="M20 10.5 L31 17 L20 23.5 Z" fill="#fff"/>
+            </svg>
+            <span class="video-text">
+              <span class="video-title">국중박 공식 전시 미리보기 1부</span>
+              <span class="video-sub">유튜브에서 열려요 · 전시장 미리 구경</span>
+            </span>
+            <span class="video-go" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <button id="videoToggle" class="check-toggle" type="button" aria-pressed="false">
+          <span class="check-box" aria-hidden="true"></span>
+          <span class="toggle-text">영상 다 봤어요! (눌러서 체크)</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h3 class="display card-title">영상 전·후 한눈에 보는 핵심 3줄</h3>
+        <ol class="keylines">
+          <li><span class="kl-no">1</span><p>사진기가 생기기 전에는 <b>똑같이 그리는 것</b>이 화가의 제일 큰 일이었어요.</p></li>
+          <li><span class="kl-no">2</span><p>📸 <b>사진기 발명!</b> 이제 똑같이 그리는 일은 카메라 몫이 됐어요.</p></li>
+          <li><span class="kl-no">3</span><p>그래서 화가들은 <b>빛 · 감정 · 상상</b>을 그리기 시작했어요. → 《모던 아트의 탄생》</p></li>
+        </ol>
+        <button class="next-btn" type="button" data-goto="2">다음 → 2단계 대표작 &amp; 마인드맵</button>
+      </div>
+    </section>
+
+    <!-- ============ 2단계 ============ -->
+    <section id="panel2" class="panel" role="tabpanel" aria-labelledby="tabBtn2" hidden>
+      <div class="step-head">
+        <div class="step-kicker">2단계 · 10분</div>
+        <h2 class="display step-title">대표작 2점 미리 보기</h2>
+        <p class="step-sub">전시장에서 가장 먼저 눈에 들어올 두 점이에요. 그림을 직접 눌러 보고 움직여 보세요!</p>
+      </div>
+
+      <article class="card art-card">
+        <div class="art-head">
+          <span class="art-badge">전시 첫 방 · 프롤로그</span>
+          <h3 class="display art-title">클로드 모네, 〈국회의사당, 석양〉</h3>
+          <p class="art-artist">빛이 바뀔 때마다 같은 건물을 다시 그린 화가</p>
+        </div>
+        <div class="frame">
+          <div class="monet-stage" id="monetStage">
+            <svg class="art-svg" viewBox="0 0 400 250" role="img" aria-label="모네가 그린 것처럼 주황빛 석양과 국회의사당 건물을 물감 얼룩으로 표현한 그림">
+              <defs>
+                <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4E3A68"/>
+                  <stop offset="0.38" stop-color="#A34F4F"/>
+                  <stop offset="0.68" stop-color="#DD7E3D"/>
+                  <stop offset="1" stop-color="#F2B45C"/>
+                </linearGradient>
+                <linearGradient id="mWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#C9713F"/>
+                  <stop offset="0.45" stop-color="#8A4A5A"/>
+                  <stop offset="1" stop-color="#3A3360"/>
+                </linearGradient>
+                <radialGradient id="mSun" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#FFE7A6"/>
+                  <stop offset="0.65" stop-color="#F6A63C"/>
+                  <stop offset="1" stop-color="#E9792D" stop-opacity="0.55"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="400" height="160" fill="url(#mSky)"/>
+              <rect x="0" y="160" width="400" height="90" fill="url(#mWater)"/>
+              <g id="monetSkyDabs"></g>
+              <circle cx="150" cy="104" r="22" fill="url(#mSun)"/>
+              <g id="monetSunDabs"></g>
+              <path d="M232 162 V98 L240 78 L248 98 V162 Z" fill="#33284C" opacity="0.92"/>
+              <path d="M250 162 V124 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 q6 -5 12 0 V162 Z" fill="#33284C" opacity="0.92"/>
+              <g id="monetHallDabs"></g>
+              <g id="monetWaterDabs"></g>
+              <rect x="0" y="158.5" width="400" height="3" fill="#F3BF69" opacity="0.35"/>
+            </svg>
+            <span class="zoom-caption" id="monetCaption">🌇 뒤로 물러난 것처럼 보면: 석양 빛이 살아나요!</span>
+          </div>
+        </div>
+        <div class="seg" role="group" aria-label="모네 그림 보는 거리">
+          <button class="seg-btn active" type="button" data-view="far" aria-pressed="true">뒤로 물러나 보기</button>
+          <button class="seg-btn" type="button" data-view="close" aria-pressed="false">가까이 보기</button>
+        </div>
+        <p class="art-desc"><b>가까이서 보면</b> 물감을 콕콕 찍은 얼룩! <b>뒤로 몇 걸음 물러나면</b> 주황빛 석양이 살아나요. 모네는 같은 건물을 아침·낮·저녁의 다른 빛으로 계속 다시 그렸어요.</p>
+      </article>
+
+      <article class="card art-card">
+        <div class="art-head">
+          <span class="art-badge">5부 · 📵 촬영 금지</span>
+          <h3 class="display art-title">르네 마그리트, 〈청취실〉</h3>
+          <p class="art-artist">사진기로는 못 찍는 상상과 질문</p>
+        </div>
+        <div class="frame">
+          <button class="magritte-stage" id="appleBtn" type="button" aria-pressed="false" aria-label="청취실 그림. 눌러서 생각 열기">
+            <svg class="art-svg" viewBox="0 0 400 250" role="img" aria-label="방을 가득 채운 거대한 초록 사과 그림">
+              <defs>
+                <radialGradient id="gApple" cx="0.36" cy="0.3" r="0.78">
+                  <stop offset="0" stop-color="#CDE88A"/>
+                  <stop offset="0.35" stop-color="#8CC043"/>
+                  <stop offset="0.75" stop-color="#4E8A28"/>
+                  <stop offset="1" stop-color="#2E5E1B"/>
+                </radialGradient>
+                <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#A9875E"/>
+                  <stop offset="1" stop-color="#7C5F3F"/>
+                </linearGradient>
+                <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#87957C"/>
+                  <stop offset="1" stop-color="#6B7A66"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="400" height="250" fill="#59644F"/>
+              <polygon points="0,0 70,46 70,178 0,250" fill="#646F58"/>
+              <polygon points="400,0 330,46 330,178 400,250" fill="#646F58"/>
+              <polygon points="0,0 400,0 330,46 70,46" fill="#4C5645"/>
+              <rect x="70" y="46" width="260" height="132" fill="url(#gWall)"/>
+              <polygon points="53,250 70,178 330,178 347,250" fill="url(#gFloor)"/>
+              <path d="M70 178 H330" stroke="#4E5645" stroke-width="3"/>
+              <path d="M120 178 L100 250 M170 178 L160 250 M230 178 L240 250 M280 178 L300 250" stroke="#6A5238" stroke-width="1.6" opacity=".6"/>
+              <ellipse cx="203" cy="216" rx="110" ry="15" fill="#3B2E1E" opacity=".38"/>
+              <path d="M200 62 q-8 -20 8 -30" fill="none" stroke="#5B4324" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="233" cy="47" rx="30" ry="13" transform="rotate(-24 233 47)" fill="#5E9A34"/>
+              <path d="M212 52 Q234 44 257 40" stroke="#7FBF4E" stroke-width="2.2" fill="none"/>
+              <circle cx="200" cy="148" r="94" fill="url(#gApple)"/>
+              <ellipse cx="200" cy="80" rx="38" ry="13" fill="#3F7722" opacity=".55"/>
+              <ellipse cx="163" cy="115" rx="25" ry="15" transform="rotate(-32 163 115)" fill="#E7F5B5" opacity=".5"/>
+              <circle cx="200" cy="148" r="94" fill="none" stroke="#2C5719" stroke-width="2" opacity=".35"/>
+            </svg>
+            <span class="apple-hint" id="appleHint">👆 사과를 눌러 봐!</span>
+            <span class="thought" id="thoughtBubble">사과가 방만큼 커진 걸까?<br>아니면 방이 사과만큼 작아진 걸까? 🤔</span>
+          </button>
+        </div>
+        <p class="art-desc">평범한 방을 <b>초록 사과 하나</b>가 꽉 채웠어요. 현실에서는 있을 수 없는 장면 — 그게 바로 <b>상상과 질문</b>이에요. 사진기로는 찍을 수 없는 그림이지요.</p>
+      </article>
+
+      <article class="card mm-card">
+        <h3 class="display card-title">마인드맵 · 사진기 다음에 온 세 갈래 길</h3>
+        <p class="card-sub">갈래를 눌러 펼쳐 보세요. 세 갈래를 다 열면 2단계 완료!</p>
+        <div class="mm">
+          <div class="mm-step mm-old">
+            <span class="mm-tag">출발</span>
+            <strong>옛날 그림 — 똑같이!</strong>
+            <p>사진기가 없던 때, 화가의 일은 진짜처럼 똑같이 그리는 것이었어요.</p>
+          </div>
+          <div class="mm-down" aria-hidden="true">↓</div>
+          <div class="mm-step mm-camera">
+            <span class="mm-tag">1800년대</span>
+            <strong>📸 사진기 발명!</strong>
+            <p>찰칵! 똑같이 그리는 일은 이제 카메라 몫이 됐어요.</p>
+          </div>
+          <div class="mm-fork-label">그래서 화가들은 세 갈래 길로!</div>
+          <div class="mm-branches" id="mmBranches"></div>
+        </div>
+        <button class="next-btn" type="button" data-goto="3">다음 → 3단계 전시장 보물찾기</button>
+      </article>
+    </section>
+
+    <!-- ============ 3단계 ============ -->
+    <section id="panel3" class="panel" role="tabpanel" aria-labelledby="tabBtn3" hidden>
+      <div class="step-head">
+        <div class="step-kicker">3단계 · 전시장에서</div>
+        <h2 class="display step-title">보물찾기 도장 6칸</h2>
+        <p class="step-sub">신문과 책에서 미리 본 화가 6팀을 전시장에서 직접 찾아요. 찾으면 카드를 콕 눌러 도장을 찍어요!</p>
+      </div>
+      <div class="treasure-top">
+        <span class="treasure-count" id="treasureCount">0 / 6 찾음</span>
+        <span class="treasure-tip">카드를 누르면 도장이 찍혀요</span>
+      </div>
+      <div class="treasure-list" id="treasureList"></div>
+      <button class="next-btn" type="button" data-goto="4">다음 → 4단계 퀴즈 &amp; 가족 대화</button>
+    </section>
+
+    <!-- ============ 4단계 ============ -->
+    <section id="panel4" class="panel" role="tabpanel" aria-labelledby="tabBtn4" hidden>
+      <div class="step-head">
+        <div class="step-kicker">4단계 · 5문제</div>
+        <h2 class="display step-title">신문·책·전시 연결 퀴즈</h2>
+        <p class="step-sub">한 문제씩 풀고 바로 확인해요. 틀려도 괜찮아요, 다시 골라 보면 돼요!</p>
+      </div>
+
+      <div class="card quiz-card" id="quizCard">
+        <div class="quiz-chips" id="quizChips" aria-label="문제 고르기"></div>
+        <div id="quizStage"></div>
+      </div>
+
+      <div class="card talk-card">
+        <button class="talk-toggle" id="talkToggle" type="button" aria-expanded="false" aria-controls="talkBody">
+          <span class="talk-emoji" aria-hidden="true">💬</span>
+          <span class="talk-headtext">
+            <span class="talk-title display">전시 후 가족 대화 카드</span>
+            <span class="talk-sub">19세기 사진기 vs 21세기 생성형 AI</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="talk-body" id="talkBody" hidden>
+          <p class="talk-key">“얼마나 똑같이 그렸는가” →<br>“세상을 얼마나 다르게 바라보았는가”</p>
+          <ol class="talk-list">
+            <li><b>1단계 · 그때의 화가 마음</b><p>1800년대 📸 사진기가 처음 나왔을 때, 화가들은 어떤 기분이었을까?</p></li>
+            <li><b>2단계 · 지금의 우리</b><p>요즘은 🤖 AI가 그림도 뚝딱 그려요. 그때 화가들처럼, 우리는 AI가 흉내 내기 어려운 무엇을 할 수 있을까?</p></li>
+            <li><b>3단계 · 오늘 본 작품으로</b><p>오늘 본 작품 중 “사진이나 AI가 찍거나 그리기 어려운 것” 같은 작품은 뭐였어? 왜 그렇게 생각했어?</p></li>
+          </ol>
+          <p class="talk-tip">💡 정답은 없어요. 아이 생각을 끝까지 듣고 “그렇게 생각했구나!” 하고 칭찬해 주세요. 세 질문이면 3분이면 충분해요.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PW = '1225';
+  var KEYS = {
+    pw: 'museum_modern_pw_ok',
+    video: 'museum_modern_video_1',
+    mm: function (n) { return 'museum_modern_mm_' + n; },
+    treasure: function (n) { return 'museum_modern_treasure_' + n; },
+    quiz: function (n) { return 'museum_modern_quiz_' + n; }
+  };
+  var SES = {
+    tab: 'museum_modern_tab',
+    quizIdx: 'museum_modern_quiz_idx',
+    talk: 'museum_modern_talk_open',
+    view: 'museum_modern_monet_view',
+    apple: 'museum_modern_apple_open'
+  };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- 데이터 ---------- */
+  var MM = {
+    1: {
+      label: '① 빛·색',
+      who: '모네 · 마티스',
+      summary: '같은 풍경도 시간과 빛이 바뀌면 다르게 보여요. 눈에 비친 순간의 빛과 색을 그대로 담았어요.',
+      artists: [
+        { name: '클로드 모네', tag: '인상주의', desc: '〈인상, 해돋이〉로 “인상주의”라는 이름이 생겼어요. 〈국회의사당, 석양〉은 같은 건물을 다른 시간의 빛으로 그렸지요.' },
+        { name: '앙리 마티스', tag: '야수주의', desc: '색을 있는 그대로가 아니라 마음이 느끼는 대로 썼어요. 2부에서 딸을 그린 〈마고〉를 찾아보세요.' }
+      ]
+    },
+    2: {
+      label: '② 내면·감정',
+      who: '뭉크 · 호들러',
+      summary: '겉모습보다 마음속 감정을 그렸어요. 기쁨·불안·슬픔을 색과 선의 힘으로 표현했어요.',
+      artists: [
+        { name: '에드바르 뭉크', tag: '표현주의', desc: '〈절규〉처럼 불안과 공포를 물결치는 선과 강한 색으로 나타냈어요.' },
+        { name: '페르디난트 호들러', tag: '스위스 화가', desc: '사람과 자연을 리듬감 있는 선과 균형으로 그리며, 삶과 감정을 큰 그림으로 담았어요.' }
+      ]
+    },
+    3: {
+      label: '③ 점선면·상상',
+      who: '칸딘스키 · 피카소 · 마그리트 · 자코메티',
+      summary: '보이는 것을 그대로 그리지 않고, 점·선·면과 상상으로 새로 만들었어요.',
+      artists: [
+        { name: '바실리 칸딘스키', tag: '추상', desc: '사물을 지우고 점·선·면과 색으로 음악처럼 그렸어요. 4부 〈검은 얼룩〉을 찾아보세요.' },
+        { name: '파블로 피카소', tag: '입체파', desc: '앞모습과 옆모습을 한 얼굴에 같이 그려, 여러 방향에서 본 모습을 한 화면에 담았어요.' },
+        { name: '르네 마그리트', tag: '초현실주의', desc: '평범한 방을 거대한 초록 사과로 채운 〈청취실〉처럼, 현실에 없는 상상을 그렸어요.' },
+        { name: '알베르토 자코메티', tag: '조각', desc: '사람을 가늘고 길게 늘인 조각으로 고요함과 감정을 표현했어요.' }
+      ]
+    }
+  };
+
+  var TREASURE = [
+    { zone: '프롤로그 · 2부', name: '클로드 모네', works: '〈국회의사당, 석양〉 · 〈워털루 다리〉', hint: '빛이 바뀔 때마다 같은 건물이 달라 보여요. 첫 방부터 출발!', nocam: false },
+    { zone: '2부', name: '앙리 마티스', works: '딸을 그린 〈마고〉', hint: '가위로 정원을 그리던 화가가 이번엔 딸을 그렸어요.', nocam: false },
+    { zone: '3부', name: '아우구스트 마케', works: '〈소와 낙타가 있는 풍경〉', hint: '“파랑은 빨강 때문에!” 색 대비를 찾아보세요.', nocam: false },
+    { zone: '4부', name: '폴 세잔', works: '〈거대한 바위가 있는 숲〉', hint: '“자연은 원통·원뿔·원추!” 바위와 나무를 도형으로 봐요.', nocam: false },
+    { zone: '4부', name: '피카소 & 칸딘스키', works: '입체파와 점·선·면 〈검은 얼룩〉', hint: '앞·옆모습을 한 얼굴에? 점·선·면으로 음악처럼?', nocam: false },
+    { zone: '2~5부', name: '샤갈 & 마그리트', works: '〈브레아섬의 창가 풍경〉 · 〈청취실〉', hint: '눈으로 꼭 담아요!', nocam: true }
+  ];
+
+  var QUIZ = [
+    {
+      src: '어린이조선일보 · 모네',
+      q: '모네가 안개 낀 항구 그림 〈인상, 해돋이〉의 제목을 묻자 “그냥 OO”이라고 답했대요. 이 한마디에서 \u2018인상주의\u2019라는 이름이 생겼어요. 빈칸에 들어갈 말은?',
+      opts: ['해돋이', '인상', '풍경', '석양'],
+      ans: 1,
+      exp: '모네는 “그냥 인상이요!”라고 답했어요. 그래서 \u2018인상주의\u2019라는 이름이 생겼답니다. 오늘 전시 첫 방에 모네의 〈국회의사당, 석양〉이 걸려 있어요.',
+      hint: '힌트: 그림 제목 〈인상, 해돋이〉 안에 답이 있어요!'
+    },
+    {
+      src: '책 · 폴 세잔',
+      q: '세잔은 “자연은 OOO, 원뿔, 원추로 이루어졌다”라고 말했어요. 사물을 도형 덩어리로 단순하게 본 세잔. 빈칸에 들어갈 도형은?',
+      opts: ['원뿔', '구', '원통', '정사각형'],
+      ans: 2,
+      exp: '세잔은 자연을 원통·원뿔·원추로 이루어졌다고 봤어요. 이 생각이 나중에 입체주의의 씨앗이 됐어요. 4부 〈거대한 바위가 있는 숲〉에서 확인해요!',
+      hint: '힌트: 둥글고 길쭉한 기둥 모양 도형이에요.'
+    },
+    {
+      src: '책 · 아우구스트 마케',
+      q: '화가 아우구스트 마케는 “파랑은 OO 때문에 더욱 두드러지지, OO이 없으면 파랑은 파랑답지 못해!”라고 말했어요. 빈칸에 들어갈 색은?',
+      opts: ['빨강', '초록', '하양', '검정'],
+      ans: 0,
+      exp: '서로 다른 색이 나란히 있어야 더 빛나요. 3부 〈소와 낙타가 있는 풍경〉에서 파랑과 빨강의 대비를 찾아보세요!',
+      hint: '힌트: 파랑의 반대쪽 따뜻한 색이에요.'
+    },
+    {
+      src: '책 · 피카소 vs 칸딘스키',
+      q: '사람의 앞모습과 옆모습을 한 얼굴에 같이 그린 입체파 화가는 누구일까요?',
+      opts: ['클로드 모네', '파블로 피카소', '바실리 칸딘스키', '르네 마그리트'],
+      ans: 1,
+      exp: '정답은 피카소! 여러 방향에서 본 모습을 한 화면에 담았어요(입체파). 그리고 점·선·면과 색으로 음악처럼 그린 화가는 칸딘스키예요. 4부 〈검은 얼룩〉을 찾아보세요!',
+      hint: '힌트: 입체파 하면 바로 떠오르는 화가예요.'
+    },
+    {
+      src: '책 · 르네 마그리트',
+      q: '평범한 방을 거대한 초록 사과로 꽉 채운 〈청취실〉처럼, 현실에는 없는 기묘한 상상을 그리는 화풍은 무엇일까요?',
+      opts: ['인상주의', '입체주의', '야수주의', '초현실주의'],
+      ans: 3,
+      exp: '마그리트의 〈청취실〉(5부)은 사진기로는 찍을 수 없는 상상의 세계예요. 이런 화풍을 초현실주의라고 해요. 촬영 금지 구역이라 눈으로만 담기!',
+      hint: '힌트: \u2018현실을 넘어선(초-)\u2019이라는 뜻이 들어 있어요.'
+    }
+  ];
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    tab: '1',
+    videoWatched: lsGet(KEYS.video) === '1',
+    mmOpen: { 1: lsGet(KEYS.mm(1)) === '1', 2: lsGet(KEYS.mm(2)) === '1', 3: lsGet(KEYS.mm(3)) === '1' },
+    treasure: [false, false, false, false, false, false],
+    quiz: [],
+    quizIdx: 0
+  };
+  var mmShown = { 1: false, 2: false, 3: false };
+
+  (function loadTreasure() {
+    for (var i = 0; i < 6; i++) state.treasure[i] = lsGet(KEYS.treasure(i + 1)) === '1';
+  })();
+
+  function loadQuiz() {
+    var arr = [];
+    for (var i = 1; i <= 5; i++) {
+      var q = { picked: null, ok: false, tries: 0 };
+      var raw = lsGet(KEYS.quiz(i));
+      if (raw) {
+        try {
+          var o = JSON.parse(raw);
+          if (o && typeof o.picked === 'number' && o.picked >= 0 && o.picked < QUIZ[i - 1].opts.length) {
+            q.picked = o.picked;
+            q.ok = !!o.ok && o.picked === QUIZ[i - 1].ans;
+            q.tries = o.tries || 0;
+          } else if (o && typeof o.tries === 'number') {
+            q.tries = o.tries;
+          }
+        } catch (e) {}
+      }
+      arr.push(q);
+    }
+    return arr;
+  }
+  state.quiz = loadQuiz();
+
+  /* ===================== 입장권 잠금 ===================== */
+  var code = '';
+  var lockScreen = $('lockScreen');
+  var appWrap = $('appWrap');
+  var codeDots = $('codeDots').querySelectorAll('.dot');
+  var lockErr = $('lockErr');
+
+  function renderCode() {
+    for (var i = 0; i < 4; i++) {
+      codeDots[i].textContent = code.charAt(i) || '';
+      codeDots[i].classList.toggle('filled', i < code.length);
+    }
+  }
+  function showApp() {
+    lockScreen.classList.add('hidden');
+    appWrap.classList.remove('hidden');
+    renderAll();
+  }
+  function showLock() {
+    appWrap.classList.add('hidden');
+    lockScreen.classList.remove('hidden');
+    code = '';
+    lockErr.hidden = true;
+    renderCode();
+    window.scrollTo(0, 0);
+  }
+  function checkGate() {
+    if (lsGet(KEYS.pw) === PW) showApp(); else showLock();
+  }
+  function submitCode() {
+    if (code === PW) {
+      lsSet(KEYS.pw, PW);
+      lockErr.hidden = true;
+      showApp();
+    } else {
+      lockErr.hidden = false;
+      var ticket = $('ticket');
+      ticket.classList.remove('shake');
+      void ticket.offsetWidth;
+      ticket.classList.add('shake');
+      code = '';
+      renderCode();
+    }
+  }
+  function pressKey(k) {
+    if (k === 'clear') { code = ''; lockErr.hidden = true; renderCode(); return; }
+    if (k === 'back') { code = code.slice(0, -1); lockErr.hidden = true; renderCode(); return; }
+    if (/^[0-9]$/.test(k) && code.length < 4) {
+      code += k;
+      lockErr.hidden = true;
+      renderCode();
+      if (code.length === 4) window.setTimeout(submitCode, 160);
+    }
+  }
+  $('keypad').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.key') : null;
+    if (btn) pressKey(btn.getAttribute('data-key'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lockScreen.classList.contains('hidden')) return;
+    if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+    else if (e.key === 'Backspace') pressKey('back');
+  });
+  $('relockBtn').addEventListener('click', function () {
+    lsDel(KEYS.pw);
+    showLock();
+  });
+
+  /* ===================== 모네 그림 얼룩 만들기 ===================== */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function dab(R, cx, cy, rx, ry, rot, fill, op) {
+    return '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) +
+      '" transform="rotate(' + rot.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')" fill="' + fill + '" opacity="' + op.toFixed(2) + '"/>';
+  }
+  function buildMonet() {
+    var R = rng(1225);
+    var bands = [
+      { max: 42, c: ['#5A406F', '#6B4A7C', '#7E4C76', '#4E3A68'] },
+      { max: 88, c: ['#A9525A', '#C25F4B', '#D4733F', '#B85C6E', '#9C4C63'] },
+      { max: 132, c: ['#E28C43', '#F0A64A', '#F5C065', '#E89652', '#F2B25C'] },
+      { max: 168, c: ['#F6CE7B', '#F3B865', '#E99B55', '#FFD98A'] }
+    ];
+    var sky = '';
+    for (var i = 0; i < 120; i++) {
+      var x = R() * 400, y = R() * 158, band = bands[bands.length - 1];
+      for (var b = 0; b < bands.length; b++) { if (y <= bands[b].max) { band = bands[b]; break; } }
+      var c = band.c[Math.floor(R() * band.c.length)];
+      sky += dab(R, x, y, 5 + R() * 13, 2 + R() * 4, -22 + R() * 44, c, 0.45 + R() * 0.4);
+    }
+    $('monetSkyDabs').innerHTML = sky;
+
+    var sun = '';
+    var sunCols = ['#FFE3A0', '#FFC466', '#F7A53D', '#FFD27E'];
+    for (var j = 0; j < 16; j++) {
+      var ang = R() * Math.PI * 2, rad = R() * 24;
+      sun += dab(R, 150 + Math.cos(ang) * rad, 104 + Math.sin(ang) * rad * 0.8, 6 + R() * 8, 2.5 + R() * 3, R() * 180,
+        sunCols[Math.floor(R() * sunCols.length)], 0.5 + R() * 0.4);
+    }
+    $('monetSunDabs').innerHTML = sun;
+
+    var hall = '';
+    var hallCols = ['#2C2446', '#40325E', '#5A3B63', '#E98B43', '#C46A4A', '#3A2D55'];
+    for (var k = 0; k < 30; k++) {
+      var hx = 232 + R() * 150, hy = 96 + R() * 62;
+      hall += dab(R, hx, hy, 4 + R() * 8, 1.8 + R() * 2.6, -15 + R() * 30,
+        hallCols[Math.floor(R() * hallCols.length)], 0.5 + R() * 0.35);
+    }
+    $('monetHallDabs').innerHTML = hall;
+
+    var water = '';
+    var wcols = ['#F3B65E', '#E98A45', '#C96A4E', '#93506A', '#5C4270', '#3E3764', '#F6D07E'];
+    var gold = ['#F6C773', '#F2A04A', '#FFE0A0'];
+    for (var w = 0; w < 95; w++) {
+      var wx = R() * 400, wy = 163 + R() * 85;
+      var nearSun = Math.abs(wx - 150) < 55;
+      var col = (nearSun && R() < 0.7) ? gold[Math.floor(R() * 3)] : wcols[Math.floor(R() * wcols.length)];
+      water += dab(R, wx, wy, 7 + R() * 16, 2 + R() * 2.4, -4 + R() * 8, col, 0.5 + R() * 0.4);
+    }
+    $('monetWaterDabs').innerHTML = water;
+  }
+
+  /* ===================== 1단계: 영상 ===================== */
+  function renderVideo() {
+    var t = $('videoToggle');
+    t.setAttribute('aria-pressed', state.videoWatched ? 'true' : 'false');
+    t.querySelector('.toggle-text').textContent = state.videoWatched ? '영상 다 봤어요! 이제 2단계로 가요' : '영상 다 봤어요! (눌러서 체크)';
+  }
+  $('videoToggle').addEventListener('click', function () {
+    state.videoWatched = !state.videoWatched;
+    if (state.videoWatched) lsSet(KEYS.video, '1'); else lsDel(KEYS.video);
+    renderVideo();
+    refreshProgress();
+  });
+
+  /* ===================== 2단계: 모네 거리 / 마그리트 사과 ===================== */
+  function setMonetView(v, silent) {
+    $('monetStage').classList.toggle('zoom', v === 'close');
+    document.querySelectorAll('.seg-btn').forEach(function (b) {
+      var on = b.getAttribute('data-view') === v;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('monetCaption').textContent = v === 'close'
+      ? '🔍 가까이 보니: 물감을 콕콕 찍은 얼룩!'
+      : '🌇 뒤로 물러난 것처럼 보면: 석양 빛이 살아나요!';
+    if (!silent) ssSet(SES.view, v);
+  }
+  document.querySelectorAll('.seg-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setMonetView(b.getAttribute('data-view'), false); });
+  });
+
+  function setApple(on) {
+    var b = $('appleBtn');
+    b.classList.toggle('open', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('appleHint').style.display = on ? 'none' : '';
+    ssSet(SES.apple, on ? '1' : '0');
+  }
+  $('appleBtn').addEventListener('click', function () {
+    setApple(!$('appleBtn').classList.contains('open'));
+  });
+
+  /* ===================== 2단계: 마인드맵 ===================== */
+  function buildMM() {
+    var box = $('mmBranches');
+    box.innerHTML = [1, 2, 3].map(function (n) {
+      var b = MM[n];
+      var artists = b.artists.map(function (a) {
+        return '<div class="artist"><div class="artist-top"><span class="artist-name display">' + a.name + '</span>' +
+          '<span class="artist-tag">' + a.tag + '</span></div><p>' + a.desc + '</p></div>';
+      }).join('');
+      return '<div class="mm-branch" data-b="' + n + '">' +
+        '<button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmPanel' + n + '" data-mm="' + n + '">' +
+          '<span class="mm-dot" aria-hidden="true"></span>' +
+          '<span class="mm-btn-text"><b>' + b.label + '</b><small>' + b.who + '</small></span>' +
+          '<span class="mm-chev" aria-hidden="true">▾</span>' +
+        '</button>' +
+        '<div class="mm-panel" id="mmPanel' + n + '" hidden>' +
+          '<p class="mm-sum">' + b.summary + '</p>' +
+          '<div class="artist-list">' + artists + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  function refreshMM() {
+    document.querySelectorAll('.mm-btn').forEach(function (btn) {
+      var n = btn.getAttribute('data-mm');
+      var on = !!mmShown[n];
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      $('mmPanel' + n).hidden = !on;
+      btn.closest('.mm-branch').classList.toggle('open', on);
+    });
+  }
+  $('mmBranches').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.mm-btn') : null;
+    if (!btn) return;
+    var n = btn.getAttribute('data-mm');
+    mmShown[n] = !mmShown[n];
+    if (mmShown[n] && !state.mmOpen[n]) {
+      state.mmOpen[n] = true;
+      lsSet(KEYS.mm(n), '1');
+      refreshProgress();
+    }
+    refreshMM();
+  });
+
+  /* ===================== 3단계: 보물찾기 ===================== */
+  function buildTreasure() {
+    $('treasureList').innerHTML = TREASURE.map(function (t, i) {
+      var n = i + 1;
+      return '<button type="button" class="tcard" data-i="' + n + '" aria-pressed="false">' +
+        '<span class="tcard-main">' +
+          '<span class="tcard-zone">' + t.zone + (t.nocam ? ' <span class="zone-no-cam">📵 촬영 금지</span>' : '') + '</span>' +
+          '<span class="tcard-name">' + t.name + '</span>' +
+          '<span class="tcard-works">' + t.works + '</span>' +
+          '<span class="tcard-hint">' + t.hint + '</span>' +
+        '</span>' +
+        '<span class="tcard-stamp" aria-hidden="true"><span class="stamp-ring">찾음!</span></span>' +
+      '</button>';
+    }).join('');
+  }
+  function refreshTreasure() {
+    document.querySelectorAll('.tcard').forEach(function (el) {
+      var i = parseInt(el.getAttribute('data-i'), 10) - 1;
+      var on = !!state.treasure[i];
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.querySelector('.stamp-ring').textContent = on ? '찾음!' : '도장';
+    });
+    $('treasureCount').textContent = state.treasure.filter(Boolean).length + ' / 6 찾음';
+  }
+  $('treasureList').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.tcard') : null;
+    if (!card) return;
+    var i = parseInt(card.getAttribute('data-i'), 10) - 1;
+    state.treasure[i] = !state.treasure[i];
+    if (state.treasure[i]) lsSet(KEYS.treasure(i + 1), '1'); else lsDel(KEYS.treasure(i + 1));
+    refreshTreasure();
+    refreshProgress();
+  });
+
+  /* ===================== 4단계: 퀴즈 ===================== */
+  function renderQuiz() {
+    var stage = $('quizStage');
+    var chips = $('quizChips');
+    var idx = state.quizIdx;
+    var solved = state.quiz.filter(function (q) { return q.ok; }).length;
+
+    if (idx === 5) {
+      chips.innerHTML = '';
+      chips.classList.add('hidden');
+      if (solved === 5) {
+        var tr = state.treasure.filter(Boolean).length;
+        stage.innerHTML = '<div class="result">' +
+          '<div class="result-stamp" aria-hidden="true"><span>전시<br>준비<br>완료!</span></div>' +
+          '<h3 class="display result-title">전시 준비 완료!</h3>' +
+          '<p class="result-sub">5문제를 모두 맞혔어요. 이제 전시장에서 보물 6팀을 찾아봐요!</p>' +
+          '<p class="result-stats">퀴즈 5 / 5 · 보물 ' + tr + ' / 6</p>' +
+          '<button type="button" class="next-btn ghost" id="quizAgain">퀴즈 다시 풀기</button>' +
+        '</div>';
+      } else {
+        var remain = [];
+        for (var r = 0; r < 5; r++) if (!state.quiz[r].ok) remain.push(r);
+        stage.innerHTML = '<div class="result">' +
+          '<h3 class="display result-title">아직 ' + (5 - solved) + '문제 남았어요!</h3>' +
+          '<p class="result-sub">남은 문제를 눌러서 마저 풀어 봐요.</p>' +
+          '<div class="remain-btns">' + remain.map(function (i) {
+            return '<button type="button" class="next-btn" data-jump="' + i + '">Q' + (i + 1) + ' 풀기</button>';
+          }).join('') + '</div>' +
+        '</div>';
+      }
+      return;
+    }
+
+    chips.classList.remove('hidden');
+    chips.innerHTML = QUIZ.map(function (item, i) {
+      var q = state.quiz[i];
+      var cls = 'qchip' + (i === idx ? ' current' : '') + (q.ok ? ' solved' : '');
+      return '<button type="button" class="' + cls + '" data-qi="' + i + '" aria-label="문제 ' + (i + 1) + (q.ok ? ' 맞힘' : '') + '"' +
+        (i === idx ? ' aria-current="true"' : '') + '>' + (q.ok ? '✓' : (i + 1)) + '</button>';
+    }).join('');
+
+    var q = QUIZ[idx], st = state.quiz[idx];
+    var html = '<div class="quiz-meta"><span class="quiz-no">Q' + (idx + 1) + ' <small>/ 5</small></span>' +
+      '<span class="quiz-src">' + q.src + '</span></div>' +
+      '<p class="quiz-q">' + q.q + '</p><div class="opts" role="group" aria-label="보기">';
+    q.opts.forEach(function (opt, i) {
+      var cls = 'opt';
+      if (st.ok) {
+        if (i === q.ans) cls += ' correct';
+      } else if (st.picked === i) {
+        cls += ' wrong';
+      }
+      html += '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (st.ok ? ' disabled' : '') + '>' +
+        '<span class="opt-key" aria-hidden="true">' + ['A', 'B', 'C', 'D'][i] + '</span>' +
+        '<span class="opt-text">' + opt + '</span></button>';
+    });
+    html += '</div>';
+
+    if (st.ok) {
+      html += '<div class="fb fb-ok" role="status"><b>정답이에요! 🎉</b><p>' + q.exp + '</p></div>' +
+        '<button type="button" class="next-btn" id="quizNext">' + (idx === 4 ? '결과 보기 →' : '다음 문제 →') + '</button>';
+    } else if (st.picked !== null) {
+      html += '<div class="fb fb-no" role="status"><b>아쉬워요, 한 번 더!</b><p>' + q.hint + '</p></div>' +
+        '<button type="button" class="next-btn ghost" id="quizRetry">다시 골라 보기</button>';
+    }
+    stage.innerHTML = html;
+  }
+  function answerQuiz(optIdx) {
+    var idx = state.quizIdx;
+    if (idx < 0 || idx >= 5) return;
+    var st = state.quiz[idx];
+    if (st.ok) return;
+    var q = QUIZ[idx];
+    st.picked = optIdx;
+    st.ok = (optIdx === q.ans);
+    if (!st.ok) st.tries = (st.tries || 0) + 1;
+    lsSet(KEYS.quiz(idx + 1), JSON.stringify({ picked: st.picked, ok: st.ok, tries: st.tries }));
+    renderQuiz();
+    refreshProgress();
+  }
+  function retryQ() {
+    var idx = state.quizIdx, st = state.quiz[idx];
+    st.picked = null;
+    lsSet(KEYS.quiz(idx + 1), JSON.stringify({ picked: null, ok: false, tries: st.tries || 0 }));
+    renderQuiz();
+  }
+  function setQuizIdx(i) {
+    state.quizIdx = i;
+    ssSet(SES.quizIdx, String(i));
+    renderQuiz();
+  }
+  function resetQuiz() {
+    for (var i = 1; i <= 5; i++) lsDel(KEYS.quiz(i));
+    state.quiz = loadQuiz();
+    setQuizIdx(0);
+    refreshProgress();
+  }
+  $('quizStage').addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var opt = t.closest('[data-opt]');
+    if (opt) { answerQuiz(parseInt(opt.getAttribute('data-opt'), 10)); return; }
+    if (t.closest('#quizNext')) { setQuizIdx(state.quizIdx >= 4 ? 5 : state.quizIdx + 1); return; }
+    if (t.closest('#quizRetry')) { retryQ(); return; }
+    if (t.closest('#quizAgain')) { resetQuiz(); return; }
+    var jump = t.closest('[data-jump]');
+    if (jump) setQuizIdx(parseInt(jump.getAttribute('data-jump'), 10));
+  });
+  $('quizChips').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('[data-qi]') : null;
+    if (chip) setQuizIdx(parseInt(chip.getAttribute('data-qi'), 10));
+  });
+
+  /* ===================== 가족 대화 카드 ===================== */
+  function setTalk(on) {
+    $('talkToggle').setAttribute('aria-expanded', on ? 'true' : 'false');
+    $('talkBody').hidden = !on;
+    ssSet(SES.talk, on ? '1' : '0');
+  }
+  $('talkToggle').addEventListener('click', function () {
+    setTalk($('talkBody').hidden);
+  });
+
+  /* ===================== 진행도 & 탭 ===================== */
+  function stats() {
+    var video = state.videoWatched ? 1 : 0;
+    var mm = [1, 2, 3].filter(function (n) { return state.mmOpen[n]; }).length;
+    var tr = state.treasure.filter(Boolean).length;
+    var qz = state.quiz.filter(function (q) { return q.ok; }).length;
+    return { video: video, mm: mm, tr: tr, qz: qz, done: video + mm + tr + qz, total: 15 };
+  }
+  function setPill(id, on) { $(id).classList.toggle('done', !!on); }
+  function refreshProgress() {
+    var s = stats();
+    $('progFill').style.width = Math.round(s.done / s.total * 100) + '%';
+    $('progText').textContent = s.done === s.total ? '15 / 15 · 준비 완료!' : s.done + ' / ' + s.total;
+    setPill('ps1', s.video === 1);
+    setPill('ps2', s.mm === 3);
+    setPill('ps3', s.tr === 6);
+    setPill('ps4', s.qz === 5);
+    var t1 = $('tabState1'), t2 = $('tabState2'), t3 = $('tabState3'), t4 = $('tabState4');
+    t1.textContent = s.video ? '봤어요 ✓' : '0/1';
+    t2.textContent = s.mm + '/3';
+    t3.textContent = s.tr + '/6';
+    t4.textContent = s.qz + '/5';
+    t1.classList.toggle('ok', s.video === 1);
+    t2.classList.toggle('ok', s.mm === 3);
+    t3.classList.toggle('ok', s.tr === 6);
+    t4.classList.toggle('ok', s.qz === 5);
+  }
+  function switchTab(t) {
+    if (['1', '2', '3', '4'].indexOf(String(t)) < 0) t = '1';
+    state.tab = String(t);
+    ssSet(SES.tab, state.tab);
+    document.querySelectorAll('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === state.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    [1, 2, 3, 4].forEach(function (n) { $('panel' + n).hidden = (String(n) !== state.tab); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-goto')); });
+  });
+
+  function renderAll() {
+    renderVideo();
+    refreshTreasure();
+    refreshMM();
+    renderQuiz();
+    refreshProgress();
+  }
+
+  /* ===================== 시작 ===================== */
+  buildMonet();
+  buildTreasure();
+  buildMM();
+
+  var savedIdx = parseInt(ssGet(SES.quizIdx) || '0', 10);
+  if (isNaN(savedIdx) || savedIdx < 0 || savedIdx > 5) savedIdx = 0;
+  if (savedIdx === 5 && state.quiz.filter(function (q) { return q.ok; }).length < 5) savedIdx = 0;
+  state.quizIdx = savedIdx;
+
+  setMonetView(ssGet(SES.view) === 'close' ? 'close' : 'far', true);
+  setApple(ssGet(SES.apple) === '1');
+  setTalk(ssGet(SES.talk) === '1');
+  renderAll();
+  switchTab(ssGet(SES.tab) || '1');
+  checkGate();
+})();
+</script>
+</body>
+</html>
