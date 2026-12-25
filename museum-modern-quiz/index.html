@@ -341,7 +341,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
       <div class="options" id="options" role="group" aria-label="보기 선택"></div>
       <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
         <p class="fb-head" id="fbHead"></p>
-        <p class="fb-exp"><b>해설</b><span id="fbExp"></span></p>
+        <p class="fb-exp"><b>해설</b> <span id="fbExp"></span></p>
       </div>
       <button class="primary-btn" id="nextBtn" type="button" hidden>다음 문제</button>
     </article>
@@ -570,6 +570,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  // 받침 유무에 따라 '이에요/예요'를 붙인다 (끝의 닫는 괄호는 건너뛰고 판단)
+  function withCopula(word) {
+    var core = word.replace(/\)$/, '');
+    var code = core.charCodeAt(core.length - 1);
+    var hasBatchim = (code - 0xAC00) % 28 !== 0;
+    return word + (hasBatchim ? '이에요' : '예요');
+  }
+
   function questionHtml(i) {
     var html = escapedHtml(QUESTIONS[i].text);
     HIGHLIGHTS[i].forEach(function (phrase) {
@@ -648,7 +656,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 
     fbHead.textContent = ok
       ? '정답이에요!'
-      : '아쉬워요! 정답은 ' + MARKS[q.answer] + ' ' + q.options[q.answer] + '예요.';
+      : '아쉬워요! 정답은 ' + MARKS[q.answer] + ' ' + withCopula(q.options[q.answer]) + '.';
     fbExp.textContent = q.explain;
     feedback.className = 'feedback ' + (ok ? 'ok' : 'no');
     feedback.hidden = false;
