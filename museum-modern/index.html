@@ -61,11 +61,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
 /* ============ 1. 입장권 잠금 화면 ============ */
 .lock-screen{
   min-height:100vh;min-height:100dvh;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
 }
 .ticket{
   width:100%;max-width:400px;
+  margin:auto 0;flex:none;
   background:var(--card);
   border:1.5px solid var(--navy);
   border-radius:20px;
@@ -109,6 +110,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
 .key:active{transform:scale(.95);background:var(--mustard-soft);}
 .key.util{font-family:var(--read);font-size:15px;font-weight:700;color:var(--ink-soft);background:var(--paper);}
 .ticket-hint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted);}
+/* ============ 출처 표기 ============ */
+.credit{
+  margin:26px auto 0;max-width:760px;
+  text-align:center;font-size:13px;font-weight:700;letter-spacing:.01em;
+  color:var(--ink-soft);line-height:1.6;word-break:keep-all;
+}
+.credit::before{
+  content:'';display:block;width:28px;height:3px;border-radius:3px;
+  background:var(--mustard);opacity:.55;margin:0 auto 9px;
+}
+.credit-label{
+  display:inline-block;margin-right:5px;padding:1px 8px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;vertical-align:1px;
+}
+.credit-lock{flex:none;width:100%;margin-top:14px;}
+.credit-lock::before{display:none;margin:0;}
+.credit-app{margin-top:26px;}
+
 .ticket.shake{animation:shake .42s;}
 @keyframes shake{
   0%,100%{transform:translateX(0);}
@@ -498,6 +518,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
       <p class="ticket-hint">🎄 힌트: 크리스마스의 날짜 4자리</p>
     </div>
   </div>
+  <p class="credit credit-lock"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들</p>
 </div>
 
 <!-- ===================== 앱 ===================== -->
@@ -794,6 +815,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
       </div>
     </section>
 
+    <p class="credit credit-app"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들</p>
   </main>
 </div>
 
