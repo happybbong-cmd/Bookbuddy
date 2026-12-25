@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mobile test</title>
+<style>body{margin:0;background:#777;display:flex;gap:12px;padding:12px;align-items:flex-start;flex-wrap:wrap}iframe{border:0;background:#fff;height:900px;display:block}</style></head>
+<body>
+<iframe id="f320" src="./index.html" style="width:320px"></iframe>
+<iframe id="f360" src="./index.html" style="width:360px"></iframe>
+<iframe id="f375" src="./index.html" style="width:375px"></iframe>
+<pre id="result" style="background:#fff;padding:10px;font-size:12px;max-width:100%">measuring…</pre>
+<script>
+function measureDoc(d, tag, res) {
+  var w = d.documentElement.clientWidth;
+  res[tag] = { client: w, scrollW: d.documentElement.scrollWidth, diff: d.documentElement.scrollWidth - w, over: [] };
+  var root = d.querySelector('#lockScreen:not(.hidden)') || d.querySelector('#appWrap');
+  if (!root) return;
+  var all = root.querySelectorAll('*');
+  for (var i = 0; i < all.length; i++) {
+    var el = all[i];
+    var rc = el.getBoundingClientRect();
+    if (rc.width > 0 && (rc.right > w + 1 || rc.left < -1) && res[tag].over.length < 10) {
+      var cls = (el.className && el.className.baseVal !== undefined) ? el.className.baseVal : el.className;
+      res[tag].over.push(tag + ':' + el.tagName + '.' + String(cls).slice(0, 26) + ' l=' + Math.round(rc.left) + ' r=' + Math.round(rc.right));
+    }
+  }
+}
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var out = {};
+    var ids = ['f320', 'f360', 'f375'];
+    ids.forEach(function (id, n) {
+      var f = document.getElementById(id);
+      try {
+        var d = f.contentDocument;
+        ['1', '2', '3', '4'].forEach(function (t) {
+          d.querySelector('.tab[data-tab="' + t + '"]').click();
+          measureDoc(d, id + ' tab' + t, out);
+        });
+        // open a mindmap branch & a treasure card so those states are measured too
+        d.querySelector('.tab[data-tab="2"]').click();
+        d.querySelectorAll('.mm-btn').forEach(function (b) { b.click(); });
+        measureDoc(d, id + ' tab2-mmopen', out);
+        d.querySelector('.tab[data-tab="3"]').click();
+        d.querySelectorAll('.tcard').forEach(function (b) { b.click(); });
+        measureDoc(d, id + ' tab3-stamped', out);
+        d.querySelector('.tab[data-tab="4"]').click();
+        if (n === 0) {
+          d.querySelector('#appleBtn');
+        }
+      } catch (e) { out[id + 'err'] = String(e); }
+    });
+    // lock screen at 375: clear unlock key, reload that frame, measure
+    var f3 = document.getElementById('f375');
+    try {
+      f3.contentWindow.localStorage.removeItem('museum_modern_pw_ok');
+      f3.contentWindow.location.reload();
+    } catch (e) { out['lockerr'] = String(e); }
+    setTimeout(function () {
+      try {
+        var d3 = f3.contentDocument;
+        measureDoc(d3, 'f375 lock', out);
+        d3.querySelector('.key[data-key="9"]').click();
+        d3.querySelector('.key[data-key="9"]').click();
+        d3.querySelector('.key[data-key="9"]').click();
+        d3.querySelector('.key[data-key="9"]').click();
+      } catch (e) { out['lockclickerr'] = String(e); }
+      setTimeout(function () {
+        try { out['lock wrong-code err shown'] = !f3.contentDocument.getElementById('lockErr').hidden; } catch (e) {}
+        document.getElementById('result').textContent = JSON.stringify(out, null, 1);
+        document.title = 'DONE';
+      }, 700);
+    }, 1200);
+  }, 900);
+});
+</script>
+</body></html>
