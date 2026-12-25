@@ -90,7 +90,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
 .ticket-bottom{padding:18px 22px 22px;}
 .ticket-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .ticket-tag{font-family:var(--round);font-size:16px;color:var(--navy);background:var(--mustard-soft);border-radius:999px;padding:3px 12px;}
-.ticket-date{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;}
 .ticket-who{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft);}
 .ticket-guide{margin:10px 0 6px;font-size:15px;font-weight:800;color:var(--navy);text-align:center;}
 .code-dots{display:flex;justify-content:center;gap:10px;margin:6px 0 4px;}
@@ -109,7 +108,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
 }
 .key:active{transform:scale(.95);background:var(--mustard-soft);}
 .key.util{font-family:var(--read);font-size:15px;font-weight:700;color:var(--ink-soft);background:var(--paper);}
-.ticket-hint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted);}
 /* ============ 출처 표기 ============ */
 .credit{
   margin:26px auto 0;max-width:760px;
@@ -493,10 +491,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
     <div class="ticket-bottom">
       <div class="ticket-row">
         <span class="ticket-tag">30분 예습 입장권</span>
-        <span class="ticket-date">2026. 12. 25.</span>
       </div>
       <p class="ticket-who">오늘의 관람객 · 초3 · 초6 두 아이</p>
-      <p class="ticket-guide">비밀번호 4자리를 누르면 입장!</p>
+      <p class="ticket-guide">입장 비밀번호 4자리를 입력하세요</p>
       <div class="code-dots" id="codeDots" aria-label="입력한 비밀번호">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
@@ -515,7 +512,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-of
         <button type="button" class="key" data-key="0">0</button>
         <button type="button" class="key util" data-key="back" aria-label="한 글자 지우기">←</button>
       </div>
-      <p class="ticket-hint">🎄 힌트: 크리스마스의 날짜 4자리</p>
     </div>
   </div>
   <p class="credit credit-lock"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
