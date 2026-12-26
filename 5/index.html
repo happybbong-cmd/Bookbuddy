@@ -113,6 +113,17 @@
   .q-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
   .q-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
   .q-txt { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .blank-wrap { white-space: nowrap; }
+  .blank {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 88px; height: 1.55em; margin: 0 2px; padding: 0 9px;
+    border-bottom: 2px solid #94A3B8; border-radius: 5px 5px 2px 2px;
+    background: #F8FAFC; color: var(--green);
+    font-size: 13.5px; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    vertical-align: -0.3em; box-sizing: border-box; white-space: nowrap;
+  }
+  .blank.no { color: var(--red); }
+  @media (min-width: 600px) { .blank { min-width: 112px; } }
   .opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .opt-btn {
     border: 1px solid #D1D5DB; background: #fff; border-radius: 9px; padding: 6px 12px;
@@ -497,7 +508,12 @@
     dObj.step2.qs.forEach(function(q, qi) {
       var qiBox = document.createElement('div');
       qiBox.className = 'q-item';
-      qiBox.innerHTML = '<div class="q-txt">' + (qi+1) + '. ' + esc(q[0]) + '</div>';
+      var picked = ans['s2_' + qi];
+      var qHtml = esc(q[0]).replace(/\(\s+\)/g, function() {
+        var cls = 'blank' + (picked == null ? '' : (picked === q[1] ? '' : ' no'));
+        return '<span class="blank-wrap">(<span class="' + cls + '">' + (picked == null ? '' : esc(picked)) + '</span>)</span>';
+      });
+      qiBox.innerHTML = '<div class="q-txt">' + (qi+1) + '. ' + qHtml + '</div>';
       var row = document.createElement('div');
       row.className = 'opt-row';
       dObj.step2.choices.forEach(function(opt) {
