@@ -1435,6 +1435,8 @@ input.blank-input.revealed { border: 2px solid var(--amber); background: var(--a
     });
   }
 
+  var inVocabRender = false;
+  var vocabRerenderPending = false;
   function render() {
     document.querySelectorAll('.seg button').forEach(function(b) {
       b.classList.toggle('active', b.dataset.tab === activeTab);
@@ -1450,7 +1452,22 @@ input.blank-input.revealed { border: 2px solid var(--amber); background: var(--a
     parentView.classList.toggle('hidden', activeTab !== 'parent');
 
     if (activeTab === 'todo') renderTodo();
-    else if (activeTab === 'vocab') renderVocabView();
+    else if (activeTab === 'vocab') {
+      // buildVocabPanel 안에서 단계 전환 때문에 render()를 다시 부르면 화면이 두 번 붙지 않도록,
+      // 여기서는 다시 그리기를 예약만 하고 마친 뒤 한 번만 새로 그린다.
+      if (inVocabRender) { vocabRerenderPending = true; return; }
+      inVocabRender = true;
+      try {
+        var guard = 0;
+        do {
+          vocabRerenderPending = false;
+          renderVocabView();
+          guard += 1;
+        } while (vocabRerenderPending && guard < 6);
+      } finally {
+        inVocabRender = false;
+      }
+    }
     else renderParent();
   }
 
