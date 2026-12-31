@@ -3,63 +3,72 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#1E2B3D" />
+<meta name="theme-color" content="#f2e7cf" />
 <title>세계사 스터디 · 1일1독해 44일 노트</title>
 <style>
 /*
-  이 페이지가 될 수 있는 것 셋 (재료도 색도 다르게):
-  1) 코랄빛 항로를 그은 낡은 세계 지도 — 종이 대신 천, 남색 대신 바다빛.
-  2) 테라코타 점토판에 쐐기문자로 새긴 연표 — 흙빛 벽돌, 박물관 조명.
-  3) 네이비 천으로 등제본한 크림색 44일 독서 노트 — 책갈피 리본이 날마다 내려가고, 완료는 종이에 찍는 도장.
-  고른 것: 3번. 아이와 엄마가 44일 동안 매일 펼쳐 보는 학습 노트라서 책이어야 한다.
-  바탕은 산화한 크림색 종이(#F2E9D5), 잉크는 짙은 남색(#1E2B3D), 포인트는 테라코타(#B4512F).
-  덮개(마스트헤드·잠금 화면)는 남색 천 표지에 금빛 실선, 안쪽은 크림색 종이에 잉크 인쇄.
+  디자인: 엔틱 월드맵 (Antique World Map) — 1일1독해 세계사 44일 학습 노트 (상시용)
+  - 바탕: 따뜻한 양피지(#f2e7cf ~ #e8d8b7) + 인라인 SVG 노이즈로 종이 결
+  - 잉크: 세피아/먹빛(#2e2217, #5c4632), 고지도 바다 청록(#3f5e66), 앤틱 브론즈/골드(#9e763b, #b08642), 왁스 실(#96402e)
+  - 장식: 이중 테두리 지도 프레임 + 네 귀퉁이 모서리 장식, 나침반(컴퍼스 로즈) 인라인 SVG,
+          점선 항해 루트, 항해 장(章)처럼 나뉜 주차, 완료는 붉은 밀랍 도장
+  - 외부 이미지·CDN 없음 (CSS·인라인 SVG만). 링크는 전부 파일에 정적으로 쓰인 <a href="https://...">
 */
-
 :root {
   color-scheme: light dark;
   --pad: 16px;
-  --paper: #F2E9D5;
-  --paper-2: #FAF5E7;
-  --paper-3: #E9DDC3;
-  --ink: #1E2B3D;
-  --ink-2: #3D4C61;
-  --muted: #665F4F;
-  --terra: #B4512F;
-  --terra-deep: #8E3B1D;
-  --terra-soft: #F6DFD1;
-  --gold: #A87C33;
-  --line: #DBCCAF;
-  --line-strong: #C4B391;
-  --shadow: 0 1px 0 rgba(70,50,20,.05), 0 10px 26px rgba(70,50,20,.08);
+  --paper: #f2e7cf;
+  --paper-2: #f8f0de;
+  --paper-3: #e8d8b7;
+  --ink: #2e2217;
+  --ink-2: #5c4632;
+  --muted: #6b5440;
+  --sea: #3f5e66;
+  --sea-deep: #2f4950;
+  --gold: #9e763b;
+  --gold-2: #b08642;
+  --gold-ink: #7a5620;
+  --terra: #96402e;
+  --terra-deep: #7a2f21;
+  --terra-soft: #f0dcc8;
+  --line: #cdb98f;
+  --line-strong: #b39b6d;
+  --shadow: 0 1px 0 rgba(70,50,20,.06), 0 10px 24px rgba(70,50,20,.10);
   --serif: "Hahmlet", "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --label: "Bodoni Moda", "Times New Roman", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141B26;
-    --paper-2: #1C2534;
-    --paper-3: #243043;
-    --ink: #EFE6D2;
-    --ink-2: #CBC2AE;
-    --muted: #A39A88;
-    --terra: #E2805A;
-    --terra-deep: #F0A484;
-    --terra-soft: #3A2A24;
-    --gold: #D2A960;
-    --line: #303D50;
-    --line-strong: #42526A;
-    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.35);
+    --paper: #1a1510;
+    --paper-2: #231c14;
+    --paper-3: #2e2519;
+    --ink: #f0e3c8;
+    --ink-2: #d2c2a3;
+    --muted: #ab9b80;
+    --sea: #7ea5ad;
+    --sea-deep: #b3d0d5;
+    --gold: #c79c58;
+    --gold-2: #d8b378;
+    --gold-ink: #ddbb80;
+    --terra: #e07a5c;
+    --terra-deep: #f2a68a;
+    --terra-soft: #3b2a21;
+    --line: #3c3224;
+    --line-strong: #5a4a31;
+    --shadow: 0 1px 0 rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.4);
   }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
+  margin: 0; position: relative;
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(120, 90, 40, .07) 0.7px, transparent 0.8px);
-  background-size: 12px 12px;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 250, 232, .55), transparent 55%),
+    radial-gradient(ellipse at 95% 100%, rgba(160, 118, 58, .18), transparent 55%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 15px;
@@ -67,95 +76,136 @@ body {
   overflow-wrap: break-word;
 }
 @media (prefers-color-scheme: dark) {
-  body { background-image: radial-gradient(rgba(255, 240, 200, .05) 0.7px, transparent 0.8px); }
+  body {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(120, 95, 55, .20), transparent 55%),
+      radial-gradient(ellipse at 95% 100%, rgba(0, 0, 0, .45), transparent 60%);
+  }
 }
+/* 종이 결 — 인라인 SVG 노이즈 (외부 요청 없음) */
+.grain {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.31 0 0 0 0 0.16 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+@media (prefers-color-scheme: dark) {
+  .grain { opacity: .22; mix-blend-mode: screen; }
+}
+
 button { font-family: inherit; color: inherit; }
 a { color: inherit; }
 
 .wrap {
+  position: relative; z-index: 1;
   max-width: 840px;
   margin: 0 auto;
   padding: 14px var(--pad) calc(88px + env(safe-area-inset-bottom));
 }
 .hidden { display: none !important; }
 
-/* ---------- 덮개 (남색 천 표지) ---------- */
+/* ---------- 네 귀퉁이 모서리 장식 ---------- */
+.c { position: absolute; width: 12px; height: 12px; border: 0 solid var(--gold); pointer-events: none; }
+.c.tl { top: 4px; left: 4px; border-top-width: 2px; border-left-width: 2px; }
+.c.tr { top: 4px; right: 4px; border-top-width: 2px; border-right-width: 2px; }
+.c.bl { bottom: 4px; left: 4px; border-bottom-width: 2px; border-left-width: 2px; }
+.c.br { bottom: 4px; right: 4px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ---------- 지도 표제지 (헤더) ---------- */
 .cover {
   position: relative;
-  margin: 4px 0 4px;
-  padding: 18px 20px 18px calc(20px + 14px);
-  border-radius: 6px 16px 16px 6px;
-  color: #F7F0E0;
-  background: linear-gradient(90deg, #131C29 0, #131C29 12px, #243650 12px, #1E2B3D 100%);
-  box-shadow: 0 16px 34px rgba(25, 36, 52, .3), inset 0 0 0 1px rgba(232, 200, 140, .2);
-}
-.cover::after {
-  content: "";
-  position: absolute;
-  inset: 8px 8px 8px 20px;
-  border: 1px solid rgba(226, 190, 128, .4);
-  border-radius: 3px 10px 10px 3px;
-  pointer-events: none;
+  margin: 4px 0 14px;
+  padding: 16px 20px 16px;
+  border-radius: 3px;
+  border: 1.5px solid var(--gold);
+  background:
+    repeating-conic-gradient(from 12deg at 88% 16%, rgba(158, 118, 59, .085) 0deg .5deg, transparent .5deg 11.25deg),
+    linear-gradient(168deg, var(--paper-2) 0%, var(--paper) 52%, var(--paper-3) 100%);
+  box-shadow: inset 0 0 0 1px var(--paper-2), inset 0 0 0 2.5px rgba(158, 118, 59, .42), 0 12px 26px rgba(70, 50, 20, .16);
 }
 .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.imprint { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #D9C9A8; }
+.imprint { font-size: 12px; font-weight: 700; letter-spacing: .07em; color: var(--gold-ink); }
 .relock {
   min-height: 44px; min-width: 44px; padding: 0 12px;
-  border: 1px solid rgba(232, 200, 140, .35); border-radius: 999px;
-  background: rgba(255, 255, 255, .06); color: #F7F0E0;
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  background: var(--paper-2); color: var(--ink-2);
   font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
+.relock:active { background: var(--paper-3); }
 .cover h1 {
-  margin: 12px 0 2px;
+  margin: 10px 0 2px;
+  padding-right: 62px;
   font-family: var(--serif);
   font-size: 29px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em;
 }
-.cover h1 em { font-style: normal; color: #F0A273; }
-.cover-sub { margin: 0; font-size: 12.5px; color: #D9C9A8; letter-spacing: .01em; }
+.cover h1 em { font-style: normal; color: var(--terra); }
+.cover-sub { margin: 0; padding-right: 62px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); letter-spacing: .02em; }
+.cover-rose {
+  position: absolute; right: 14px; top: 54px;
+  width: 58px; height: 58px; pointer-events: none; opacity: .95;
+}
+.cover-rose svg, .lock-rose svg { display: block; width: 100%; height: 100%; }
 
-.prog-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.route { display: block; width: 100%; height: 20px; margin: 8px 0 0; color: var(--gold); }
+
+.prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .prog-bar {
   flex: 1; height: 10px; border-radius: 999px;
-  background: rgba(255, 255, 255, .16); overflow: hidden;
+  background: rgba(158, 118, 59, .18);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
 }
 .prog-fill {
   height: 100%; width: 0%; border-radius: 999px;
-  background: linear-gradient(90deg, #D9694A, #F0A273);
+  background: linear-gradient(90deg, var(--terra), var(--gold-2));
   transition: width .35s ease;
 }
-.prog-txt { font-size: 13px; font-weight: 700; white-space: nowrap; color: #F7F0E0; }
+.prog-txt { font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* ---------- 주차 필터 ---------- */
+/* ---------- 주차 필터 (지도 라벨 칩) ---------- */
 .filters {
   position: sticky; top: 0; z-index: 20;
   display: flex; gap: 8px; overflow-x: auto;
   margin: 0 calc(-1 * var(--pad)) 14px;
   padding: 10px var(--pad);
   background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 rgba(158, 118, 59, .25);
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .filters::-webkit-scrollbar { display: none; }
 .chip {
-  flex: 0 0 auto; min-height: 44px; padding: 0 15px;
-  border: 1px solid var(--line-strong); border-radius: 999px;
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: 4px;
   background: var(--paper-2); color: var(--ink-2);
   font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--paper-2), inset 0 0 0 2px rgba(158, 118, 59, .18);
   transition: background .15s, color .15s, border-color .15s;
 }
 .chip:active { opacity: .8; }
-.chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.chip.active { background: var(--sea); border-color: var(--sea); color: var(--paper-2); box-shadow: none; }
 
-/* ---------- 주차 카드 (장 여는 면) ---------- */
+/* ---------- 주차 카드 (항해 장 章) ---------- */
 .week {
-  margin: 0 0 18px;
-  padding: 16px 14px 4px;
+  position: relative;
+  margin: 0 0 20px;
+  padding: 14px 14px 4px;
   background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
   box-shadow: var(--shadow);
 }
-.week-head { padding: 0 2px 12px; border-bottom: 1px solid var(--line); }
+.week::before {
+  content: ""; position: absolute; inset: 4px;
+  border: 1px solid rgba(158, 118, 59, .28); border-radius: 2px;
+  pointer-events: none;
+}
+.week-head { padding: 2px 2px 12px; border-bottom: 1px solid var(--line); }
+.week-head::before {
+  content: ""; display: block; height: 4px; margin: 0 0 10px;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+  opacity: .55;
+}
 .week-title {
   margin: 0;
   font-family: var(--serif);
@@ -167,31 +217,30 @@ a { color: inherit; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
   margin-top: 4px; font-size: 12.5px; color: var(--muted);
 }
-.week-meta .sep { opacity: .6; }
-.week-count { font-weight: 700; color: var(--ink-2); }
+.week-count { font-weight: 700; color: var(--sea-deep); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
 .syll-btn {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; margin-top: 6px; padding: 0 8px 0 0;
+  min-height: 44px; margin-top: 4px; padding: 0 8px 0 0;
   border: 0; background: none; cursor: pointer; text-align: left;
   font-size: 13px; font-weight: 700; color: var(--ink-2);
 }
-.syll-btn .sl-txt { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.syll-btn .sl-txt { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .syll-btn .sl-range { font-weight: 600; font-size: 12.5px; color: var(--muted); }
 .syll-btn .chev { display: inline-block; font-size: 10px; color: var(--terra); transition: transform .2s ease; }
 .syll-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .syll-note {
   display: flex; align-items: center; gap: 6px;
-  min-height: 40px; margin: 6px 0 0; font-size: 12.5px; color: var(--muted);
+  min-height: 40px; margin: 4px 0 0; font-size: 12.5px; color: var(--muted);
 }
 .syll-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
 
 .syll {
-  margin: 4px 0 12px;
+  margin: 8px 0 12px;
   padding: 10px 12px;
   background: var(--paper);
   border: 1px dashed var(--line-strong);
-  border-radius: 10px;
+  border-radius: 3px;
 }
 .syll ol {
   list-style: none; margin: 0; padding: 0;
@@ -204,26 +253,37 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-/* ---------- 날짜 행 ---------- */
+/* ---------- DAY 행 ---------- */
 .days { list-style: none; margin: 0; padding: 0; }
 .day {
-  display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px;
-  padding: 11px 2px 12px;
-  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px;
+  padding: 12px 2px 13px;
+  border-bottom: 1px dashed var(--line);
   cursor: pointer;
   -webkit-user-select: none; user-select: none;
 }
 .day:last-child { border-bottom: 0; }
-.day:active { background: rgba(180, 81, 47, .055); border-radius: 6px; }
+.day:active { background: rgba(150, 64, 46, .05); border-radius: 4px; }
+
+/* 완료 도장 (밀랍 인장) */
 .tick {
-  width: 30px; height: 30px; margin-top: 7px; padding: 0;
+  width: 32px; height: 32px; margin-top: 5px; padding: 0;
   display: grid; place-items: center;
-  border: 1.8px solid var(--line-strong); border-radius: 50%;
-  background: var(--paper-2); color: transparent;
-  cursor: pointer; transition: background .18s, border-color .18s, transform .18s;
+  border: 1.6px solid var(--line-strong); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--paper-2), var(--paper-3));
+  color: transparent;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(158, 118, 59, .16);
+  transition: background .18s, border-color .18s, transform .18s, box-shadow .18s;
 }
-.tick svg { width: 16px; height: 16px; display: block; }
-.day.done .tick { background: var(--terra); border-color: var(--terra); color: #FFF4E6; transform: rotate(-8deg); }
+.tick svg { width: 17px; height: 17px; display: block; }
+.day.done .tick {
+  background: radial-gradient(circle at 34% 28%, #c46b50 0%, #a34833 45%, #8a3524 75%, #742a1c 100%);
+  border-color: #6d281b;
+  color: #fbeedb;
+  box-shadow: inset 0 0 0 2px rgba(255, 224, 190, .22), inset 0 0 0 4px rgba(90, 25, 12, .28), 0 2px 4px rgba(70, 30, 10, .35);
+  transform: rotate(-8deg);
+}
 .day.just .tick { animation: stamp .32s ease; }
 @keyframes stamp {
   0% { transform: scale(1.7) rotate(-16deg); opacity: .35; }
@@ -232,29 +292,37 @@ a { color: inherit; }
 }
 
 .day-body { min-width: 0; }
-.day-top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
-.date { font-family: var(--serif); font-size: 15px; font-weight: 700; white-space: nowrap; }
-.date small { margin-left: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-.day.done .date { color: var(--terra-deep); }
+.day-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.date {
+  font-family: var(--label); font-size: 15.5px; font-weight: 700;
+  letter-spacing: .09em; white-space: nowrap; color: var(--ink);
+  padding-bottom: 1px; border-bottom: 1.5px solid var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.day.done .date { color: var(--terra-deep); border-bottom-color: var(--terra); }
 .badge {
-  display: inline-block; padding: 3px 8px; border-radius: 6px;
-  background: var(--terra-soft); color: var(--terra-deep);
-  font-size: 12px; font-weight: 700; line-height: 1.35; word-break: keep-all;
+  display: inline-block; padding: 2px 8px; border-radius: 2px;
+  border: 1px solid rgba(158, 118, 59, .5);
+  background: rgba(158, 118, 59, .10);
+  color: var(--gold-ink);
+  font-size: 12px; font-weight: 700; line-height: 1.4; word-break: keep-all;
 }
 .go {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
-  min-height: 44px; padding: 0 13px;
-  border: 1.5px solid var(--ink); border-radius: 999px;
-  color: var(--ink); font-size: 12.5px; font-weight: 800;
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding: 0 12px;
+  border: 1.5px solid var(--sea); border-radius: 4px;
+  background: var(--paper-2); color: var(--sea-deep);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
   text-decoration: none; white-space: nowrap;
+  box-shadow: inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px rgba(63, 94, 102, .35);
 }
 .go .ico { font-size: 10px; line-height: 1; }
-.go:active { background: var(--ink); color: var(--paper-2); }
-.go[data-kind="자료"] { border-color: var(--gold); color: var(--terra-deep); }
-.go[data-kind="자료"]:active { background: var(--gold); color: #FFF9EE; }
+.go:active { background: var(--sea); color: var(--paper-2); }
+.go.doc { border-color: var(--gold-ink); color: var(--gold-ink); box-shadow: inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px rgba(158, 118, 59, .4); }
+.go.doc:active { background: var(--gold-ink); color: var(--paper-2); }
 
 .topic {
-  margin-top: 1px;
+  margin-top: 3px;
   font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.45;
   word-break: keep-all;
 }
@@ -265,7 +333,7 @@ a { color: inherit; }
 /* ---------- 빈 상태·추후 안내 ---------- */
 .empty {
   margin: 8px 0 18px; padding: 30px 16px; text-align: center;
-  background: var(--paper-2); border: 1px dashed var(--line-strong); border-radius: 12px;
+  background: var(--paper-2); border: 1px dashed var(--line-strong); border-radius: 3px;
 }
 .empty .e-t { font-family: var(--serif); font-size: 18px; font-weight: 700; }
 .empty .e-s { margin-top: 4px; font-size: 13px; color: var(--muted); }
@@ -279,8 +347,14 @@ a { color: inherit; }
 
 /* ---------- 참고 도서 ---------- */
 .books {
+  position: relative;
   margin: 2px 0 18px; padding: 16px 14px 8px;
-  background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 3px; box-shadow: var(--shadow);
+}
+.books::before {
+  content: ""; position: absolute; inset: 4px;
+  border: 1px solid rgba(158, 118, 59, .28); border-radius: 2px;
+  pointer-events: none;
 }
 .books-title {
   margin: 0 0 6px; padding: 0 2px 10px; border-bottom: 1px solid var(--line);
@@ -288,10 +362,10 @@ a { color: inherit; }
 }
 .books-title span { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 .book-list { list-style: none; margin: 0; padding: 0; }
-.book { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+.book { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding: 12px 2px; border-bottom: 1px dashed var(--line); }
 .book:last-child { border-bottom: 0; }
 .btag {
-  align-self: start; margin-top: 3px; padding: 2px 8px; border-radius: 6px;
+  align-self: start; margin-top: 3px; padding: 2px 8px; border-radius: 2px;
   border: 1px solid var(--terra); color: var(--terra-deep);
   font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
 }
@@ -308,7 +382,7 @@ a { color: inherit; }
 .foot { margin-top: 26px; text-align: center; }
 .reset {
   min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--line-strong); border-radius: 999px;
+  border: 1px solid var(--line-strong); border-radius: 4px;
   background: transparent; color: var(--muted);
   font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
@@ -320,7 +394,7 @@ a { color: inherit; }
 }
 .credit-label {
   display: inline-block; margin-right: 5px; padding: 1px 8px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2);
+  border: 1px solid var(--line-strong); background: var(--paper-2); color: var(--ink-2);
   font-size: 11px; font-weight: 800; letter-spacing: .02em; vertical-align: 1px;
 }
 
@@ -329,74 +403,67 @@ a { color: inherit; }
   position: fixed; inset: 0; z-index: 100;
   display: none; align-items: center; justify-content: center;
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-  background: rgba(18, 24, 34, .58);
+  background: rgba(30, 22, 14, .58);
 }
 .modal-bg.open { display: flex; }
 .modal {
   width: 100%; max-width: 360px;
   padding: 22px 20px 18px;
-  background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, .3);
+  background: var(--paper-2);
+  border: 1.5px solid var(--gold); border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--paper-2), inset 0 0 0 2.5px rgba(158, 118, 59, .4), 0 24px 54px rgba(0, 0, 0, .35);
   text-align: center;
 }
 .modal h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 700; word-break: keep-all; }
 .modal p { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .modal-actions button {
-  min-height: 48px; border-radius: 12px; border: 0;
+  min-height: 48px; border-radius: 4px; border: 0;
   font-size: 14px; font-weight: 800; cursor: pointer;
 }
 .m-cancel { background: var(--paper-3); color: var(--ink-2); }
-.m-ok { background: var(--terra); color: #FFF4E6; }
+.m-ok { background: var(--terra); color: var(--paper-2); }
 
-/* ---------- 잠금 화면 (닫힌 덮개) ---------- */
+/* ---------- 잠금 화면 (닫힌 지도 표제지) ---------- */
 .lock-screen {
   position: relative;
   max-width: 430px; margin: 26px auto 0;
-  padding: 34px 24px 28px calc(24px + 14px);
-  border-radius: 6px 16px 16px 6px;
-  color: #F7F0E0; text-align: center;
-  background: linear-gradient(90deg, #131C29 0, #131C29 12px, #243650 12px, #1E2B3D 100%);
-  box-shadow: 0 18px 40px rgba(25, 36, 52, .34), inset 0 0 0 1px rgba(232, 200, 140, .2);
+  padding: 30px 24px 26px;
+  border-radius: 3px;
+  border: 1.5px solid var(--gold);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 0%, rgba(158, 118, 59, .07) 0deg .5deg, transparent .5deg 11.25deg),
+    linear-gradient(170deg, var(--paper-2), var(--paper) 55%, var(--paper-3));
+  box-shadow: inset 0 0 0 1px var(--paper-2), inset 0 0 0 2.5px rgba(158, 118, 59, .42), 0 16px 34px rgba(70, 50, 20, .2);
+  text-align: center;
 }
-.lock-screen::after {
-  content: ""; position: absolute; inset: 8px 8px 8px 20px;
-  border: 1px solid rgba(226, 190, 128, .4); border-radius: 3px 10px 10px 3px;
-  pointer-events: none;
-}
-.lock-emblem {
-  width: 58px; height: 58px; margin: 0 auto 14px;
-  display: grid; place-items: center;
-  border: 1px solid rgba(226, 190, 128, .45); border-radius: 50%;
-  background: rgba(255, 255, 255, .05); color: #F0C999;
-}
-.lock-emblem svg { width: 26px; height: 26px; }
+.lock-rose { width: 88px; height: 88px; margin: 2px auto 12px; }
 .lock-badge {
   display: inline-block; padding: 3px 11px; border-radius: 999px;
-  border: 1px solid rgba(226, 190, 128, .4);
-  font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: #E4D2AE;
+  border: 1px solid var(--line-strong);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--gold-ink);
 }
 .lock-screen h2 {
   margin: 12px 0 6px;
   font-family: var(--serif); font-size: 22px; line-height: 1.35; font-weight: 700;
   word-break: keep-all;
 }
-.lock-desc { margin: 0; font-size: 13px; color: #D9C9A8; word-break: keep-all; }
+.lock-desc { margin: 0; font-size: 13px; color: var(--ink-2); word-break: keep-all; }
 .lock-in {
   width: 100%; margin: 18px 0 10px; padding: 13px 14px;
-  border: 1.5px solid rgba(240, 220, 180, .4); border-radius: 12px;
-  background: #FBF6E9; color: #1E2B3D;
+  border: 1.5px solid var(--line-strong); border-radius: 4px;
+  background: var(--paper-2); color: var(--ink);
   font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; letter-spacing: .05em;
 }
-.lock-in:focus { outline: none; border-color: #F0A273; }
-.lock-err { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: #FFB7A3; }
+.lock-in:focus { outline: none; border-color: var(--sea); box-shadow: 0 0 0 2px rgba(63, 94, 102, .25); }
+.lock-err { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: var(--terra-deep); }
 .lock-btn {
-  width: 100%; min-height: 50px; border: 0; border-radius: 12px;
-  background: #C05A36; color: #FFF4E6;
+  width: 100%; min-height: 50px; border: 0; border-radius: 4px;
+  background: var(--terra); color: var(--paper-2);
   font-size: 15.5px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+  box-shadow: 0 6px 16px rgba(70, 30, 10, .22);
 }
-.lock-btn:active { background: #A64A29; }
+.lock-btn:active { background: var(--terra-deep); }
 .lock-credit { color: var(--muted); }
 
 /* ---------- 넓은 화면 ---------- */
@@ -406,10 +473,11 @@ a { color: inherit; }
 @media (min-width: 760px) {
   :root { --pad: 24px; }
   .wrap { padding-top: 22px; }
-  .cover { padding: 24px 28px 22px calc(28px + 14px); }
-  .cover h1 { font-size: 36px; }
-  .cover-sub { font-size: 13.5px; }
-  .week { padding: 20px 20px 6px; }
+  .cover { padding: 22px 28px 20px; }
+  .cover h1 { font-size: 36px; padding-right: 84px; }
+  .cover-sub { font-size: 13.5px; padding-right: 84px; }
+  .cover-rose { width: 72px; height: 72px; top: 62px; right: 24px; }
+  .week { padding: 18px 20px 6px; }
   .week-title, .books-title { font-size: 22px; }
   .books { padding: 20px 20px 10px; }
   .filters { flex-wrap: wrap; overflow-x: visible; padding-top: 12px; padding-bottom: 12px; }
@@ -417,18 +485,14 @@ a { color: inherit; }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- 잠금 화면 -->
 <div id="lockScreen" class="wrap hidden">
   <div class="lock-screen">
-    <div class="lock-emblem" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="10.5" width="14" height="10" rx="2.2"></rect>
-        <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path>
-        <circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none"></circle>
-      </svg>
-    </div>
-    <span class="lock-badge">책먹는아이들 · 세계사 스터디 전용</span>
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="lock-rose"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/><circle cx="70" cy="70" r="48" fill="none" style="stroke:var(--gold)" stroke-width=".9" stroke-dasharray="1.6 4"/><g style="stroke:var(--gold)" stroke-width="1"><line x1="70" y1="13" x2="70" y2="21"/><line x1="70" y1="119" x2="70" y2="127"/><line x1="13" y1="70" x2="21" y2="70"/><line x1="119" y1="70" x2="127" y2="70"/></g><polygon points="95.5,44.5 78,70 95.5,95.5 70,78 44.5,95.5 62,70 44.5,44.5 70,62" style="fill:var(--gold-2)" opacity=".85"/><polygon points="70,22 77.1,62.9 118,70 77.1,77.1 70,118 62.9,77.1 22,70 62.9,62.9" style="fill:var(--ink)"/><polygon points="70,22 77.1,62.9 118,70 77.1,77.1 70,118 70,70" style="fill:var(--gold-2)" opacity=".92"/><circle cx="70" cy="70" r="5" style="fill:var(--paper-2);stroke:var(--gold)" stroke-width="1.5"/><g style="fill:var(--ink-2);font-family:Georgia,'Times New Roman',serif;font-size:10px;font-weight:700" text-anchor="middle"><text x="70" y="11">N</text><text x="131" y="74">E</text><text x="70" y="137">S</text><text x="9" y="74">W</text></g></svg></div>
+    <span class="lock-badge">책먹는아이들 · 세계사 스터디</span>
     <h2>1일1독해 세계사<br />44일 학습 노트</h2>
     <p class="lock-desc">안내받으신 입장 비밀번호를 입력하면 학습이 시작돼요.</p>
     <input id="pwInput" class="lock-in" type="password" placeholder="비밀번호 입력" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="입장 비밀번호" />
@@ -441,12 +505,20 @@ a { color: inherit; }
 <!-- 학습 노트 본문 -->
 <div id="appWrap" class="wrap hidden">
   <header class="cover">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
     <div class="cover-top">
       <span class="imprint">책먹는아이들 · 세계사 스터디</span>
       <button id="relockBtn" type="button" class="relock">잠금</button>
     </div>
     <h1>1일1독해 <em>세계사</em></h1>
-    <p class="cover-sub">2026. 11. 2 ~ 12. 31 · 9주 · 44일 학습 노트</p>
+    <p class="cover-sub">1~9주차 · 총 44일 학습 노트</p>
+    <div class="cover-rose" aria-hidden="true"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/><circle cx="70" cy="70" r="48" fill="none" style="stroke:var(--gold)" stroke-width=".9" stroke-dasharray="1.6 4"/><g style="stroke:var(--gold)" stroke-width="1"><line x1="70" y1="13" x2="70" y2="21"/><line x1="70" y1="119" x2="70" y2="127"/><line x1="13" y1="70" x2="21" y2="70"/><line x1="119" y1="70" x2="127" y2="70"/></g><polygon points="95.5,44.5 78,70 95.5,95.5 70,78 44.5,95.5 62,70 44.5,44.5 70,62" style="fill:var(--gold-2)" opacity=".85"/><polygon points="70,22 77.1,62.9 118,70 77.1,77.1 70,118 62.9,77.1 22,70 62.9,62.9" style="fill:var(--ink)"/><polygon points="70,22 77.1,62.9 118,70 77.1,77.1 70,118 70,70" style="fill:var(--gold-2)" opacity=".92"/><circle cx="70" cy="70" r="5" style="fill:var(--paper-2);stroke:var(--gold)" stroke-width="1.5"/><g style="fill:var(--ink-2);font-family:Georgia,'Times New Roman',serif;font-size:10px;font-weight:700" text-anchor="middle"><text x="70" y="11">N</text><text x="131" y="74">E</text><text x="70" y="137">S</text><text x="9" y="74">W</text></g></svg></div>
+    <svg class="route" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 17 C 40 5, 72 24, 112 14 S 180 4, 222 15 S 288 23, 316 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.5 6.5"/>
+      <circle cx="4" cy="17" r="3" fill="currentColor"/>
+      <circle cx="316" cy="8" r="3" fill="currentColor"/>
+      <circle cx="316" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
     <div class="prog-row">
       <div class="prog-bar" id="progBar" role="progressbar" aria-label="44일 중 완료한 날" aria-valuemin="0" aria-valuemax="44" aria-valuenow="0"><div class="prog-fill" id="progFill"></div></div>
       <div class="prog-txt" id="progTxt">0 / 44일 · 0%</div>
@@ -469,13 +541,13 @@ a { color: inherit; }
   </nav>
 
   <main>
-    <div id="weeks"></div>
+    <div id="weeks"><section class="week" id="week-1" data-week="1"><header class="week-head"><h2 class="week-title"><span class="wn">1주차</span> · 4대 문명과 고대 인도</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-1"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">1권 1강~10강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-1" hidden><ol><li><span class="cn">01강</span><span>아프리카에 등장한 인류의 조상</span></li><li><span class="cn">02강</span><span>인류 최초의 문명, 메소포타미아 문명</span></li><li><span class="cn">03강</span><span>나일강가에 꽃핀 이집트 문명</span></li><li><span class="cn">04강</span><span>이집트 왕의 무덤, 피라미드</span></li><li><span class="cn">05강</span><span>인더스강 유역에서 일어난 인도 문명</span></li><li><span class="cn">06강</span><span>황하강에서 시작된 중국 문명</span></li><li><span class="cn">07강</span><span>아메리카 대륙의 고대 문명</span></li><li><span class="cn">08강</span><span>눈에는 눈, 이에는 눈! 함무라비 법전</span></li><li><span class="cn">09강</span><span>알파벳의 기원이 된 페니키아 문자</span></li><li><span class="cn">10강</span><span>인도의 엄격한 신분 제도, 카스트제</span></li></ol></div><ol class="days"><li class="day" data-day="day01" data-week="1"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 01 메소포타미아 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 01</span><a class="go" href="https://youtu.be/W9Yamk_39cU?si=0MQBAiZ-jHIUSDl3" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">메소포타미아 문명</div><div class="sub">지구상에서 문명이 처음 발생한 곳</div></div></li><li class="day" data-day="day02" data-week="1"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 02 이집트 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 02</span><a class="go" href="https://youtu.be/p9s5JPrBYd8?si=Hjea0gv6v5YliX4j" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">이집트 문명</div><div class="sub">개방적인 메소포타미아와 폐쇄적인 이집트 비교</div></div></li><li class="day" data-day="day03" data-week="1"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 03 인도 문명과 중국 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 03</span><span class="badge">강 이름, 문자, 대표 유물</span><a class="go" href="https://youtu.be/Sj8Kb2MX5kE?si=tPnL3CqamKrZBUv5&amp;t=117" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">인도 문명과 중국 문명</div><div class="sub">4대 문명 정리</div></div></li><li class="day" data-day="day04" data-week="1"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 04 함무라비 법전 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 04</span><a class="go" href="https://youtu.be/oKRO1guZWm8?si=m1nQUdUYgGeHKTKP" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">함무라비 법전</div><div class="sub">‘눈에는 눈, 이에는 이’와 보복주의</div></div></li><li class="day" data-day="day05" data-week="1"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 05 인도의 카스트 제도 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 05</span><a class="go" href="https://youtu.be/6TZkMUkiBpU?si=YWowB8eADSfQ3hMq" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">인도의 카스트 제도</div><div class="sub">태어난 신분에 따라 달라지는 삶</div></div></li></ol></section><section class="week" id="week-2" data-week="2"><header class="week-head"><h2 class="week-title"><span class="wn">2주차</span> · 그리스·알렉산드로스·중국 춘추전국과 진</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-2"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">1권 11강~20강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-2" hidden><ol><li><span class="cn">11강</span><span>서아시아를 통일한 페르시아 제국</span></li><li><span class="cn">12강</span><span>하나라고 생각한 그리스의 도시 국가들</span></li><li><span class="cn">13강</span><span>가장 강한 군대를 가진 폴리스, 스파르타</span></li><li><span class="cn">14강</span><span>그리스의 철학을 이끈 철학자들</span></li><li><span class="cn">15강</span><span>세계 제국을 꿈꾼 알렉산드로스</span></li><li><span class="cn">16강</span><span>그리스 문화와 동방 문화의 만남, 헬레니즘 문화</span></li><li><span class="cn">17강</span><span>인도에서 탄생한 불교</span></li><li><span class="cn">18강</span><span>어지러운 세상에 등장한 사상가, 공자와 노자</span></li><li><span class="cn">19강</span><span>최초로 중국을 통일한 시황제</span></li><li><span class="cn">20강</span><span>중국 문화의 뿌리가 된 한나라</span></li></ol></div><ol class="days"><li class="day" data-day="day06" data-week="2"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 06 그리스의 도시국가 폴리스 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 06</span><a class="go" href="https://youtu.be/WfYjfunHROI?si=LMsNkvKhOL3JTtba" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">그리스의 도시국가 폴리스</div></div></li><li class="day" data-day="day07" data-week="2"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 07 스파르타 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 07</span><a class="go" href="https://youtu.be/u6EUBh4LtpE?si=F8TQp63wHj_Sf1pC" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">스파르타</div><div class="sub">군사력이 강했던 폴리스</div></div></li><li class="day" data-day="day08" data-week="2"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 08 알렉산드로스 대왕 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 08</span><a class="go" href="https://youtu.be/XF9Biyga_9U?si=yaLP1iH8kvXrTdlK" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">알렉산드로스 대왕</div><div class="sub">대제국 건설</div></div></li><li class="day" data-day="day09" data-week="2"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 09 춘추전국시대 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 09</span><a class="go" href="https://youtu.be/ctmycaqHhX0?si=RCwMhVfSzr3cxE9y" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">춘추전국시대</div><div class="sub">역사송으로 만나기, 제자백가 등장</div></div></li><li class="day" data-day="day10" data-week="2"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 10 진나라 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 10</span><span class="badge">14분부터 진나라</span><a class="go" href="https://youtu.be/coFeJS0YqFY?si=RyMwnDqDtHbErj2E" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">진나라</div><div class="sub">중국 최초 통일, 진시황의 도량형·문자·도로 통일</div></div></li></ol></section><section class="week" id="week-3" data-week="3"><header class="week-head"><h2 class="week-title"><span class="wn">3주차</span> · 로마·힌두교·마야</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-3"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">1권 21강~25강 · 2권 1강~5강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-3" hidden><ol><li><span class="cn">21강</span><span>동서를 잇는 무역로, 비단길</span></li><li><span class="cn">22강</span><span>로마 제국의 탄생과 발전</span></li><li><span class="cn">23강</span><span>원로원 귀족들에게 막힌 카이사르의 꿈</span></li><li><span class="cn">24강</span><span>크리스트교의 탄생과 박해</span></li><li><span class="cn">25강</span><span>로마 제국의 최대 전성기, 로마의 평화!</span></li><li><span class="cn">2권 01강</span><span>게르만족의 대대적인 이동</span></li><li><span class="cn">2권 02강</span><span>동서로 갈라진 로마 제국</span></li><li><span class="cn">2권 03강</span><span>힌두교가 생겨난 인도의 굽타 왕조</span></li><li><span class="cn">2권 04강</span><span>아메리카의 거대한 고대 도시, 테오티우아칸</span></li><li><span class="cn">2권 05강</span><span>열대 우림 속에서 피어난 마야 문명</span></li></ol></div><ol class="days"><li class="day" data-day="day11" data-week="3"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 11 고대 로마 공화정 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 11</span><a class="go" href="https://youtu.be/AcK655d2V5A?si=fQmliw3xWuCsj9Bn" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">고대 로마 공화정</div></div></li><li class="day" data-day="day12" data-week="3"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 12 카이사르와 《갈리아 원정기》 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 12</span><a class="go" href="https://youtu.be/ZZH7Dzo5ajY?si=4Ie5wi7P60x__qP7" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">카이사르와 《갈리아 원정기》</div></div></li><li class="day" data-day="day13" data-week="3"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 13 로마 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 13</span><span class="badge">1권 25강·2권 1강</span><a class="go" href="https://youtu.be/rBmcTvBfAl0?si=mSJHEtD-Qhzsd7tM" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">로마</div><div class="sub">옥타비아누스와 아우구스투스, 한니발과 로마</div></div></li><li class="day" data-day="day14" data-week="3"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 14 힌두교 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 14</span><a class="go" href="https://youtu.be/bOdOfr0HSlM?si=ZdkOn8JvrfkzM9LZ" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">힌두교</div><div class="sub">굽타왕조와 함께 꽃피운 힌두교 문화</div></div></li><li class="day" data-day="day15" data-week="3"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 15 마야 문명과 중남미 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 15</span><a class="go" href="https://youtu.be/ep3ChquUhQI?si=ehyRL6G3ijOzfJ-u" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">마야 문명과 중남미 문명</div></div></li></ol></section><section class="week" id="week-4" data-week="4"><header class="week-head"><h2 class="week-title"><span class="wn">4주차</span> · 수·당, 이슬람, 카롤루스, 비잔티움, 봉건제</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-4"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">2권 06강~15강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-4" hidden><ol><li><span class="cn">06강</span><span>중국을 다시 통일한 수나라와 당나라</span></li><li><span class="cn">07강</span><span>중국의 유일한 여황제, 측천무후</span></li><li><span class="cn">08강</span><span>이슬람교를 만든 무함마드</span></li><li><span class="cn">09강</span><span>영토를 넓혀 가는 이슬람 제국</span></li><li><span class="cn">10강</span><span>일본의 고대 국가들</span></li><li><span class="cn">11강</span><span>프랑크 왕국과 카롤루스 대제</span></li><li><span class="cn">12강</span><span>로마 제국의 전통을 이은 비잔티움 제국</span></li><li><span class="cn">13강</span><span>온 유럽을 공포에 떨게 한 노르만족</span></li><li><span class="cn">14강</span><span>중세 서유럽의 봉건 제도</span></li><li><span class="cn">15강</span><span>앙코르 와트를 지은 앙코르 왕조</span></li></ol></div><ol class="days"><li class="day" data-day="day16" data-week="4"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 16 중국의 수나라와 당나라 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 16</span><a class="go" href="https://youtu.be/ZEg26VgIy1w?si=L_gG2qe2b90rIsIY" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">중국의 수나라와 당나라</div><div class="sub">공통점과 차이점</div></div></li><li class="day" data-day="day17" data-week="4"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 17 이슬람교 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 17</span><a class="go" href="https://youtu.be/N3K79Q7cU80?si=qBzVJ7tqKQp3u_ch&amp;t=84" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">이슬람교</div><div class="sub">세계 3대 종교, 약 20억 명이 믿는 종교</div></div></li><li class="day" data-day="day18" data-week="4"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 18 카롤루스 대제 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 18</span><a class="go" href="https://youtu.be/mqkOco5zr1Y?si=tPMZtKwW_C963tkm" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">카롤루스 대제</div><div class="sub">서로마 멸망 뒤 게르만족 출신으로 ‘서로마 황제’ 칭호</div></div></li><li class="day" data-day="day19" data-week="4"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 19 동로마 제국(비잔티움 제국)과 콘스탄티노폴리스 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 19</span><span class="badge">12분 41초까지 시청</span><a class="go" href="https://youtu.be/_xS8kL3MSKo?t=0&amp;si=PDJMXTS8MUjB0f5Q" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">동로마 제국(비잔티움 제국)과 콘스탄티노폴리스</div></div></li><li class="day" data-day="day20" data-week="4"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 20 중세 서유럽의 봉건제 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 20</span><a class="go" href="https://youtu.be/Gzwgc4xD7lw?si=vwwn_s2biQVWGnwM" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">중세 서유럽의 봉건제</div><div class="sub">각 계층의 관계</div></div></li></ol></section><section class="week" id="week-5" data-week="5"><header class="week-head"><h2 class="week-title"><span class="wn">5주차</span> · 송나라, 카노사의 굴욕, 십자군, 몽골, 백년전쟁</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-5"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">2권 16강~25강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-5" hidden><ol><li><span class="cn">16강</span><span>학문을 중시한 송나라</span></li><li><span class="cn">17강</span><span>이슬람 세계의 새 주인공, 셀주크 튀르크</span></li><li><span class="cn">18강</span><span>교황과 황제의 권력 다툼</span></li><li><span class="cn">19강</span><span>예루살렘을 되찾기 위한 싸움, 십자군 전쟁</span></li><li><span class="cn">20강</span><span>무사들이 지배한 일본</span></li><li><span class="cn">21강</span><span>아시아와 유럽을 정복한 몽골 제국</span></li><li><span class="cn">22강</span><span>몽골 사람이 중국에 세운 원나라</span></li><li><span class="cn">23강</span><span>서양에 원나라를 소개한 《동방견문록》</span></li><li><span class="cn">24강</span><span>영국과 프랑스의 기나긴 싸움, 백년 전쟁</span></li><li><span class="cn">25강</span><span>유럽을 휩쓸어 버린 흑사병</span></li></ol></div><ol class="days"><li class="day" data-day="day21" data-week="5"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 21 송나라 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 21</span><a class="go" href="https://youtu.be/MDWI0XtXpVI?si=wVCBWAQ7YbXq75Px" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">송나라</div><div class="sub">무신 반란을 막기 위해 문신 우대</div></div></li><li class="day" data-day="day22" data-week="5"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 22 카노사의 굴욕 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 22</span><a class="go" href="https://youtu.be/T-clXQF1MJU?si=T4ZoDDmljh1Zv1OY" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">카노사의 굴욕</div><div class="sub">황제 하인리히 4세가 교황 앞에서 3일 동안 용서를 빎</div></div></li><li class="day" data-day="day23" data-week="5"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 23 십자군 전쟁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 23</span><a class="go" href="https://youtu.be/1IG6GtFLQ_Q?si=xElkcpoWt3MYtUoL" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">십자군 전쟁</div><div class="sub">예루살렘을 되찾기 위한 크리스트교 유럽과 이슬람 세력의 전쟁</div></div></li><li class="day" data-day="day24" data-week="5"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 24 몽골 제국과 칭기즈 칸 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 24</span><a class="go" href="https://youtu.be/WBGXIEU70C0?si=d3bN_wuJE33nEYNK" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">몽골 제국과 칭기즈 칸</div></div></li><li class="day" data-day="day25" data-week="5"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 25 백년 전쟁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 25</span><a class="go" href="https://youtu.be/NiIMOokuBcU?si=Vqki977LhUW8Zuj7" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">백년 전쟁</div><div class="sub">프랑스와 영국, 왕위 계승·영토 다툼, 잔다르크</div></div></li></ol></section><section class="week" id="week-6" data-week="6"><header class="week-head"><h2 class="week-title"><span class="wn">6주차</span> · 르네상스, 지동설, 대항해, 아즈테카·잉카</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-6"><span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">3권 01강~10강</span><span class="chev" aria-hidden="true">▼</span></button></header><div class="syll" id="syll-6" hidden><ol><li><span class="cn">01강</span><span>그리스·로마 문화의 부활, 르네상스</span></li><li><span class="cn">02강</span><span>이탈리아의 천재 예술가, 레오나르도 다 빈치</span></li><li><span class="cn">03강</span><span>지동설을 주장한 과학자들</span></li><li><span class="cn">04강</span><span>소아시아를 중심으로 번성한 오스만 제국</span></li><li><span class="cn">05강</span><span>인도로 가는 새 바닷길을 찾아 나선 포르투갈</span></li><li><span class="cn">06강</span><span>아메리카 대륙을 인도로 착각한 콜럼버스</span></li><li><span class="cn">07강</span><span>중앙아메리카를 차지한 아스테카 제국</span></li><li><span class="cn">08강</span><span>안데스 지방을 지배한 잉카 제국</span></li><li><span class="cn">09강</span><span>에스파냐에 무너진 아스테카 제국과 잉카 제국</span></li><li><span class="cn">10강</span><span>아프리카 원주민의 비극</span></li></ol></div><ol class="days"><li class="day" data-day="day26" data-week="6"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 26 르네상스 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 26</span><a class="go" href="https://youtu.be/51HXYH67Mm0?si=aiGbvld7kk9HbDRf" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">르네상스</div><div class="sub">신 중심에서 인간 중심으로, 다 빈치·미켈란젤로</div></div></li><li class="day" data-day="day27" data-week="6"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 27 르네상스의 영향으로 발달한 과학 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 27</span><a class="go" href="https://youtu.be/InERaJIjyhw?si=thbVs2eke0UamH_m" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">르네상스의 영향으로 발달한 과학</div><div class="sub">지동설을 주장한 과학자들</div></div></li><li class="day" data-day="day28" data-week="6"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 28 대항해 시대의 시작 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 28</span><a class="go" href="https://youtu.be/hIM-iCDCx3M?si=xyx3Xv76kzZD03LD&amp;t=854" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">대항해 시대의 시작</div><div class="sub">콜럼버스</div></div></li><li class="day" data-day="day29" data-week="6"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 29 아즈테카 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 29</span><a class="go" href="https://youtu.be/RZTwtSS3FaA?si=ywT6ozfWZouQP6Ek" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">아즈테카 문명</div><div class="sub">피라미드와 제사</div></div></li><li class="day" data-day="day30" data-week="6"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 30 잉카 문명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 30</span><a class="go doc" href="https://naver.me/5pOKMlao" rel="noopener"><span class="ico" aria-hidden="true">↗</span>자료 보기</a></div><div class="topic">잉카 문명</div><div class="sub">안데스 산맥, 높은 산의 도시와 농사</div></div></li></ol></section><section class="week" id="week-7" data-week="7"><header class="week-head"><h2 class="week-title"><span class="wn">7주차</span> · 종교개혁, 명, 에도 막부, 무굴, 엘리자베스 1세</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><div class="syll-note">영상 기준 정리 · 진도표 추후 추가</div></header><ol class="days"><li class="day" data-day="day31" data-week="7"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 31 종교개혁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 31</span><a class="go" href="https://youtu.be/brrfltiLslg?si=8U0uDgCUvheGFwL9" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">종교개혁</div><div class="sub">마틴 루터의 95개조 반박문</div></div></li><li class="day" data-day="day32" data-week="7"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 32 명나라 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 32</span><a class="go" href="https://youtu.be/kIOffo_mhmk?si=_Lk4yLbrX8_tQ6Kc" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">명나라</div><div class="sub">홍무제, 영락제, 정화의 대항해</div></div></li><li class="day" data-day="day33" data-week="7"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 33 도쿠가와 이에야스와 에도 막부 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 33</span><a class="go" href="https://youtu.be/E1OTFoyOyDo?si=flLJU_3qmYWcQge8" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">도쿠가와 이에야스와 에도 막부</div><div class="sub">다이묘 통치</div></div></li><li class="day" data-day="day34" data-week="7"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 34 무굴 제국 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 34</span><span class="badge">시간을 달리는 세계사 두 편 중 앞 한 편만</span><a class="go" href="https://youtu.be/qmwuFOqHB8g?t=0&amp;si=f7wTNZSv2JYsAHaR" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">무굴 제국</div><div class="sub">바부르, 아크바르 대제</div></div></li><li class="day" data-day="day35" data-week="7"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 35 엘리자베스 1세 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 35</span><a class="go" href="https://youtu.be/2Alf0LrnGqw?t=0&amp;si=7FooNfExAF4zPtlF" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">엘리자베스 1세</div><div class="sub">영국을 세계 강국으로 이끈 여왕</div></div></li></ol></section><section class="week" id="week-8" data-week="8"><header class="week-head"><h2 class="week-title"><span class="wn">8주차</span> · 청, 청교도 혁명, 프리드리히 2세, 보스턴 차 사건, 프랑스 혁명</h2><div class="week-meta"><span class="week-count">0/5 완료</span></div><div class="syll-note">영상 기준 정리 · 진도표 추후 추가</div></header><ol class="days"><li class="day" data-day="day36" data-week="8"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 36 청나라 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 36</span><a class="go" href="https://youtu.be/D2clFSaskg0?si=iS6DXWjmmjHG8WQv" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">청나라</div><div class="sub">만주족이 세운 중국 마지막 왕조, 신해혁명으로 멸망</div></div></li><li class="day" data-day="day37" data-week="8"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 37 청교도 혁명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 37</span><a class="go" href="https://youtu.be/2Alf0LrnGqw?t=830&amp;si=ttQvqjZZlB-9j9QW" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">청교도 혁명</div><div class="sub">찰스 1세 재판·처형과 공화정 시작</div></div></li><li class="day" data-day="day38" data-week="8"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 38 프리드리히 2세 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 38</span><a class="go" href="https://youtu.be/pQli50SNkhQ?t=764&amp;si=pJGvi0TzwTysMswQ" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">프리드리히 2세</div><div class="sub">프로이센 왕, 계몽 군주</div></div></li><li class="day" data-day="day39" data-week="8"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 39 보스턴 차 사건 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 39</span><a class="go" href="https://youtu.be/jqXKGeM4jP4?si=yNSxtzTGkEfUt7Kp" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">보스턴 차 사건</div><div class="sub">미국 독립전쟁의 시작점</div></div></li><li class="day" data-day="day40" data-week="8"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 40 프랑스 혁명 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 40</span><a class="go" href="https://youtu.be/FZv8uaKRuNU?t=0&amp;si=ug5h1QNvu2TBkbPh" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">프랑스 혁명</div></div></li></ol></section><section class="week" id="week-9" data-week="9"><header class="week-head"><h2 class="week-title"><span class="wn">9주차</span> · 나폴레옹, 아편전쟁, 세포이 항쟁, 남북전쟁</h2><div class="week-meta"><span class="week-count">0/4 완료</span></div><div class="syll-note">영상 기준 정리 · 진도표 추후 추가</div></header><ol class="days"><li class="day" data-day="day41" data-week="9"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 41 나폴레옹과 리더십 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 41</span><a class="go" href="https://youtu.be/FZv8uaKRuNU?t=864&amp;si=qnyQVaiGGWKVBC46" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">나폴레옹과 리더십</div></div></li><li class="day" data-day="day42" data-week="9"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 42 아편전쟁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 42</span><a class="go" href="https://youtu.be/cQljg8_4Z2E?t=0&amp;si=T7bytIFVYW0-kX1m" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">아편전쟁</div><div class="sub">중국과 영국</div></div></li><li class="day" data-day="day43" data-week="9"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 43 세포이 항쟁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 43</span><a class="go" href="https://youtu.be/M3ZlWMnKaDQ?si=IIrE_rWS1tmvDYQO" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">세포이 항쟁</div><div class="sub">영국 식민 지배에 맞선 인도 민중의 저항</div></div></li><li class="day" data-day="day44" data-week="9"><button class="tick" type="button" role="checkbox" aria-checked="false" aria-label="DAY 44 미국 남북전쟁 완료 체크"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg></button><div class="day-body"><div class="day-top"><span class="date">DAY 44</span><a class="go" href="https://youtu.be/BSHeLTJgZNQ?si=gmTHbA-KoqqAWZPn" rel="noopener"><span class="ico" aria-hidden="true">▶</span>영상 보기</a></div><div class="topic">미국 남북전쟁</div></div></li></ol></section><div class="empty hidden" id="emptyState"><div class="e-t" id="emptyTitle">미완료가 없어요</div><div class="e-s" id="emptySub">다른 주차를 골라 보세요.</div></div></div>
 
     <div class="future" id="futureNote">10~13주차는 추후 업데이트 예정입니다.</div>
 
     <section class="books" id="booksSection" aria-labelledby="booksTitle">
       <h2 class="books-title" id="booksTitle">참고 도서<span>5권</span></h2>
-      <ul class="book-list" id="bookList"></ul>
+      <ul class="book-list" id="bookList"><li class="book"><span class="btag">공통</span><div><div class="btitle">《개념연결 초등 세계사 사전》</div><a class="blink" href="https://aladin.kr/p/Bqjje" rel="noopener">알라딘에서 보기 ↗</a></div></li><li class="book"><span class="btag">1주차</span><div><div class="btitle">《신화로 만나는 세계 문명》</div><a class="blink" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=229525625" rel="noopener">알라딘에서 보기 ↗</a></div></li><li class="book"><span class="btag">1주차</span><div><div class="btitle">《초등학생 지식습관 고대 이집트 30》</div><a class="blink" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=306638265" rel="noopener">알라딘에서 보기 ↗</a></div></li><li class="book"><span class="btag">1주차</span><div><div class="btitle">《개념연결 초등 지정학 사전》</div><div class="bnote">중 에티오피아와 이집트의 갈등</div><a class="blink" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=400197957" rel="noopener">알라딘에서 보기 ↗</a></div></li><li class="book"><span class="btag">4주차</span><div><div class="btitle">《꼬리에 꼬리를 무는 이슬람 이야기》</div><a class="blink" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=368068733" rel="noopener">알라딘에서 보기 ↗</a></div></li></ul>
     </section>
   </main>
 
@@ -499,8 +571,6 @@ a { color: inherit; }
 
 <script>
 (function () {
-  var DATA = {"total": 44, "weeks": [{"n": 1, "range": "11월 2일 ~ 11월 6일", "title": "4대 문명과 고대 인도", "days": [{"id": "1102", "date": "11/2", "wd": "월", "title": "메소포타미아 문명", "sub": "지구상에서 문명이 처음 발생한 곳", "note": "", "kind": "영상", "url": "https://youtu.be/W9Yamk_39cU?si=0MQBAiZ-jHIUSDl3"}, {"id": "1103", "date": "11/3", "wd": "화", "title": "이집트 문명", "sub": "개방적인 메소포타미아와 폐쇄적인 이집트 비교", "note": "", "kind": "영상", "url": "https://youtu.be/p9s5JPrBYd8?si=Hjea0gv6v5YliX4j"}, {"id": "1104", "date": "11/4", "wd": "수", "title": "인도 문명과 중국 문명", "sub": "4대 문명 정리", "note": "강 이름, 문자, 대표 유물", "kind": "영상", "url": "https://youtu.be/Sj8Kb2MX5kE?si=tPnL3CqamKrZBUv5&t=117"}, {"id": "1105", "date": "11/5", "wd": "목", "title": "함무라비 법전", "sub": "‘눈에는 눈, 이에는 이’와 보복주의", "note": "", "kind": "영상", "url": "https://youtu.be/oKRO1guZWm8?si=m1nQUdUYgGeHKTKP"}, {"id": "1106", "date": "11/6", "wd": "금", "title": "인도의 카스트 제도", "sub": "태어난 신분에 따라 달라지는 삶", "note": "", "kind": "영상", "url": "https://youtu.be/6TZkMUkiBpU?si=YWowB8eADSfQ3hMq"}], "syll": {"label": "1권 1강~10강", "items": [["01강", "아프리카에 등장한 인류의 조상"], ["02강", "인류 최초의 문명, 메소포타미아 문명"], ["03강", "나일강가에 꽃핀 이집트 문명"], ["04강", "이집트 왕의 무덤, 피라미드"], ["05강", "인더스강 유역에서 일어난 인도 문명"], ["06강", "황하강에서 시작된 중국 문명"], ["07강", "아메리카 대륙의 고대 문명"], ["08강", "눈에는 눈, 이에는 이! 함무라비 법전"], ["09강", "알파벳의 기원이 된 페니키아 문자"], ["10강", "인도의 엄격한 신분 제도, 카스트제"]]}}, {"n": 2, "range": "11월 9일 ~ 11월 13일", "title": "그리스·알렉산드로스·중국 춘추전국과 진", "days": [{"id": "1109", "date": "11/9", "wd": "월", "title": "그리스의 도시국가 폴리스", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/WfYjfunHROI?si=LMsNkvKhOL3JTtba"}, {"id": "1110", "date": "11/10", "wd": "화", "title": "스파르타", "sub": "군사력이 강했던 폴리스", "note": "", "kind": "영상", "url": "https://youtu.be/u6EUBh4LtpE?si=F8TQp63wHj_Sf1pC"}, {"id": "1111", "date": "11/11", "wd": "수", "title": "알렉산드로스 대왕", "sub": "대제국 건설", "note": "", "kind": "영상", "url": "https://youtu.be/XF9Biyga_9U?si=yaLP1iH8kvXrTdlK"}, {"id": "1112", "date": "11/12", "wd": "목", "title": "춘추전국시대", "sub": "역사송으로 만나기, 제자백가 등장", "note": "", "kind": "영상", "url": "https://youtu.be/ctmycaqHhX0?si=RCwMhVfSzr3cxE9y"}, {"id": "1113", "date": "11/13", "wd": "금", "title": "진나라", "sub": "중국 최초 통일, 진시황의 도량형·문자·도로 통일", "note": "14분부터 진나라", "kind": "영상", "url": "https://youtu.be/coFeJS0YqFY?si=RyMwnDqDtHbErj2E"}], "syll": {"label": "1권 11강~20강", "items": [["11강", "서아시아를 통일한 페르시아 제국"], ["12강", "하나라고 생각한 그리스의 도시 국가들"], ["13강", "가장 강한 군대를 가진 폴리스, 스파르타"], ["14강", "그리스의 철학을 이끈 철학자들"], ["15강", "세계 제국을 꿈꾼 알렉산드로스"], ["16강", "그리스 문화와 동방 문화의 만남, 헬레니즘 문화"], ["17강", "인도에서 탄생한 불교"], ["18강", "어지러운 세상에 등장한 사상가, 공자와 노자"], ["19강", "최초로 중국을 통일한 시황제"], ["20강", "중국 문화의 뿌리가 된 한나라"]]}}, {"n": 3, "range": "11월 16일 ~ 11월 20일", "title": "로마·힌두교·마야", "days": [{"id": "1116", "date": "11/16", "wd": "월", "title": "고대 로마 공화정", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/AcK655d2V5A?si=fQmliw3xWuCsj9Bn"}, {"id": "1117", "date": "11/17", "wd": "화", "title": "카이사르와 《갈리아 원정기》", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/ZZH7Dzo5ajY?si=4Ie5wi7P60x__qP7"}, {"id": "1118", "date": "11/18", "wd": "수", "title": "로마", "sub": "옥타비아누스와 아우구스투스, 한니발과 로마", "note": "1권 25강·2권 1강", "kind": "영상", "url": "https://youtu.be/rBmcTvBfAl0?si=mSJHEtD-Qhzsd7tM"}, {"id": "1119", "date": "11/19", "wd": "목", "title": "힌두교", "sub": "굽타왕조와 함께 꽃피운 힌두교 문화", "note": "", "kind": "영상", "url": "https://youtu.be/bOdOfr0HSlM?si=ZdkOn8JvrfkzM9LZ"}, {"id": "1120", "date": "11/20", "wd": "금", "title": "마야 문명과 중남미 문명", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/ep3ChquUhQI?si=ehyRL6G3ijOzfJ-u"}], "syll": {"label": "1권 21강~25강 · 2권 1강~5강", "items": [["21강", "동서를 잇는 무역로, 비단길"], ["22강", "로마 제국의 탄생과 발전"], ["23강", "원로원 귀족들에게 막힌 카이사르의 꿈"], ["24강", "크리스트교의 탄생과 박해"], ["25강", "로마 제국의 최대 전성기, 로마의 평화!"], ["2권 01강", "게르만족의 대대적인 이동"], ["2권 02강", "동서로 갈라진 로마 제국"], ["2권 03강", "힌두교가 생겨난 인도의 굽타 왕조"], ["2권 04강", "아메리카의 거대한 고대 도시, 테오티우아칸"], ["2권 05강", "열대 우림 속에서 피어난 마야 문명"]]}}, {"n": 4, "range": "11월 23일 ~ 11월 27일", "title": "수·당, 이슬람, 카롤루스, 비잔티움, 봉건제", "days": [{"id": "1123", "date": "11/23", "wd": "월", "title": "중국의 수나라와 당나라", "sub": "공통점과 차이점", "note": "", "kind": "영상", "url": "https://youtu.be/ZEg26VgIy1w?si=L_gG2qe2b90rIsIY"}, {"id": "1124", "date": "11/24", "wd": "화", "title": "이슬람교", "sub": "세계 3대 종교, 약 20억 명이 믿는 종교", "note": "", "kind": "영상", "url": "https://youtu.be/N3K79Q7cU80?si=qBzVJ7tqKQp3u_ch&t=84"}, {"id": "1125", "date": "11/25", "wd": "수", "title": "카롤루스 대제", "sub": "서로마 멸망 뒤 게르만족 출신으로 ‘서로마 황제’ 칭호", "note": "", "kind": "영상", "url": "https://youtu.be/mqkOco5zr1Y?si=tPMZtKwW_C963tkm"}, {"id": "1126", "date": "11/26", "wd": "목", "title": "동로마 제국(비잔티움 제국)과 콘스탄티노폴리스", "sub": "", "note": "12분 41초까지 시청", "kind": "영상", "url": "https://youtu.be/_xS8kL3MSKo?t=0&si=PDJMXTS8MUjB0f5Q"}, {"id": "1127", "date": "11/27", "wd": "금", "title": "중세 서유럽의 봉건제", "sub": "각 계층의 관계", "note": "", "kind": "영상", "url": "https://youtu.be/Gzwgc4xD7lw?si=vwwn_s2biQVWGnwM"}], "syll": {"label": "2권 06강~15강", "items": [["06강", "중국을 다시 통일한 수나라와 당나라"], ["07강", "중국의 유일한 여황제, 측천무후"], ["08강", "이슬람교를 만든 무함마드"], ["09강", "영토를 넓혀 가는 이슬람 제국"], ["10강", "일본의 고대 국가들"], ["11강", "프랑크 왕국과 카롤루스 대제"], ["12강", "로마 제국의 전통을 이은 비잔티움 제국"], ["13강", "온 유럽을 공포에 떨게 한 노르만족"], ["14강", "중세 서유럽의 봉건 제도"], ["15강", "앙코르 와트를 지은 앙코르 왕조"]]}}, {"n": 5, "range": "11월 30일 ~ 12월 4일", "title": "송나라, 카노사의 굴욕, 십자군, 몽골, 백년전쟁", "days": [{"id": "1130", "date": "11/30", "wd": "월", "title": "송나라", "sub": "무신 반란을 막기 위해 문신 우대", "note": "", "kind": "영상", "url": "https://youtu.be/MDWI0XtXpVI?si=wVCBWAQ7YbXq75Px"}, {"id": "1201", "date": "12/1", "wd": "화", "title": "카노사의 굴욕", "sub": "황제 하인리히 4세가 교황 앞에서 3일 동안 용서를 빎", "note": "", "kind": "영상", "url": "https://youtu.be/T-clXQF1MJU?si=T4ZoDDmljh1Zv1OY"}, {"id": "1202", "date": "12/2", "wd": "수", "title": "십자군 전쟁", "sub": "예루살렘을 되찾기 위한 크리스트교 유럽과 이슬람 세력의 전쟁", "note": "", "kind": "영상", "url": "https://youtu.be/1IG6GtFLQ_Q?si=xElkcpoWt3MYtUoL"}, {"id": "1203", "date": "12/3", "wd": "목", "title": "몽골 제국과 칭기즈 칸", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/WBGXIEU70C0?si=d3bN_wuJE33nEYNK"}, {"id": "1204", "date": "12/4", "wd": "금", "title": "백년 전쟁", "sub": "프랑스와 영국, 왕위 계승·영토 다툼, 잔다르크", "note": "", "kind": "영상", "url": "https://youtu.be/NiIMOokuBcU?si=Vqki977LhUW8Zuj7"}], "syll": {"label": "2권 16강~25강", "items": [["16강", "학문을 중시한 송나라"], ["17강", "이슬람 세계의 새 주인공, 셀주크 튀르크"], ["18강", "교황과 황제의 권력 다툼"], ["19강", "예루살렘을 되찾기 위한 싸움, 십자군 전쟁"], ["20강", "무사들이 지배한 일본"], ["21강", "아시아와 유럽을 정복한 몽골 제국"], ["22강", "몽골 사람이 중국에 세운 원나라"], ["23강", "서양에 원나라를 소개한 《동방견문록》"], ["24강", "영국과 프랑스의 기나긴 싸움, 백년 전쟁"], ["25강", "유럽을 휩쓸어 버린 흑사병"]]}}, {"n": 6, "range": "12월 7일 ~ 12월 11일", "title": "르네상스, 지동설, 대항해, 아즈테카·잉카", "days": [{"id": "1207", "date": "12/7", "wd": "월", "title": "르네상스", "sub": "신 중심에서 인간 중심으로, 다 빈치·미켈란젤로", "note": "", "kind": "영상", "url": "https://youtu.be/51HXYH67Mm0?si=aiGbvld7kk9HbDRf"}, {"id": "1208", "date": "12/8", "wd": "화", "title": "르네상스의 영향으로 발달한 과학", "sub": "지동설을 주장한 과학자들", "note": "", "kind": "영상", "url": "https://youtu.be/InERaJIjyhw?si=thbVs2eke0UamH_m"}, {"id": "1209", "date": "12/9", "wd": "수", "title": "대항해 시대의 시작", "sub": "콜럼버스", "note": "", "kind": "영상", "url": "https://youtu.be/hIM-iCDCx3M?si=xyx3Xv76kzZD03LD&t=854"}, {"id": "1210", "date": "12/10", "wd": "목", "title": "아즈테카 문명", "sub": "피라미드와 제사", "note": "", "kind": "영상", "url": "https://youtu.be/RZTwtSS3FaA?si=ywT6ozfWZouQP6Ek"}, {"id": "1211", "date": "12/11", "wd": "금", "title": "잉카 문명", "sub": "안데스 산맥, 높은 산의 도시와 농사", "note": "", "kind": "자료", "url": "https://naver.me/5pOKMlao"}], "syll": {"label": "3권 01강~10강", "items": [["01강", "그리스·로마 문화의 부활, 르네상스"], ["02강", "이탈리아의 천재 예술가, 레오나르도 다 빈치"], ["03강", "지동설을 주장한 과학자들"], ["04강", "소아시아를 중심으로 번성한 오스만 제국"], ["05강", "인도로 가는 새 바닷길을 찾아 나선 포르투갈"], ["06강", "아메리카 대륙을 인도로 착각한 콜럼버스"], ["07강", "중앙아메리카를 차지한 아스테카 제국"], ["08강", "안데스 지방을 지배한 잉카 제국"], ["09강", "에스파냐에 무너진 아스테카 제국과 잉카 제국"], ["10강", "아프리카 원주민의 비극"]]}}, {"n": 7, "range": "12월 14일 ~ 12월 18일", "title": "종교개혁, 명, 에도 막부, 무굴, 엘리자베스 1세", "days": [{"id": "1214", "date": "12/14", "wd": "월", "title": "종교개혁", "sub": "마틴 루터의 95개조 반박문", "note": "", "kind": "영상", "url": "https://youtu.be/brrfltiLslg?si=8U0uDgCUvheGFwL9"}, {"id": "1215", "date": "12/15", "wd": "화", "title": "명나라", "sub": "홍무제, 영락제, 정화의 대항해", "note": "", "kind": "영상", "url": "https://youtu.be/kIOffo_mhmk?si=_Lk4yLbrX8_tQ6Kc"}, {"id": "1216", "date": "12/16", "wd": "수", "title": "도쿠가와 이에야스와 에도 막부", "sub": "다이묘 통치", "note": "", "kind": "영상", "url": "https://youtu.be/E1OTFoyOyDo?si=flLJU_3qmYWcQge8"}, {"id": "1217", "date": "12/17", "wd": "목", "title": "무굴 제국", "sub": "바부르, 아크바르 대제", "note": "시간을 달리는 세계사 두 편 중 앞 한 편만", "kind": "영상", "url": "https://youtu.be/qmwuFOqHB8g?t=0&si=f7wTNZSv2JYsAHaR"}, {"id": "1218", "date": "12/18", "wd": "금", "title": "엘리자베스 1세", "sub": "영국을 세계 강국으로 이끈 여왕", "note": "", "kind": "영상", "url": "https://youtu.be/2Alf0LrnGqw?t=0&si=7FooNfExAF4zPtlF"}], "syll": null}, {"n": 8, "range": "12월 21일 ~ 12월 25일", "title": "청, 청교도 혁명, 프리드리히 2세, 보스턴 차 사건, 프랑스 혁명", "days": [{"id": "1221", "date": "12/21", "wd": "월", "title": "청나라", "sub": "만주족이 세운 중국 마지막 왕조, 신해혁명으로 멸망", "note": "", "kind": "영상", "url": "https://youtu.be/D2clFSaskg0?si=iS6DXWjmmjHG8WQv"}, {"id": "1222", "date": "12/22", "wd": "화", "title": "청교도 혁명", "sub": "찰스 1세 재판·처형과 공화정 시작", "note": "", "kind": "영상", "url": "https://youtu.be/2Alf0LrnGqw?t=830&si=ttQvqjZZlB-9j9QW"}, {"id": "1223", "date": "12/23", "wd": "수", "title": "프리드리히 2세", "sub": "프로이센 왕, 계몽 군주", "note": "", "kind": "영상", "url": "https://youtu.be/pQli50SNkhQ?t=764&si=pJGvi0TzwTysMswQ"}, {"id": "1224", "date": "12/24", "wd": "목", "title": "보스턴 차 사건", "sub": "미국 독립전쟁의 시작점", "note": "", "kind": "영상", "url": "https://youtu.be/jqXKGeM4jP4?si=yNSxtzTGkEfUt7Kp"}, {"id": "1225", "date": "12/25", "wd": "금", "title": "프랑스 혁명", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/FZv8uaKRuNU?t=0&si=ug5h1QNvu2TBkbPh"}], "syll": null}, {"n": 9, "range": "12월 28일 ~ 12월 31일", "title": "나폴레옹, 아편전쟁, 세포이 항쟁, 남북전쟁", "days": [{"id": "1228", "date": "12/28", "wd": "월", "title": "나폴레옹과 리더십", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/FZv8uaKRuNU?t=864&si=qnyQVaiGGWKVBC46"}, {"id": "1229", "date": "12/29", "wd": "화", "title": "아편전쟁", "sub": "중국과 영국", "note": "", "kind": "영상", "url": "https://youtu.be/cQljg8_4Z2E?t=0&si=T7bytIFVYW0-kX1m"}, {"id": "1230", "date": "12/30", "wd": "수", "title": "세포이 항쟁", "sub": "영국 식민 지배에 맞선 인도 민중의 저항", "note": "", "kind": "영상", "url": "https://youtu.be/M3ZlWMnKaDQ?si=IIrE_rWS1tmvDYQO"}, {"id": "1231", "date": "12/31", "wd": "목", "title": "미국 남북전쟁", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/BSHeLTJgZNQ?si=gmTHbA-KoqqAWZPn"}], "syll": null}], "books": [{"tag": "공통", "title": "개념연결 초등 세계사 사전", "note": "", "url": "https://aladin.kr/p/Bqjje"}, {"tag": "1주차", "title": "신화로 만나는 세계 문명", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=229525625"}, {"tag": "1주차", "title": "초등학생 지식습관 고대 이집트 30", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=306638265"}, {"tag": "1주차", "title": "개념연결 초등 지정학 사전", "note": "중 에티오피아와 이집트의 갈등", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=400197957"}, {"tag": "4주차", "title": "꼬리에 꼬리를 무는 이슬람 이야기", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=368068733"}]};
-  var TOTAL = DATA.total;
   var PW_EXPECTED = 'Book27';
   var K_UNLOCK = 'wh_unlock_ok';
   var K_DONE = 'wh_done_';
@@ -512,12 +582,6 @@ a { color: inherit; }
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
   var lockScreen = document.getElementById('lockScreen');
   var appWrap = document.getElementById('appWrap');
   var pwInput = document.getElementById('pwInput');
@@ -525,19 +589,47 @@ a { color: inherit; }
   var pwBtn = document.getElementById('pwBtn');
   var relockBtn = document.getElementById('relockBtn');
   var resetBtn = document.getElementById('resetBtn');
+  var weeksEl = document.getElementById('weeks');
+  var futureNote = document.getElementById('futureNote');
+  var booksSection = document.getElementById('booksSection');
+  var filtersEl = document.getElementById('filters');
+  var emptyState = document.getElementById('emptyState');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptySub = document.getElementById('emptySub');
+  var progFill = document.getElementById('progFill');
+  var progTxt = document.getElementById('progTxt');
+  var progBar = document.getElementById('progBar');
+
+  var dayEls = Array.prototype.slice.call(document.querySelectorAll('.day'));
+  var weekEls = Array.prototype.slice.call(document.querySelectorAll('.week'));
+  var TOTAL = dayEls.length;
+
+  function toArr(list) { return Array.prototype.slice.call(list); }
+  function dayIdOf(el) { return el.getAttribute('data-day'); }
 
   /* ---------- 완료 상태 ---------- */
   var done = {};
-  DATA.weeks.forEach(function (w) {
-    w.days.forEach(function (d) { if (lsGet(K_DONE + d.id) === '1') done[d.id] = true; });
+  function setDayClass(el, on) {
+    el.classList.toggle('done', !!on);
+    var t = el.querySelector('.tick');
+    if (t) t.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  dayEls.forEach(function (el) {
+    if (lsGet(K_DONE + dayIdOf(el)) === '1') { done[dayIdOf(el)] = true; setDayClass(el, true); }
   });
-
-  var state = { filter: 'all' };
-  var savedFilter = ssGet(K_FILTER);
-  if (savedFilter && isValidFilter(savedFilter)) state.filter = savedFilter;
-  function isValidFilter(f) {
-    if (f === 'all' || f === 'todo' || f === 'books') return true;
-    return /^w[1-9]$/.test(f);
+  function doneCount() {
+    var n = 0;
+    dayEls.forEach(function (el) { if (done[dayIdOf(el)]) n++; });
+    return n;
+  }
+  function weekDoneCount(sec) {
+    var n = 0;
+    toArr(sec.querySelectorAll('.day')).forEach(function (el) { if (done[dayIdOf(el)]) n++; });
+    return n;
+  }
+  function refreshWeekCount(sec) {
+    var wc = sec.querySelector('.week-count');
+    if (wc) wc.textContent = weekDoneCount(sec) + '/' + sec.querySelectorAll('.day').length + ' 완료';
   }
 
   /* ---------- 잠금 ---------- */
@@ -567,14 +659,6 @@ a { color: inherit; }
   });
 
   /* ---------- 진도 ---------- */
-  var progFill = document.getElementById('progFill');
-  var progTxt = document.getElementById('progTxt');
-  var progBar = document.getElementById('progBar');
-  function doneCount() {
-    var n = 0;
-    for (var k in done) { if (done[k]) n++; }
-    return n;
-  }
   function updateProgress() {
     var n = doneCount();
     var pct = TOTAL ? Math.round(n / TOTAL * 100) : 0;
@@ -583,94 +667,46 @@ a { color: inherit; }
     progBar.setAttribute('aria-valuenow', String(n));
     progBar.setAttribute('aria-valuemax', String(TOTAL));
   }
-  function weekDoneCount(w) {
-    var n = 0;
-    w.days.forEach(function (d) { if (done[d.id]) n++; });
-    return n;
+
+  /* ---------- 필터 (클래스/숨김 토글만 함) ---------- */
+  var state = { filter: 'all' };
+  function isValidFilter(f) {
+    if (f === 'all' || f === 'todo' || f === 'books') return true;
+    return /^w[1-9]$/.test(f);
   }
+  var savedFilter = ssGet(K_FILTER);
+  if (savedFilter && isValidFilter(savedFilter)) state.filter = savedFilter;
 
-  /* ---------- 렌더 ---------- */
-  var weeksEl = document.getElementById('weeks');
-  var futureNote = document.getElementById('futureNote');
-  var booksSection = document.getElementById('booksSection');
-  var bookList = document.getElementById('bookList');
-  var filtersEl = document.getElementById('filters');
-
-  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg>';
-
-  function syllHtml(w) {
-    if (!w.syll) return '';
-    var lis = w.syll.items.map(function (it) {
-      return '<li><span class="cn">' + esc(it[0]) + '</span><span>' + esc(it[1]) + '</span></li>';
-    }).join('');
-    return '<div class="syll" id="syll-' + w.n + '" hidden><ol>' + lis + '</ol></div>';
-  }
-
-  function dayHtml(d) {
-    var isDone = !!done[d.id];
-    var badge = d.note ? '<span class="badge">' + esc(d.note) + '</span>' : '';
-    var sub = d.sub ? '<div class="sub">' + esc(d.sub) + '</div>' : '';
-    var ico = d.kind === '영상' ? '▶' : '↗';
-    return '<li class="day' + (isDone ? ' done' : '') + '" data-id="' + d.id + '">' +
-      '<button class="tick" type="button" role="checkbox" aria-checked="' + (isDone ? 'true' : 'false') + '" aria-label="' + esc(d.date) + ' ' + esc(d.title) + ' 완료 체크">' + CHECK_SVG + '</button>' +
-      '<div class="day-body">' +
-        '<div class="day-top">' +
-          '<span class="date">' + esc(d.date) + '<small>' + esc(d.wd) + '</small></span>' +
-          badge +
-          '<a class="go" data-kind="' + esc(d.kind) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener"><span class="ico">' + ico + '</span>' + esc(d.kind) + ' 보기</a>' +
-        '</div>' +
-        '<div class="topic">' + esc(d.title) + '</div>' +
-        sub +
-      '</div>' +
-    '</li>';
-  }
-
-  function weekHtml(w, days) {
-    var dc = weekDoneCount(w);
-    var head = '<header class="week-head">' +
-      '<h2 class="week-title"><span class="wn">' + w.n + '주차</span> · ' + esc(w.title) + '</h2>' +
-      '<div class="week-meta"><span>' + esc(w.range) + '</span><span class="sep" aria-hidden="true">·</span><span class="week-count" data-wc="' + w.n + '">' + dc + '/' + w.days.length + ' 완료</span></div>';
-    if (w.syll) {
-      head += '<button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-' + w.n + '">' +
-        '<span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">' + esc(w.syll.label) + '</span><span class="chev" aria-hidden="true">▼</span></button>';
-    } else {
-      head += '<div class="syll-note">영상 기준 정리 · 진도표 추후 추가</div>';
-    }
-    head += '</header>';
-    var body = days.map(dayHtml).join('');
-    return '<section class="week" data-week="' + w.n + '">' + head + syllHtml(w) + '<ol class="days">' + body + '</ol></section>';
-  }
-
-  function renderWeeks() {
+  function applyFilter() {
     var f = state.filter;
     weeksEl.classList.toggle('hidden', f === 'books');
     futureNote.classList.toggle('hidden', f !== 'all');
     booksSection.classList.toggle('hidden', !(f === 'all' || f === 'books'));
 
-    if (f === 'books') { weeksEl.innerHTML = ''; return; }
-
-    var out = [];
-    DATA.weeks.forEach(function (w) {
-      if (f !== 'all' && f !== 'todo' && f !== 'w' + w.n) return;
-      var days = f === 'todo' ? w.days.filter(function (d) { return !done[d.id]; }) : w.days;
-      if (f === 'todo' && days.length === 0) return;
-      out.push(weekHtml(w, days));
+    var shownWeeks = 0;
+    weekEls.forEach(function (sec) {
+      var wn = sec.getAttribute('data-week');
+      var weekMatch = (f === 'all' || f === 'todo' || f === 'w' + wn);
+      var days = toArr(sec.querySelectorAll('.day'));
+      var visibleDays = 0;
+      days.forEach(function (d) {
+        var show = weekMatch && !(f === 'todo' && done[dayIdOf(d)]);
+        d.classList.toggle('hidden', !show);
+        if (show) visibleDays++;
+      });
+      var showSec = weekMatch && (f !== 'todo' || visibleDays > 0);
+      sec.classList.toggle('hidden', !showSec);
+      if (showSec) shownWeeks++;
     });
 
-    if (f === 'todo' && out.length === 0) {
+    if (f === 'todo' && shownWeeks === 0) {
       var allDone = doneCount() >= TOTAL;
-      weeksEl.innerHTML = '<div class="empty"><div class="e-t">' + (allDone ? '44일을 모두 마쳤어요' : '미완료가 없어요') + '</div><div class="e-s">' + (allDone ? '체크한 기록은 그대로 남아 있어요.' : '다른 주차를 골라 보세요.') + '</div></div>';
-      return;
+      emptyTitle.textContent = allDone ? '44일을 모두 마쳤어요' : '미완료가 없어요';
+      emptySub.textContent = allDone ? '체크한 기록은 그대로 남아 있어요.' : '다른 주차를 골라 보세요.';
+      emptyState.classList.remove('hidden');
+    } else {
+      emptyState.classList.add('hidden');
     }
-    weeksEl.innerHTML = out.join('');
-  }
-
-  function renderBooks() {
-    bookList.innerHTML = DATA.books.map(function (b) {
-      var note = b.note ? '<div class="bnote">' + esc(b.note) + '</div>' : '';
-      var link = b.url ? '<a class="blink" href="' + esc(b.url) + '" target="_blank" rel="noopener">알라딘에서 보기 ↗</a>' : '';
-      return '<li class="book"><span class="btag">' + esc(b.tag) + '</span><div><div class="btitle">《' + esc(b.title) + '》</div>' + note + link + '</div></li>';
-    }).join('');
   }
 
   function syncChips() {
@@ -681,53 +717,55 @@ a { color: inherit; }
   }
 
   /* ---------- 완료 체크 ---------- */
-  function toggleDay(id) {
+  function toggleDay(el) {
+    var id = dayIdOf(el);
     var turningOn = !done[id];
     if (turningOn) { done[id] = true; lsSet(K_DONE + id, '1'); }
     else { delete done[id]; lsDel(K_DONE + id); }
 
-    if (state.filter === 'todo' && turningOn) {
-      updateProgress();
-      renderWeeks();
-      return;
+    setDayClass(el, turningOn);
+    if (turningOn) {
+      el.classList.remove('just');
+      void el.offsetWidth;
+      el.classList.add('just');
+      setTimeout(function () { el.classList.remove('just'); }, 420);
     }
-    // 제자리에서 갱신
-    var el = weeksEl.querySelector('.day[data-id="' + id + '"]');
-    if (el) {
-      el.classList.toggle('done', turningOn);
-      var tick = el.querySelector('.tick');
-      if (tick) tick.setAttribute('aria-checked', turningOn ? 'true' : 'false');
-      if (turningOn) {
-        el.classList.remove('just');
-        void el.offsetWidth;
-        el.classList.add('just');
-        setTimeout(function () { el.classList.remove('just'); }, 420);
-      }
-      var sec = el.closest ? el.closest('.week') : null;
-      if (sec) {
-        var wn = sec.getAttribute('data-week');
-        var w = null;
-        DATA.weeks.forEach(function (x) { if (String(x.n) === wn) w = x; });
-        var wc = sec.querySelector('.week-count');
-        if (w && wc) wc.textContent = weekDoneCount(w) + '/' + w.days.length + ' 완료';
+
+    var sec = el.closest ? el.closest('.week') : null;
+    if (sec) refreshWeekCount(sec);
+
+    if (state.filter === 'todo' && turningOn && sec) {
+      el.classList.add('hidden');
+      var remaining = 0;
+      toArr(sec.querySelectorAll('.day')).forEach(function (d) { if (!d.classList.contains('hidden')) remaining++; });
+      if (remaining === 0) {
+        sec.classList.add('hidden');
+        var shown = 0;
+        weekEls.forEach(function (w) { if (!w.classList.contains('hidden')) shown++; });
+        if (shown === 0) {
+          emptyTitle.textContent = '44일을 모두 마쳤어요';
+          emptySub.textContent = '체크한 기록은 그대로 남아 있어요.';
+          emptyState.classList.remove('hidden');
+        }
       }
     }
     updateProgress();
   }
 
   weeksEl.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a.go')) return; // 링크는 그대로 연다
-    var syllBtn = e.target.closest ? e.target.closest('.syll-btn') : null;
+    var t = e.target;
+    if (t && t.closest && t.closest('a')) return; // 링크는 그대로 연다
+    var syllBtn = t && t.closest ? t.closest('.syll-btn') : null;
     if (syllBtn) { toggleSyll(syllBtn); return; }
-    var day = e.target.closest ? e.target.closest('.day') : null;
-    if (day) toggleDay(day.getAttribute('data-id'));
+    var day = t && t.closest ? t.closest('.day') : null;
+    if (day) toggleDay(day);
   });
   weeksEl.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var t = e.target;
     if (t && t.classList && t.classList.contains('tick')) {
       var day = t.closest('.day');
-      if (day) { e.preventDefault(); toggleDay(day.getAttribute('data-id')); }
+      if (day) { e.preventDefault(); toggleDay(day); }
     }
   });
 
@@ -741,14 +779,14 @@ a { color: inherit; }
     if (lab) lab.textContent = open ? '진도표 강차례 보기' : '진도표 강차례 접기';
   }
 
-  /* ---------- 필터 ---------- */
+  /* ---------- 필터 클릭 ---------- */
   filtersEl.addEventListener('click', function (e) {
     var chip = e.target.closest ? e.target.closest('.chip') : null;
     if (!chip) return;
     state.filter = chip.getAttribute('data-filter');
     ssSet(K_FILTER, state.filter);
     syncChips();
-    renderWeeks();
+    applyFilter();
     var y = filtersEl.getBoundingClientRect().top + window.pageYOffset;
     if (window.pageYOffset > y + 2) window.scrollTo({ top: y, behavior: 'smooth' });
   });
@@ -764,17 +802,21 @@ a { color: inherit; }
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
   modalOk.addEventListener('click', function () {
-    DATA.weeks.forEach(function (w) { w.days.forEach(function (d) { lsDel(K_DONE + d.id); }); });
     done = {};
+    dayEls.forEach(function (el) {
+      lsDel(K_DONE + dayIdOf(el));
+      setDayClass(el, false);
+      el.classList.remove('just');
+    });
     closeModal();
-    renderWeeks();
+    applyFilter();
     updateProgress();
   });
 
   /* ---------- 시작 ---------- */
-  renderBooks();
+  weekEls.forEach(refreshWeekCount);
   syncChips();
-  renderWeeks();
+  applyFilter();
   updateProgress();
   checkGate();
 })();
