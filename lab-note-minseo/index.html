@@ -499,6 +499,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72;}
   /* --- 실험별 1장 보고서 (개별) --- */
   #reportModal .report[hidden]{display:none !important;}
   #reportModal .report-one{--vfs:12.5px;--lfs:10.5px;--dfs:11.5px;--ofs:11.5px;--olh:1.46;--vlh:1.5;--ph:210px;--gap:7px;--spad:7px;}
+  #reportModal .report-one[data-fit="r3"]{--vfs:16px;--lfs:13.5px;--dfs:14.6px;--ofs:14.6px;--olh:1.52;--vlh:1.6;--ph:340px;--gap:11px;--spad:10px;}
   #reportModal .report-one[data-fit="r2"]{--vfs:14.6px;--lfs:12px;--dfs:13.4px;--ofs:13.4px;--olh:1.5;--vlh:1.58;--ph:300px;--gap:10px;--spad:9px;}
   #reportModal .report-one[data-fit="r1"]{--vfs:13.5px;--lfs:11.2px;--dfs:12.4px;--ofs:12.4px;--olh:1.48;--vlh:1.54;--ph:250px;--gap:9px;--spad:8px;}
   #reportModal .report-one[data-fit="1"]{--vfs:11.9px;--lfs:10.2px;--dfs:11px;--ofs:11px;--olh:1.42;--vlh:1.48;--ph:185px;--gap:6px;--spad:6px;}
@@ -1930,6 +1931,7 @@ function oneChkText(list){
   return list.map(function(c){ return (c.on?'✓ ':'○ ')+c.label; }).join(' · ');
 }
 var ONE_FITS = [
+  {name:'r3', val:16.0, lab:13.5, det:14.6, obs:14.6, olh:1.52, vlh:1.6,  photo:340, gap:11, pad:10},
   {name:'r2', val:14.6, lab:12.0, det:13.4, obs:13.4, olh:1.5,  vlh:1.58, photo:300, gap:10, pad:9},
   {name:'r1', val:13.5, lab:11.2, det:12.4, obs:12.4, olh:1.48, vlh:1.54, photo:250, gap:9,  pad:8},
   {name:'0',  val:12.5, lab:10.5, det:11.5, obs:11.5, olh:1.46, vlh:1.5,  photo:210, gap:7,  pad:7},
@@ -1948,46 +1950,48 @@ function oneEstimate(m, lv){
   var INNER=664;
   var vcpl=Math.floor(INNER/(F.val*1.02));
   var dcpl=Math.floor(INNER/(F.det*1.02));
-  var lh=F.val*F.vlh, dlh=F.det*1.46;
-  var secBase=F.lab*1.4 + F.pad*2 + 10;
+  var lh=F.val*F.vlh;
+  var dlh=F.det*1.45;
+  var vdlh=F.det*1.42;
+  var base=F.pad*2 + F.lab*1.4 + 4;
   var h=0;
-  if(m.photo) h += F.photo + 12;
-  h += secBase + oneLines(m.question, vcpl)*lh;
+  if(m.photo) h += F.photo + 14;
+  h += base + oneLines(m.question, vcpl)*lh;
   var predTxt=(m.pred||'')+(m.predText?((m.pred?' — ':'')+m.predText):'');
-  h += secBase + oneLines(predTxt||'-', vcpl)*lh;
+  h += base + oneLines(predTxt||'-', vcpl)*lh;
   var half=Math.floor((INNER-10)/2);
   var ccpl=Math.floor(half/(F.det*1.02));
-  var varH=14 + Math.max(oneLines(m.fairVar,ccpl), oneLines(m.fairSame,ccpl))*dlh + 14;
-  var s3=secBase + varH + 8;
-  s3 += oneLines('공정하게 비교 '+oneChkText(m.fair), dcpl)*dlh + 4;
-  if(m.lid) s3 += oneLines('뚜껑 '+m.lid, dcpl)*dlh + 4;
-  if(m.cmp.length) s3 += oneLines('아침·저녁 비교 '+oneChkText(m.cmp), dcpl)*dlh + 4;
-  if(m.prep.length) s3 += oneLines('준비물 '+m.prep.join(' · '), dcpl)*dlh + 4;
+  var varLines=Math.max(oneLines(m.fairVar,ccpl), oneLines(m.fairSame,ccpl));
+  var varH=5 + (F.lab-0.5)*1.4 + 1 + varLines*vdlh + 6;
+  var s3=base + varH + 5;
+  s3 += oneLines('공정하게 비교 '+oneChkText(m.fair), dcpl)*dlh + 3;
+  if(m.lid) s3 += oneLines('뚜껑 '+m.lid, dcpl)*dlh + 3;
+  if(m.cmp.length) s3 += oneLines('아침·저녁 비교 '+oneChkText(m.cmp), dcpl)*dlh + 3;
+  if(m.prep.length) s3 += oneLines('준비물 '+m.prep.join(' · '), dcpl)*dlh + 3;
   h += s3;
-  var s4=secBase;
+  var s4=base;
   if(!m.obs.length){ s4 += lh; }
   else {
-    m.obs.forEach(function(g){
-      s4 += F.pad + F.obs*1.35 + 4;
+    m.obs.forEach(function(g, gi){
+      if(gi>0) s4 += 3;
+      s4 += 5 + F.det*1.45 + 2 + 6;
       g.items.forEach(function(it){
-        s4 += oneLines(it.name+' — '+it.val, dcpl)*dlh;
-        if(it.memo) s4 += oneLines('메모: '+it.memo, dcpl)*dlh;
-        s4 += 2;
+        var txt=it.name+' — '+it.val+(it.memo?(' 메모: '+it.memo):'');
+        s4 += oneLines(txt, dcpl)*F.obs*F.olh;
       });
-      if(g.memo) s4 += oneLines('메모: '+g.memo, dcpl)*dlh;
-      s4 += F.pad;
+      if(g.memo) s4 += oneLines('메모: '+g.memo, dcpl)*F.obs*F.olh;
     });
   }
   h += s4;
-  h += secBase + oneLines(m.why||'-', vcpl)*lh;
+  h += base + oneLines(m.why||'-', vcpl)*lh;
   var nblocks=5+(m.photo?1:0);
   h += (nblocks-1)*F.gap;
-  h += 58 + 96 + 26;
+  h += 64 + 88 + 25;
   return h;
 }
 function oneFitLevel(m){
   for(var lv=0; lv<ONE_FITS.length; lv++){
-    if(oneEstimate(m, lv) <= 1004) return lv;
+    if(oneEstimate(m, lv) <= 1024) return lv;
   }
   return ONE_FITS.length-1;
 }
