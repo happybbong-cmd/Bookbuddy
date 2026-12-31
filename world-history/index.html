@@ -808,6 +808,7 @@ a { color: inherit; }
       setDayClass(el, false);
       el.classList.remove('just');
     });
+    weekEls.forEach(refreshWeekCount);
     closeModal();
     applyFilter();
     updateProgress();
