@@ -391,6 +391,52 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72;}
   .rp-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
+/* ===== 실험별 1장 보고서 (개별 발행) ===== */
+.one-report-bar{margin:0 0 12px;min-width:0;}
+.one-report-btn{width:100%;min-height:52px;font-size:15.5px;padding:0 12px;}
+.one-report-btn .rep-ic{font-size:18px;line-height:1;}
+.one-report-hint{margin:6px 2px 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center;word-break:keep-all;}
+.report-one .rp-head{margin-bottom:9px;padding-bottom:8px;}
+.report-one .rp-one-body{display:flex;flex-direction:column;gap:9px;min-width:0;}
+.report-one .rp-sec{border:1.5px solid var(--rp-line);border-radius:12px;padding:10px 12px 11px;background:var(--rp-paper);min-width:0;}
+.report-one .rp-sec-label{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--rp-accent-deep);letter-spacing:.01em;line-height:1.4;}
+.report-one .rp-sec-val{margin:0;font-size:14px;line-height:1.62;color:var(--rp-ink);white-space:pre-line;word-break:break-word;}
+.report-one .rp-sec-val.empty{color:#8a95a5;font-weight:600;}
+.report-one .rp-var-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:7px;}
+@media (min-width:480px){
+  .report-one .rp-var-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.report-one .rp-var-box{border:1.5px solid var(--rp-line);border-radius:10px;padding:7px 9px 8px;min-width:0;}
+.report-one .rp-var-box.var{background:#fdf3e2;border-color:#e6c390;}
+.report-one .rp-var-box.same{background:var(--rp-accent-soft);border-color:var(--rp-accent-line);}
+.report-one .rp-var-tag{margin:0 0 2px;font-size:11px;font-weight:800;line-height:1.4;}
+.report-one .rp-var-box.var .rp-var-tag{color:#8a5410;}
+.report-one .rp-var-box.same .rp-var-tag{color:var(--rp-accent-deep);}
+.report-one .rp-var-val{margin:0;font-size:13px;line-height:1.5;color:var(--rp-ink);word-break:keep-all;overflow-wrap:anywhere;}
+.report-one .rp-line{margin:5px 0 0;font-size:12.5px;line-height:1.58;color:var(--rp-ink);word-break:break-word;overflow-wrap:anywhere;}
+.report-one .rp-line-k{display:inline-block;margin-right:5px;padding:0 6px;border-radius:6px;background:var(--rp-accent-soft);color:var(--rp-accent-deep);font-size:11px;font-weight:800;line-height:1.65;vertical-align:1px;}
+.report-one .rp-chk{font-weight:700;}
+.report-one .rp-chk.off{color:var(--rp-muted);font-weight:600;}
+.report-one .rp-obs-group{border:1.5px solid var(--rp-line);border-radius:10px;padding:7px 10px 8px;background:#f7f9fc;margin-top:6px;}
+.report-one .rp-obs-group:first-of-type{margin-top:0;}
+.report-one .rp-obs-title{margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--rp-accent-deep);line-height:1.45;}
+.report-one .rp-obs-item{margin:1px 0 0;font-size:13px;line-height:1.55;color:var(--rp-ink);word-break:break-word;overflow-wrap:anywhere;}
+.report-one .rp-obs-name{font-weight:800;}
+.report-one .rp-obs-memo{color:var(--rp-muted);font-size:12.5px;}
+.report-one .rp-obs-memo-line{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--rp-muted);word-break:break-word;overflow-wrap:anywhere;}
+.report-one .rp-figure{margin:0;border:1.5px solid var(--rp-line);border-radius:12px;background:#f6f8fb;padding:8px;text-align:center;}
+.report-one .rp-figure img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:0 auto;border-radius:8px;}
+.report-one .rp-one-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-top:10px;}
+.report-one .rp-seal{width:92px;height:92px;flex:0 0 auto;border-radius:50%;border:3px solid var(--rp-mom);box-shadow:inset 0 0 0 3px var(--rp-paper), inset 0 0 0 5px var(--rp-mom);background:var(--rp-mom-bg);color:var(--rp-mom);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transform:rotate(-8deg);text-align:center;line-height:1.05;}
+.report-one .rp-seal-top{font-size:8.5px;font-weight:800;letter-spacing:.02em;}
+.report-one .rp-seal-main{font-family:var(--display);font-weight:900;font-size:16.5px;letter-spacing:.01em;}
+.report-one .rp-seal-date{font-size:9px;font-weight:800;}
+.report-one .rp-seal.pending{border-color:var(--rp-line);box-shadow:inset 0 0 0 3px var(--rp-paper), inset 0 0 0 5px var(--rp-line);background:#f4f7fb;color:var(--rp-muted);}
+.report-one .rp-mom-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto;text-align:right;}
+.report-one .rp-mompill{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;font-size:11.5px;font-weight:800;border:1.5px solid var(--rp-line);background:#f4f7fb;color:var(--rp-muted);}
+.report-one .rp-mompill.on{border-color:var(--rp-mom-line);background:var(--rp-mom-bg);color:var(--rp-mom);}
+.report-one .rp-review{font-size:10.5px;font-weight:700;color:var(--rp-muted);}
+
 /* ===== 하단 ===== */
 .foot{margin-top:22px;text-align:center;}
 .credit{margin:0 auto;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.6;word-break:keep-all;}
@@ -450,6 +496,41 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72;}
   .rp-label{font-size:10px;}
   .rp-val{font-size:11px;line-height:1.47;}
   .rp-credit{flex:0 0 auto;margin-top:8px;padding-top:5px;font-size:9.5px;}
+  /* --- 실험별 1장 보고서 (개별) --- */
+  #reportModal .report[hidden]{display:none !important;}
+  #reportModal .report-one{--vfs:12.5px;--lfs:10.5px;--dfs:11.5px;--ofs:11.5px;--olh:1.46;--vlh:1.5;--ph:210px;--gap:7px;--spad:7px;}
+  #reportModal .report-one[data-fit="1"]{--vfs:11.9px;--lfs:10.2px;--dfs:11px;--ofs:11px;--olh:1.42;--vlh:1.48;--ph:185px;--gap:6px;--spad:6px;}
+  #reportModal .report-one[data-fit="2"]{--vfs:11.3px;--lfs:10px;--dfs:10.5px;--ofs:10.6px;--olh:1.4;--vlh:1.46;--ph:160px;--gap:5px;--spad:6px;}
+  #reportModal .report-one[data-fit="3"]{--vfs:10.7px;--lfs:9.8px;--dfs:10px;--ofs:10.1px;--olh:1.38;--vlh:1.44;--ph:130px;--gap:5px;--spad:5px;}
+  #reportModal .report-one[data-fit="4"]{--vfs:10.1px;--lfs:9.5px;--dfs:9.5px;--ofs:9.6px;--olh:1.36;--vlh:1.42;--ph:105px;--gap:4px;--spad:4px;}
+  #reportModal .report-one .rp-head{padding-bottom:6px;margin-bottom:8px;}
+  #reportModal .report-one .rp-title{font-size:23px;}
+  #reportModal .report-one .rp-sub{font-size:10.5px;margin-top:3px;}
+  #reportModal .report-one .rp-credit{flex:0 0 auto;margin-top:6px;padding-top:5px;font-size:9.5px;}
+  #reportOneBody{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:var(--gap);}
+  #reportOneBody .rp-sec{padding:var(--spad) 9px calc(var(--spad) + 1px);border-radius:10px;}
+  #reportOneBody .rp-sec-label{font-size:var(--lfs);margin-bottom:3px;}
+  #reportOneBody .rp-sec-val{font-size:var(--vfs);line-height:var(--vlh);}
+  #reportOneBody .rp-figure{padding:5px;border-radius:10px;}
+  #reportOneBody .rp-figure img{max-height:var(--ph);border-radius:7px;}
+  #reportOneBody .rp-var-grid{gap:6px;margin-bottom:5px;}
+  #reportOneBody .rp-var-box{padding:5px 7px 6px;border-radius:8px;}
+  #reportOneBody .rp-var-tag{font-size:calc(var(--lfs) - 0.5px);margin-bottom:1px;}
+  #reportOneBody .rp-var-val{font-size:var(--dfs);line-height:1.42;}
+  #reportOneBody .rp-line{margin-top:3px;font-size:var(--dfs);line-height:1.45;}
+  #reportOneBody .rp-line-k{font-size:calc(var(--lfs) - 0.5px);}
+  #reportOneBody .rp-obs-group{padding:5px 8px 6px;margin-top:3px;border-radius:8px;}
+  #reportOneBody .rp-obs-title{font-size:var(--dfs);}
+  #reportOneBody .rp-obs-item{font-size:var(--ofs);line-height:var(--olh);margin-top:0;}
+  #reportOneBody .rp-obs-memo{font-size:calc(var(--ofs) - 1px);}
+  #reportOneBody .rp-obs-memo-line{font-size:calc(var(--ofs) - 1px);line-height:1.38;margin-top:1px;}
+  #reportOne .rp-one-foot{flex:0 0 auto;margin-top:6px;gap:8px;}
+  #reportOne .rp-seal{width:82px;height:82px;}
+  #reportOne .rp-seal-top{font-size:7.5px;}
+  #reportOne .rp-seal-main{font-size:14px;}
+  #reportOne .rp-seal-date{font-size:8px;}
+  #reportOne .rp-mompill{min-height:23px;font-size:10.5px;padding:0 9px;}
+  #reportOne .rp-review{font-size:9.5px;}
 }
 </style>
 </head>
@@ -539,6 +620,18 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72;}
         <p class="rp-sub" id="reportSub"></p>
       </header>
       <div class="rp-grid" id="reportGrid"></div>
+      <p class="rp-credit">출처 @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
+    </div>
+    <div class="report report-one" id="reportOne" hidden>
+      <header class="rp-head">
+        <h2 class="rp-title" id="reportOneHeading">민서의 겨울 탐구 실험 보고서</h2>
+        <p class="rp-sub" id="reportOneSub"></p>
+      </header>
+      <div class="rp-one-body" id="reportOneBody"></div>
+      <footer class="rp-one-foot">
+        <div id="reportOneStamp"></div>
+        <div class="rp-mom-wrap" id="reportOneMom"></div>
+      </footer>
       <p class="rp-credit">출처 @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
     </div>
     <div class="rp-png" id="reportPngBox" hidden>
@@ -945,6 +1038,9 @@ function buildPanel(e){
   h+='</div>';
   h+='<div class="mom-row"><button type="button" class="mom-toggle" data-mom="'+e.id+'" aria-pressed="false">'+icon('check')+'<span>엄마 확인</span></button><span class="mom-note">실험을 다 한 뒤 엄마와 함께 확인해요.</span></div>';
   h+='</div></section>';
+
+  /* 실험별 1장 보고서 발행 버튼 */
+  h+='<div class="one-report-bar"><button type="button" class="btn one-report-btn" data-one-report="'+e.id+'"><span class="rep-ic" aria-hidden="true">📄</span><span>이 실험 보고서 발행하기</span></button><p class="one-report-hint">'+esc(e.short)+' 실험 하나만 A4 세로 1장 보고서로 미리 보고 인쇄·이미지 저장해요.</p></div>';
 
   /* 영상 카드 자리 (정적 링크 카드가 여기로 옮겨짐) */
   h+='<div class="video-slot" data-video-slot="'+e.id+'"></div>';
@@ -1526,14 +1622,39 @@ function renderReport(){
   return data;
 }
 var lastFocusBeforeReport=null;
-function openReport(){
-  lastFocusBeforeReport=document.activeElement;
-  renderReport();
+var reportMode='all', reportOneId=null;
+function setReportMode(mode){
+  reportMode = (mode==='one') ? 'one' : 'all';
+  var m=document.getElementById('reportModal');
+  if(m){
+    m.setAttribute('data-mode', reportMode);
+    m.setAttribute('aria-labelledby', reportMode==='one' ? 'reportOneHeading' : 'reportHeading');
+  }
+  var sAll=document.getElementById('reportSheet');
+  var sOne=document.getElementById('reportOne');
+  if(sAll) sAll.hidden = (reportMode!=='all');
+  if(sOne) sOne.hidden = (reportMode!=='one');
+}
+function openReportModal(){
   var box=document.getElementById('reportPngBox'); if(box) box.hidden=true;
   var pimg=document.getElementById('reportPngImg'); if(pimg) pimg.removeAttribute('src');
   var hint=document.getElementById('reportHint'); if(hint) hint.textContent='인쇄 창이 열리지 않는 기기에서는 🖼️ 이미지(PNG) 저장을 눌러 사진으로 저장해요.';
   var m=document.getElementById('reportModal'); if(m) m.hidden=false;
   var c=document.getElementById('reportCloseBtn'); if(c) c.focus();
+}
+function openReport(){
+  lastFocusBeforeReport=document.activeElement;
+  setReportMode('all');
+  renderReport();
+  openReportModal();
+}
+function openOneReport(id){
+  var e=getExp(id); if(!e) return;
+  lastFocusBeforeReport=document.activeElement;
+  reportOneId=id;
+  setReportMode('one');
+  renderOneReport(id);
+  openReportModal();
 }
 function closeReport(){
   var m=document.getElementById('reportModal'); if(m) m.hidden=true;
@@ -1541,7 +1662,7 @@ function closeReport(){
   lastFocusBeforeReport=null;
 }
 function printReport(){
-  renderReport();
+  if(reportMode==='one' && reportOneId) renderOneReport(reportOneId); else renderReport();
   var ok=false;
   try{ window.print(); ok=true; }catch(e){ ok=false; }
   if(!ok){ try{ ok=document.execCommand('print', false, null); }catch(e2){ ok=false; } }
@@ -1727,6 +1848,519 @@ function saveReportPng(){
   if(jobs.length && window.Promise){ Promise.all(jobs).then(run); } else { run(); }
 }
 
+
+/* ---- 실험별 1장 보고서 (개별 발행 · 읽기 전용) ---- */
+var ONE_LABELS = {
+  mid: ['1. 탐구 문제','2. 가설 설정','3. 변인 통제·실험 기록','4. 탐구 결과','5. 결론 및 고찰'],
+  basic: ['궁금한 질문','내 예상','실험 기록','관찰 결과','왜 그럴까']
+};
+var REPORT_OWNER = REPORT_TITLE.split(' ')[0].replace('의','');
+function oneValJoin(temp, feel){
+  var bit=[];
+  if(temp) bit.push(temp+'°C');
+  if(feel) bit.push(feel);
+  return bit.join(' · ');
+}
+function oneObsGroups(e){
+  var out=[];
+  if(e.id==='home'){
+    e.subjects.forEach(function(pl){
+      var items=[];
+      e.slots.forEach(function(sl){
+        var feel=lsGet('lab_ms_'+e.id+'_feel_'+pl.id+'_'+sl.id)||'';
+        var temp=lsGet('lab_ms_'+e.id+'_temp_'+pl.id+'_'+sl.id)||'';
+        if(feel||temp) items.push({name:sl.name, val:oneValJoin(temp,feel)});
+      });
+      var memo=lsGet('lab_ms_'+e.id+'_memo_'+pl.id)||'';
+      if(items.length||memo) out.push({title:pl.name, items:items, memo:memo});
+    });
+    return out;
+  }
+  e.slots.forEach(function(sl){
+    var items=[];
+    e.subjects.forEach(function(su){
+      var feel=lsGet('lab_ms_'+e.id+'_feel_'+su.id+'_'+sl.id)||'';
+      var temp=lsGet('lab_ms_'+e.id+'_temp_'+su.id+'_'+sl.id)||'';
+      var memo=(e.memoScope==='cell')?(lsGet('lab_ms_'+e.id+'_memo_'+su.id+'_'+sl.id)||''):'';
+      if(feel||temp||memo) items.push({name:su.name, val:oneValJoin(temp,feel)||'–', memo:memo});
+    });
+    if(items.length) out.push({title:sl.name, items:items, memo:''});
+  });
+  return out;
+}
+function oneReportModel(e){
+  var done=lsGet('lab_ms_'+e.id+'_done')||'';
+  var mom=lsGet('lab_ms_'+e.id+'_mom')==='1';
+  var pred=lsGet('lab_ms_'+e.id+'_pred')||'';
+  var predText=(lsGet('lab_ms_'+e.id+'_pred_text')||'').trim();
+  var why=(lsGet('lab_ms_'+e.id+'_why')||'').trim();
+  var date=todayStr();
+  var fair=[], cmp=[], prep=[];
+  var fairLabels=['바꾸는 것 딱 하나만 정했어','나머지 조건은 똑같이 맞췄어'];
+  for(var i=0;i<2;i++){ fair.push({on:lsGet('lab_ms_'+e.id+'_fair_'+i)==='1', label:fairLabels[i]}); }
+  if(e.compare){
+    e.compare.forEach(function(c){ cmp.push({on:lsGet('lab_ms_'+e.id+'_chk_'+c.id)==='1', label:c.label}); });
+  }
+  e.prep.forEach(function(p,pi){ if(lsGet('lab_ms_'+e.id+'_prep_'+pi)==='1') prep.push(p); });
+  var review=0;
+  for(var j=0;j<3;j++){ if(lsGet('lab_ms_'+e.id+'_chk_'+j)==='1') review++; }
+  return {
+    e:e, id:e.id, name:e.name,
+    mid:midOn(),
+    date:dateLabel(date),
+    done:!!done, doneShort:(done?dateShort(done):''),
+    mom:mom,
+    question:e.question,
+    pred:pred, predText:predText,
+    fairVar:e.fairVar, fairSame:e.fairSame, fair:fair,
+    prep:prep,
+    lid:lsGet('lab_ms_'+e.id+'_lid')||'',
+    cmp:cmp, review:review,
+    obs:oneObsGroups(e),
+    why:why,
+    photo:lsGet(e.photoKey)||''
+  };
+}
+function oneSubtitle(m){
+  return m.name+'  ·  발행일 '+m.date+'  ·  '+(m.done?('완료 ('+m.doneShort+')'):'작성 중')+'  ·  '+(m.mom?'엄마 확인':'엄마 확인 전');
+}
+function oneChkText(list){
+  return list.map(function(c){ return (c.on?'✓ ':'○ ')+c.label; }).join(' · ');
+}
+var ONE_FITS = [
+  {val:12.5, lab:10.5, det:11.5, obs:11.5, olh:1.46, vlh:1.5,  photo:210, gap:7, pad:7},
+  {val:11.9, lab:10.2, det:11.0, obs:11.0, olh:1.42, vlh:1.48, photo:185, gap:6, pad:6},
+  {val:11.3, lab:10.0, det:10.5, obs:10.6, olh:1.4,  vlh:1.46, photo:160, gap:5, pad:6},
+  {val:10.7, lab:9.8,  det:10.0, obs:10.1, olh:1.38, vlh:1.44, photo:130, gap:5, pad:5},
+  {val:10.1, lab:9.5,  det:9.5,  obs:9.6,  olh:1.36, vlh:1.42, photo:105, gap:4, pad:4}
+];
+function oneLines(s, cpl){
+  s=String(s||'');
+  if(!s.trim()) return 0;
+  return Math.max(1, Math.ceil(s.length/Math.max(8, cpl)));
+}
+function oneEstimate(m, lv){
+  var F=ONE_FITS[lv];
+  var INNER=664;
+  var vcpl=Math.floor(INNER/(F.val*1.02));
+  var dcpl=Math.floor(INNER/(F.det*1.02));
+  var lh=F.val*F.vlh, dlh=F.det*1.46;
+  var secBase=F.lab*1.4 + F.pad*2 + 8;
+  var h=0;
+  if(m.photo) h += F.photo + 12;
+  h += secBase + oneLines(m.question, vcpl)*lh;
+  var predTxt=(m.pred||'')+(m.predText?((m.pred?' — ':'')+m.predText):'');
+  h += secBase + oneLines(predTxt||'-', vcpl)*lh;
+  var half=Math.floor((INNER-10)/2);
+  var ccpl=Math.floor(half/(F.det*1.02));
+  var varH=14 + Math.max(oneLines(m.fairVar,ccpl), oneLines(m.fairSame,ccpl))*dlh + 14;
+  var s3=secBase + varH + 8;
+  s3 += oneLines('공정하게 비교 '+oneChkText(m.fair), dcpl)*dlh + 2;
+  if(m.lid) s3 += oneLines('뚜껑 '+m.lid, dcpl)*dlh + 2;
+  if(m.cmp.length) s3 += oneLines('아침·저녁 비교 '+oneChkText(m.cmp), dcpl)*dlh + 2;
+  if(m.prep.length) s3 += oneLines('준비물 '+m.prep.join(' · '), dcpl)*dlh + 2;
+  h += s3;
+  var s4=secBase;
+  if(!m.obs.length){ s4 += lh; }
+  else {
+    m.obs.forEach(function(g){
+      s4 += F.pad + F.obs*1.35 + 4;
+      g.items.forEach(function(it){
+        s4 += oneLines(it.name+' — '+it.val, dcpl)*dlh;
+        if(it.memo) s4 += oneLines('메모: '+it.memo, dcpl)*dlh;
+        s4 += 2;
+      });
+      if(g.memo) s4 += oneLines('메모: '+g.memo, dcpl)*dlh;
+      s4 += F.pad;
+    });
+  }
+  h += s4;
+  h += secBase + oneLines(m.why||'-', vcpl)*lh;
+  var nblocks=5+(m.photo?1:0);
+  h += (nblocks-1)*F.gap;
+  h += 58 + 96 + 26;
+  return h;
+}
+function oneFitLevel(m){
+  for(var lv=0; lv<ONE_FITS.length; lv++){
+    if(oneEstimate(m, lv) <= 1004) return lv;
+  }
+  return ONE_FITS.length-1;
+}
+function renderOneReport(id){
+  var e=getExp(id);
+  if(!e) return null;
+  var m=oneReportModel(e);
+  var lab=m.mid?ONE_LABELS.mid:ONE_LABELS.basic;
+  var hd=document.getElementById('reportOneHeading');
+  if(hd) hd.textContent=REPORT_TITLE;
+  var sb=document.getElementById('reportOneSub');
+  if(sb) sb.textContent=oneSubtitle(m);
+  var host=document.getElementById('reportOneBody');
+  if(!host) return m;
+  var h='';
+  if(m.photo){
+    h+='<figure class="rp-figure"><img id="reportOnePhoto" src="'+m.photo+'" alt="'+esc(m.name)+' 실험 사진"></figure>';
+  }
+  h+='<section class="rp-sec"><h3 class="rp-sec-label">'+esc(lab[0])+'</h3><p class="rp-sec-val">'+esc(m.question)+'</p></section>';
+  var predTxt=(m.pred||'')+(m.predText?((m.pred?' — ':'')+m.predText):'');
+  h+='<section class="rp-sec"><h3 class="rp-sec-label">'+esc(lab[1])+'</h3><p class="rp-sec-val'+(predTxt?'':' empty')+'">'+esc(predTxt||'아직 적지 않았어요')+'</p></section>';
+  h+='<section class="rp-sec"><h3 class="rp-sec-label">'+esc(lab[2])+'</h3>';
+  h+='<div class="rp-var-grid">';
+  h+='<div class="rp-var-box var"><p class="rp-var-tag">바꾸는 것'+(m.mid?' = 조작변인':'')+'</p><p class="rp-var-val">'+esc(m.fairVar)+'</p></div>';
+  h+='<div class="rp-var-box same"><p class="rp-var-tag">똑같이 맞추는 것'+(m.mid?' = 통제변인':'')+'</p><p class="rp-var-val">'+esc(m.fairSame)+'</p></div>';
+  h+='</div>';
+  h+='<p class="rp-line"><span class="rp-line-k">공정하게 비교</span>'+m.fair.map(function(f){ return '<span class="rp-chk'+(f.on?'':' off')+'">'+(f.on?'✓ ':'○ ')+esc(f.label)+'</span>'; }).join(' · ')+'</p>';
+  if(m.lid) h+='<p class="rp-line"><span class="rp-line-k">뚜껑</span>'+esc(m.lid)+'</p>';
+  if(m.cmp.length) h+='<p class="rp-line"><span class="rp-line-k">아침·저녁 비교</span>'+m.cmp.map(function(c){ return '<span class="rp-chk'+(c.on?'':' off')+'">'+(c.on?'✓ ':'○ ')+esc(c.label)+'</span>'; }).join(' · ')+'</p>';
+  if(m.prep.length) h+='<p class="rp-line"><span class="rp-line-k">준비물 '+m.prep.length+'/'+e.prep.length+'</span>'+m.prep.map(function(p){ return '✓ '+esc(p); }).join(' · ')+'</p>';
+  h+='</section>';
+  h+='<section class="rp-sec"><h3 class="rp-sec-label">'+esc(lab[3])+'</h3>';
+  if(m.obs.length){
+    m.obs.forEach(function(g){
+      h+='<div class="rp-obs-group"><p class="rp-obs-title">'+esc(g.title)+'</p>';
+      g.items.forEach(function(it){
+        h+='<p class="rp-obs-item"><span class="rp-obs-name">'+esc(it.name)+'</span> — <span class="rp-obs-val">'+esc(it.val)+'</span>'+(it.memo?' <span class="rp-obs-memo">메모: '+esc(it.memo)+'</span>':'')+'</p>';
+      });
+      if(g.memo) h+='<p class="rp-obs-memo-line">메모: '+esc(g.memo)+'</p>';
+      h+='</div>';
+    });
+  } else {
+    h+='<p class="rp-sec-val empty">아직 기록 전이에요</p>';
+  }
+  h+='</section>';
+  h+='<section class="rp-sec"><h3 class="rp-sec-label">'+esc(lab[4])+'</h3><p class="rp-sec-val'+(m.why?'':' empty')+'">'+esc(m.why||'아직 적지 않았어요')+'</p></section>';
+  host.innerHTML=h;
+  var st=document.getElementById('reportOneStamp');
+  if(st){
+    if(m.done) st.innerHTML='<div class="rp-seal"><span class="rp-seal-top">30초 다시 보기</span><span class="rp-seal-main">실험 완료</span><span class="rp-seal-date">'+esc(m.doneShort)+' 완료</span></div>';
+    else st.innerHTML='<div class="rp-seal pending"><span class="rp-seal-top">30초 다시 보기</span><span class="rp-seal-main">작성 중</span><span class="rp-seal-date">'+m.review+'/3 확인</span></div>';
+  }
+  var mb=document.getElementById('reportOneMom');
+  if(mb){
+    mb.innerHTML=(m.mom?'<span class="rp-mompill on">엄마 확인 · '+esc(m.date)+'</span>':'<span class="rp-mompill">엄마 확인 전</span>')+'<span class="rp-review">30초 다시 보기 체크 '+m.review+'/3</span>';
+  }
+  var ro=document.getElementById('reportOne');
+  if(ro) ro.setAttribute('data-fit', String(oneFitLevel(m)));
+  return m;
+}
+
+/* ---- 실험별 보고서 PNG (순수 Canvas 1240×1754) ---- */
+function rpOneSeal(ctx, m, C, cx, cy, r){
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-8*Math.PI/180);
+  var col = m.done ? C.mom : C.muted;
+  var bg = m.done ? C.momBg : '#f4f7fb';
+  var bd = m.done ? C.mom : C.line;
+  ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.fillStyle=bg; ctx.fill();
+  ctx.lineWidth=5; ctx.strokeStyle=bd; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,r-8,0,Math.PI*2);
+  ctx.lineWidth=2; ctx.strokeStyle=bd; ctx.stroke();
+  ctx.fillStyle=col; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='800 13px '+C.ff; ctx.fillText('30초 다시 보기', 0, -r*0.44);
+  ctx.font='900 24px '+C.ff; ctx.fillText(m.done?'실험 완료':'작성 중', 0, 1);
+  ctx.font='800 12.5px '+C.ff; ctx.fillText(m.done?(m.doneShort+' 완료'):(m.review+'/3 확인'), 0, r*0.46);
+  ctx.restore();
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+}
+function oneCanvasBlocks(ctx, m, lab, C, s, img, M, CW){
+  var blocks=[];
+  var F={
+    label: Math.round(22*s),
+    val: Math.round(26*s),
+    lh: Math.round(36*s),
+    vtag: Math.round(19*s),
+    vval: Math.round(22*s),
+    vlh: Math.round(31*s),
+    det: Math.round(22*s),
+    detlh: Math.round(31*s),
+    otit: Math.round(22*s),
+    oitem: Math.round(22*s),
+    olh: Math.round(31*s),
+    omemo: Math.round(19*s),
+    omlh: Math.round(27*s)
+  };
+  var P=Math.max(8, Math.round(17*s));
+  var PX=Math.max(10, Math.round(20*s));
+  var innerW=CW-2*PX;
+  var labelH=Math.round(F.label*1.3);
+  function wrap(text, font, w){ ctx.font=font; return rpWrap(ctx, text, w); }
+  function cardBox(y,h,bd){ rpRound(ctx,M,y,CW,h,Math.round(18*s)); ctx.fillStyle='#ffffff'; ctx.fill(); ctx.strokeStyle=bd||C.line; ctx.lineWidth=2; ctx.stroke(); }
+  function drawLabel(txt, x, yTop){ ctx.font='800 '+F.label+'px '+C.ff; ctx.fillStyle=C.accentDeep; ctx.textAlign='left'; ctx.fillText(txt, x, yTop+F.label); }
+  function textCard(lbl, text, empty){
+    var font='500 '+F.val+'px '+C.ff;
+    var ls=wrap(text, font, innerW);
+    var h=P+labelH+8+ls.length*F.lh+P;
+    blocks.push({h:h, draw:function(y){
+      cardBox(y,h,C.line);
+      drawLabel(lbl, M+PX, y+P);
+      var top=y+P+labelH+8;
+      ctx.font=font; ctx.fillStyle=empty?C.muted:C.ink; ctx.textAlign='left';
+      for(var i=0;i<ls.length;i++) ctx.fillText(ls[i], M+PX, top+i*F.lh+Math.round(F.val*0.82));
+    }});
+  }
+
+  /* 사진 (비율 유지, 잘림 없이 contain) */
+  if(m.photo && img && (img.naturalWidth||img.width)){
+    var phMax=Math.max(160, Math.round(470*s));
+    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+    var framePad=Math.max(8, Math.round(14*s));
+    var maxW=CW-framePad*2;
+    var rs=Math.min(maxW/iw, phMax/ih);
+    var dw=Math.round(iw*rs), dh=Math.round(ih*rs);
+    var fh=dh+framePad*2;
+    blocks.push({h:fh, draw:function(y){
+      rpRound(ctx,M,y,CW,fh,Math.round(18*s)); ctx.fillStyle='#f6f8fb'; ctx.fill(); ctx.strokeStyle=C.line; ctx.lineWidth=2; ctx.stroke();
+      var dx=M+(CW-dw)/2, dy=y+framePad;
+      ctx.save(); rpRound(ctx,dx,dy,dw,dh,Math.round(12*s)); ctx.clip(); ctx.drawImage(img,dx,dy,dw,dh); ctx.restore();
+    }});
+  }
+
+  /* 1. 탐구 문제 / 궁금한 질문 */
+  textCard(lab[0], m.question, false);
+  /* 2. 가설 설정 / 내 예상 */
+  var predTxt=(m.pred||'')+(m.predText?((m.pred?' — ':'')+m.predText):'');
+  textCard(lab[1], predTxt||'아직 적지 않았어요', !predTxt);
+
+  /* 3. 변인 통제·실험 기록 / 실험 기록 */
+  (function(){
+    var half=Math.floor((innerW-12)/2);
+    var boxPad=Math.max(8, Math.round(12*s));
+    var tagFont='800 '+F.vtag+'px '+C.ff;
+    var valFont='500 '+F.vval+'px '+C.ff;
+    ctx.font=valFont;
+    var lVar=rpWrap(ctx, m.fairVar, half-boxPad*2);
+    var lSame=rpWrap(ctx, m.fairSame, half-boxPad*2);
+    var boxH=boxPad + Math.round(F.vtag*1.3) + 4 + Math.max(lVar.length, lSame.length)*F.vlh + boxPad;
+    var detFont='500 '+F.det+'px '+C.ff;
+    var chk=[];
+    chk.push('공정하게 비교  '+oneChkText(m.fair));
+    if(m.lid) chk.push('뚜껑  '+m.lid);
+    if(m.cmp.length) chk.push('아침·저녁 비교  '+oneChkText(m.cmp));
+    if(m.prep.length) chk.push('준비물  '+m.prep.map(function(p){ return '✓ '+p; }).join(' · '));
+    var chkLs=[];
+    chk.forEach(function(t){
+      ctx.font=detFont;
+      chkLs.push(rpWrap(ctx, t, innerW));
+    });
+    var lineGap=Math.max(3, Math.round(F.det*0.3));
+    var chkH=0;
+    chkLs.forEach(function(ls,ci){ chkH += ls.length*F.detlh + (ci<chkLs.length-1?lineGap:0); });
+    var gapBox=Math.max(8, Math.round(12*s));
+    var h=P+labelH+8+boxH+gapBox+chkH+P;
+    blocks.push({h:h, draw:function(y){
+      cardBox(y,h,C.line);
+      drawLabel(lab[2], M+PX, y+P);
+      var top=y+P+labelH+8;
+      var boxes=[
+        [M+PX, '바꾸는 것'+(m.mid?' = 조작변인':''), lVar, '#fdf3e2', '#e6c390', '#8a5410'],
+        [M+PX+half+12, '똑같이 맞추는 것'+(m.mid?' = 통제변인':''), lSame, C.accentSoft, C.accentLine, C.accentDeep]
+      ];
+      boxes.forEach(function(bx){
+        rpRound(ctx,bx[0],top,half,boxH,Math.round(12*s));
+        ctx.fillStyle=bx[3]; ctx.fill(); ctx.strokeStyle=bx[4]; ctx.lineWidth=2; ctx.stroke();
+        ctx.font=tagFont; ctx.fillStyle=bx[5]; ctx.textAlign='left';
+        ctx.fillText(bx[1], bx[0]+boxPad, top+boxPad+Math.round(F.vtag*0.88));
+        ctx.font=valFont; ctx.fillStyle=C.ink;
+        for(var i=0;i<bx[2].length;i++) ctx.fillText(bx[2][i], bx[0]+boxPad, top+boxPad+Math.round(F.vtag*1.3)+4+i*F.vlh+Math.round(F.vval*0.82));
+      });
+      var cy=top+boxH+gapBox;
+      ctx.textAlign='left';
+      chkLs.forEach(function(ls,ci){
+        ctx.font=detFont; ctx.fillStyle=C.ink;
+        for(var i=0;i<ls.length;i++) ctx.fillText(ls[i], M+PX, cy+i*F.detlh+Math.round(F.det*0.82));
+        cy += ls.length*F.detlh + (ci<chkLs.length-1?lineGap:0);
+      });
+    }});
+  })();
+
+  /* 4. 탐구 결과 / 관찰 결과 */
+  (function(){
+    if(!m.obs.length){
+      var ls=wrap('아직 기록 전이에요', '500 '+F.val+'px '+C.ff, innerW);
+      var h=P+labelH+8+ls.length*F.lh+P;
+      blocks.push({h:h, draw:function(y){
+        cardBox(y,h,C.line); drawLabel(lab[3], M+PX, y+P);
+        ctx.font='500 '+F.val+'px '+C.ff; ctx.fillStyle=C.muted; ctx.textAlign='left';
+        var top=y+P+labelH+8;
+        for(var i=0;i<ls.length;i++) ctx.fillText(ls[i], M+PX, top+i*F.lh+Math.round(F.val*0.82));
+      }});
+      return;
+    }
+    var gPadX=Math.max(8, Math.round(16*s)), gPadY=Math.max(6, Math.round(12*s));
+    var gInner=innerW-gPadX*2;
+    var itemFont='500 '+F.oitem+'px '+C.ff;
+    var titleFont='800 '+F.otit+'px '+C.ff;
+    var memoFont='500 '+F.omemo+'px '+C.ff;
+    var titleLH=Math.round(F.otit*1.35);
+    var gGap=Math.max(4, Math.round(8*s));
+    var groups=[], gh=0;
+    m.obs.forEach(function(g){
+      var gg={title:g.title, items:[], memo:null};
+      g.items.forEach(function(it){
+        ctx.font=itemFont;
+        var ls=rpWrap(ctx, it.name+' — '+it.val, gInner);
+        var ml=null;
+        if(it.memo){ ctx.font=memoFont; ml=rpWrap(ctx, '메모: '+it.memo, gInner); }
+        gg.items.push({ls:ls, ml:ml});
+      });
+      if(g.memo){ ctx.font=memoFont; gg.memo=rpWrap(ctx, '메모: '+g.memo, gInner); }
+      var ih=gPadY+titleLH+4;
+      gg.items.forEach(function(it){ ih+=it.ls.length*F.olh + (it.ml?it.ml.length*F.omlh:0) + 2; });
+      if(gg.memo) ih+=gg.memo.length*F.omlh+2;
+      ih+=gPadY;
+      gg.h=ih;
+      groups.push(gg);
+      gh+=ih+gGap;
+    });
+    gh-=gGap;
+    var h=P+labelH+8+gh+P;
+    blocks.push({h:h, draw:function(y){
+      cardBox(y,h,C.line); drawLabel(lab[3], M+PX, y+P);
+      var gy=y+P+labelH+8;
+      groups.forEach(function(gg){
+        rpRound(ctx,M+PX,gy,innerW,gg.h,Math.round(12*s));
+        ctx.fillStyle='#f7f9fc'; ctx.fill(); ctx.strokeStyle=C.line; ctx.lineWidth=2; ctx.stroke();
+        var iy=gy+gPadY;
+        ctx.font=titleFont; ctx.fillStyle=C.accentDeep; ctx.textAlign='left';
+        ctx.fillText(gg.title, M+PX+gPadX, iy+Math.round(F.otit*0.95));
+        iy+=titleLH+4;
+        gg.items.forEach(function(it){
+          ctx.font=itemFont; ctx.fillStyle=C.ink;
+          for(var i=0;i<it.ls.length;i++) ctx.fillText(it.ls[i], M+PX+gPadX, iy+i*F.olh+Math.round(F.oitem*0.82));
+          iy+=it.ls.length*F.olh;
+          if(it.ml){
+            ctx.font=memoFont; ctx.fillStyle=C.muted;
+            for(var j=0;j<it.ml.length;j++) ctx.fillText(it.ml[j], M+PX+gPadX, iy+j*F.omlh+Math.round(F.omemo*0.82));
+            iy+=it.ml.length*F.omlh;
+          }
+          iy+=2;
+        });
+        if(gg.memo){
+          ctx.font=memoFont; ctx.fillStyle=C.muted;
+          for(var k2=0;k2<gg.memo.length;k2++) ctx.fillText(gg.memo[k2], M+PX+gPadX, iy+k2*F.omlh+Math.round(F.omemo*0.82));
+          iy+=gg.memo.length*F.omlh;
+        }
+        gy+=gg.h+gGap;
+      });
+    }});
+  })();
+
+  /* 5. 결론 및 고찰 / 왜 그럴까 */
+  textCard(lab[4], m.why||'아직 적지 않았어요', !m.why);
+  return blocks;
+}
+function drawOneReportCanvas(m, img){
+  var W=1240, H=1754;
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var ctx=cv.getContext('2d');
+  var rep=document.getElementById('reportOne');
+  var cs=getComputedStyle(rep);
+  function V(n,fb){ var v=(cs.getPropertyValue(n)||'').trim(); return v||fb; }
+  var C={
+    ink:V('--rp-ink','#1b2534'), muted:V('--rp-muted','#5a6678'), line:V('--rp-line','#d4dbe7'),
+    accent:V('--rp-accent','#1f6f68'), accentDeep:V('--rp-accent-deep','#155550'), accentSoft:V('--rp-accent-soft','#e2f0ed'), accentLine:V('--rp-accent-line','#a9ccc6'),
+    doneBg:V('--rp-done-bg','#fdf0dc'), doneLine:V('--rp-done-line','#ecc48f'), doneInk:V('--rp-done-ink','#96530f'),
+    mom:V('--rp-mom','#c8553d'), momBg:V('--rp-mom-bg','#fbe8e2'), momLine:V('--rp-mom-line','#e6b3a7'),
+    ff:"'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"
+  };
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  var M=64, CW=W-2*M;
+  var lab=m.mid?ONE_LABELS.mid:ONE_LABELS.basic;
+
+  /* 머리말 */
+  ctx.fillStyle=C.ink; ctx.font='900 50px '+C.ff;
+  ctx.fillText(REPORT_TITLE, M, 98);
+  ctx.font='600 23px '+C.ff; ctx.fillStyle=C.muted;
+  var subLines=rpWrap(ctx, oneSubtitle(m), CW);
+  if(subLines.length>2){ subLines=subLines.slice(0,2); subLines[1]=rpEllipsisForce(ctx, subLines[1], CW); }
+  var sy=136;
+  subLines.forEach(function(l){ ctx.fillText(l, M, sy); sy+=30; });
+  var headBottom=sy-30+16;
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,headBottom); ctx.lineTo(W-M,headBottom); ctx.stroke();
+
+  var bodyTop=headBottom+22;
+  var footTop=1540;
+  var creditDiv=1672, creditY=1716;
+  var bodyBottom=footTop-14;
+  var avail=bodyBottom-bodyTop;
+  var gap=16;
+
+  /* 내용 높이에 맞춰 글자 크기 자동 조절 */
+  var scales=[1,0.93,0.86,0.79,0.72,0.66,0.6,0.55,0.5];
+  var blocks=null, chosen=0.5;
+  for(var si=0; si<scales.length; si++){
+    chosen=scales[si];
+    blocks=oneCanvasBlocks(ctx, m, lab, C, chosen, img, M, CW);
+    var total=0;
+    for(var bi=0; bi<blocks.length; bi++) total+=blocks[bi].h;
+    total += gap*(blocks.length-1);
+    if(total<=avail) break;
+  }
+  var y=bodyTop;
+  for(var k=0;k<blocks.length;k++){
+    var b=blocks[k];
+    if(y+b.h>bodyBottom+2) break;
+    b.draw(y);
+    y+=b.h+gap;
+  }
+
+  /* 도장·엄마 확인 배지 */
+  rpOneSeal(ctx, m, C, M+56, footTop+56, 56);
+  ctx.font='800 22px '+C.ff;
+  var momTxt=m.mom ? ('엄마 확인 · '+m.date) : '엄마 확인 전';
+  var tw=ctx.measureText(momTxt).width;
+  var bx=M+132, by=footTop+24;
+  rpRound(ctx,bx,by,tw+36,40,20);
+  ctx.fillStyle=m.mom?C.momBg:'#f4f7fb'; ctx.fill();
+  ctx.strokeStyle=m.mom?C.momLine:C.line; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle=m.mom?C.mom:C.muted; ctx.textAlign='left';
+  ctx.fillText(momTxt, bx+18, by+28);
+  ctx.font='600 20px '+C.ff; ctx.fillStyle=C.muted;
+  ctx.fillText('30초 다시 보기 체크 '+m.review+'/3', bx, by+74);
+
+  /* 출처 */
+  ctx.strokeStyle=C.line; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(M,creditDiv); ctx.lineTo(W-M,creditDiv); ctx.stroke();
+  ctx.fillStyle=C.muted; ctx.font='600 22px '+C.ff; ctx.textAlign='center';
+  ctx.fillText('출처 @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지', W/2, creditY);
+  ctx.textAlign='left';
+  return cv;
+}
+function saveOneReportPng(id){
+  var m=renderOneReport(id);
+  if(!m) return;
+  function run(img){
+    var cv=drawOneReportCanvas(m, img);
+    var url='';
+    try{ url=cv.toDataURL('image/png'); }catch(e){ url=''; }
+    if(!url) return;
+    var fname=REPORT_OWNER+'-'+m.name.replace(/\s+/g,'-')+'-실험보고서-'+todayStr()+'.png';
+    try{
+      var a=document.createElement('a');
+      a.href=url; a.download=fname; a.rel='noopener';
+      a.style.display='none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 2000);
+    }catch(e){}
+    var pimg=document.getElementById('reportPngImg');
+    if(pimg){ pimg.alt=m.name+' 실험 보고서 이미지'; pimg.src=url; }
+    var box=document.getElementById('reportPngBox');
+    if(box){ box.hidden=false; try{ box.scrollIntoView({block:'nearest'}); }catch(e){} }
+  }
+  if(m.photo){
+    var im=new Image();
+    im.onload=function(){ run(im); };
+    im.onerror=function(){ run(null); };
+    im.src=m.photo;
+  } else {
+    run(null);
+  }
+}
+
 /* ===================== 초기화 모달 ===================== */
 var lastFocusBeforeReset=null;
 function openReset(){
@@ -1897,10 +2531,11 @@ document.addEventListener('click', function(ev){
   if(t.closest('#resetCancel')){ closeReset(); return; }
   if(t.closest('#resetConfirm')){ confirmReset(); return; }
   if(t.id==='resetModal'){ closeReset(); return; }
+  if((el=t.closest('[data-one-report]'))){ openOneReport(el.getAttribute('data-one-report')); return; }
   if(t.closest('#reportBtn')){ openReport(); return; }
   if(t.closest('#reportCloseBtn')){ closeReport(); return; }
   if(t.closest('#reportPrintBtn')){ printReport(); return; }
-  if(t.closest('#reportPngBtn')){ saveReportPng(); return; }
+  if(t.closest('#reportPngBtn')){ if(reportMode==='one' && reportOneId) saveOneReportPng(reportOneId); else saveReportPng(); return; }
   if(t.id==='reportModal'){ closeReport(); return; }
 });
 document.addEventListener('change', function(ev){
