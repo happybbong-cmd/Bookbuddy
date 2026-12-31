@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#1E2B3D" />
+<title>세계사 스터디 · 1일1독해 44일 노트</title>
+<style>
+/*
+  이 페이지가 될 수 있는 것 셋 (재료도 색도 다르게):
+  1) 코랄빛 항로를 그은 낡은 세계 지도 — 종이 대신 천, 남색 대신 바다빛.
+  2) 테라코타 점토판에 쐐기문자로 새긴 연표 — 흙빛 벽돌, 박물관 조명.
+  3) 네이비 천으로 등제본한 크림색 44일 독서 노트 — 책갈피 리본이 날마다 내려가고, 완료는 종이에 찍는 도장.
+  고른 것: 3번. 아이와 엄마가 44일 동안 매일 펼쳐 보는 학습 노트라서 책이어야 한다.
+  바탕은 산화한 크림색 종이(#F2E9D5), 잉크는 짙은 남색(#1E2B3D), 포인트는 테라코타(#B4512F).
+  덮개(마스트헤드·잠금 화면)는 남색 천 표지에 금빛 실선, 안쪽은 크림색 종이에 잉크 인쇄.
+*/
+
+:root {
+  color-scheme: light dark;
+  --pad: 16px;
+  --paper: #F2E9D5;
+  --paper-2: #FAF5E7;
+  --paper-3: #E9DDC3;
+  --ink: #1E2B3D;
+  --ink-2: #3D4C61;
+  --muted: #665F4F;
+  --terra: #B4512F;
+  --terra-deep: #8E3B1D;
+  --terra-soft: #F6DFD1;
+  --gold: #A87C33;
+  --line: #DBCCAF;
+  --line-strong: #C4B391;
+  --shadow: 0 1px 0 rgba(70,50,20,.05), 0 10px 26px rgba(70,50,20,.08);
+  --serif: "Hahmlet", "Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141B26;
+    --paper-2: #1C2534;
+    --paper-3: #243043;
+    --ink: #EFE6D2;
+    --ink-2: #CBC2AE;
+    --muted: #A39A88;
+    --terra: #E2805A;
+    --terra-deep: #F0A484;
+    --terra-soft: #3A2A24;
+    --gold: #D2A960;
+    --line: #303D50;
+    --line-strong: #42526A;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(120, 90, 40, .07) 0.7px, transparent 0.8px);
+  background-size: 12px 12px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+@media (prefers-color-scheme: dark) {
+  body { background-image: radial-gradient(rgba(255, 240, 200, .05) 0.7px, transparent 0.8px); }
+}
+button { font-family: inherit; color: inherit; }
+a { color: inherit; }
+
+.wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 14px var(--pad) calc(88px + env(safe-area-inset-bottom));
+}
+.hidden { display: none !important; }
+
+/* ---------- 덮개 (남색 천 표지) ---------- */
+.cover {
+  position: relative;
+  margin: 4px 0 4px;
+  padding: 18px 20px 18px calc(20px + 14px);
+  border-radius: 6px 16px 16px 6px;
+  color: #F7F0E0;
+  background: linear-gradient(90deg, #131C29 0, #131C29 12px, #243650 12px, #1E2B3D 100%);
+  box-shadow: 0 16px 34px rgba(25, 36, 52, .3), inset 0 0 0 1px rgba(232, 200, 140, .2);
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 8px 20px;
+  border: 1px solid rgba(226, 190, 128, .4);
+  border-radius: 3px 10px 10px 3px;
+  pointer-events: none;
+}
+.cover-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.imprint { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #D9C9A8; }
+.relock {
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1px solid rgba(232, 200, 140, .35); border-radius: 999px;
+  background: rgba(255, 255, 255, .06); color: #F7F0E0;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.cover h1 {
+  margin: 12px 0 2px;
+  font-family: var(--serif);
+  font-size: 29px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em;
+}
+.cover h1 em { font-style: normal; color: #F0A273; }
+.cover-sub { margin: 0; font-size: 12.5px; color: #D9C9A8; letter-spacing: .01em; }
+
+.prog-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.prog-bar {
+  flex: 1; height: 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); overflow: hidden;
+}
+.prog-fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #D9694A, #F0A273);
+  transition: width .35s ease;
+}
+.prog-txt { font-size: 13px; font-weight: 700; white-space: nowrap; color: #F7F0E0; }
+
+/* ---------- 주차 필터 ---------- */
+.filters {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; gap: 8px; overflow-x: auto;
+  margin: 0 calc(-1 * var(--pad)) 14px;
+  padding: 10px var(--pad);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 15px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-2);
+  font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.chip:active { opacity: .8; }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+
+/* ---------- 주차 카드 (장 여는 면) ---------- */
+.week {
+  margin: 0 0 18px;
+  padding: 16px 14px 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.week-head { padding: 0 2px 12px; border-bottom: 1px solid var(--line); }
+.week-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px; line-height: 1.4; font-weight: 700; letter-spacing: -.01em;
+  word-break: keep-all;
+}
+.week-title .wn { color: var(--terra); }
+.week-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  margin-top: 4px; font-size: 12.5px; color: var(--muted);
+}
+.week-meta .sep { opacity: .6; }
+.week-count { font-weight: 700; color: var(--ink-2); }
+
+.syll-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; margin-top: 6px; padding: 0 8px 0 0;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font-size: 13px; font-weight: 700; color: var(--ink-2);
+}
+.syll-btn .sl-txt { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.syll-btn .sl-range { font-weight: 600; font-size: 12.5px; color: var(--muted); }
+.syll-btn .chev { display: inline-block; font-size: 10px; color: var(--terra); transition: transform .2s ease; }
+.syll-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.syll-note {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 40px; margin: 6px 0 0; font-size: 12.5px; color: var(--muted);
+}
+.syll-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+
+.syll {
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+}
+.syll ol {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px;
+}
+.syll li { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+.syll .cn {
+  flex: 0 0 auto; min-width: 42px;
+  font-family: var(--serif); font-weight: 700; font-size: 12.5px; color: var(--terra);
+  white-space: nowrap;
+}
+
+/* ---------- 날짜 행 ---------- */
+.days { list-style: none; margin: 0; padding: 0; }
+.day {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px;
+  padding: 11px 2px 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+}
+.day:last-child { border-bottom: 0; }
+.day:active { background: rgba(180, 81, 47, .055); border-radius: 6px; }
+.tick {
+  width: 30px; height: 30px; margin-top: 7px; padding: 0;
+  display: grid; place-items: center;
+  border: 1.8px solid var(--line-strong); border-radius: 50%;
+  background: var(--paper-2); color: transparent;
+  cursor: pointer; transition: background .18s, border-color .18s, transform .18s;
+}
+.tick svg { width: 16px; height: 16px; display: block; }
+.day.done .tick { background: var(--terra); border-color: var(--terra); color: #FFF4E6; transform: rotate(-8deg); }
+.day.just .tick { animation: stamp .32s ease; }
+@keyframes stamp {
+  0% { transform: scale(1.7) rotate(-16deg); opacity: .35; }
+  60% { transform: scale(.9) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+.day-body { min-width: 0; }
+.day-top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.date { font-family: var(--serif); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.date small { margin-left: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.day.done .date { color: var(--terra-deep); }
+.badge {
+  display: inline-block; padding: 3px 8px; border-radius: 6px;
+  background: var(--terra-soft); color: var(--terra-deep);
+  font-size: 12px; font-weight: 700; line-height: 1.35; word-break: keep-all;
+}
+.go {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 0 13px;
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  color: var(--ink); font-size: 12.5px; font-weight: 800;
+  text-decoration: none; white-space: nowrap;
+}
+.go .ico { font-size: 10px; line-height: 1; }
+.go:active { background: var(--ink); color: var(--paper-2); }
+.go[data-kind="자료"] { border-color: var(--gold); color: var(--terra-deep); }
+.go[data-kind="자료"]:active { background: var(--gold); color: #FFF9EE; }
+
+.topic {
+  margin-top: 1px;
+  font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.45;
+  word-break: keep-all;
+}
+.sub { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.day.done .topic { color: var(--ink-2); }
+.day.done .sub { color: var(--muted); }
+
+/* ---------- 빈 상태·추후 안내 ---------- */
+.empty {
+  margin: 8px 0 18px; padding: 30px 16px; text-align: center;
+  background: var(--paper-2); border: 1px dashed var(--line-strong); border-radius: 12px;
+}
+.empty .e-t { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+.empty .e-s { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+.future {
+  margin: 2px 0 18px; padding: 14px 10px; text-align: center;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 14px; color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ---------- 참고 도서 ---------- */
+.books {
+  margin: 2px 0 18px; padding: 16px 14px 8px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.books-title {
+  margin: 0 0 6px; padding: 0 2px 10px; border-bottom: 1px solid var(--line);
+  font-family: var(--serif); font-size: 20px; font-weight: 700;
+}
+.books-title span { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.book-list { list-style: none; margin: 0; padding: 0; }
+.book { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+.book:last-child { border-bottom: 0; }
+.btag {
+  align-self: start; margin-top: 3px; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--terra); color: var(--terra-deep);
+  font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+}
+.btitle { font-family: var(--serif); font-size: 16px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.bnote { font-size: 13px; color: var(--ink-2); margin-top: 1px; word-break: keep-all; }
+.blink {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; margin-top: -2px;
+  font-size: 12.5px; font-weight: 800; color: var(--terra-deep);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* ---------- 하단 ---------- */
+.foot { margin-top: 26px; text-align: center; }
+.reset {
+  min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.reset:active { background: var(--paper-3); }
+.credit {
+  margin: 18px auto 0; text-align: center;
+  font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.6;
+  word-break: keep-all;
+}
+.credit-label {
+  display: inline-block; margin-right: 5px; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2);
+  font-size: 11px; font-weight: 800; letter-spacing: .02em; vertical-align: 1px;
+}
+
+/* ---------- 초기화 확인 모달 ---------- */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(18, 24, 34, .58);
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 360px;
+  padding: 22px 20px 18px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, .3);
+  text-align: center;
+}
+.modal h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 700; word-break: keep-all; }
+.modal p { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modal-actions button {
+  min-height: 48px; border-radius: 12px; border: 0;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.m-cancel { background: var(--paper-3); color: var(--ink-2); }
+.m-ok { background: var(--terra); color: #FFF4E6; }
+
+/* ---------- 잠금 화면 (닫힌 덮개) ---------- */
+.lock-screen {
+  position: relative;
+  max-width: 430px; margin: 26px auto 0;
+  padding: 34px 24px 28px calc(24px + 14px);
+  border-radius: 6px 16px 16px 6px;
+  color: #F7F0E0; text-align: center;
+  background: linear-gradient(90deg, #131C29 0, #131C29 12px, #243650 12px, #1E2B3D 100%);
+  box-shadow: 0 18px 40px rgba(25, 36, 52, .34), inset 0 0 0 1px rgba(232, 200, 140, .2);
+}
+.lock-screen::after {
+  content: ""; position: absolute; inset: 8px 8px 8px 20px;
+  border: 1px solid rgba(226, 190, 128, .4); border-radius: 3px 10px 10px 3px;
+  pointer-events: none;
+}
+.lock-emblem {
+  width: 58px; height: 58px; margin: 0 auto 14px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(226, 190, 128, .45); border-radius: 50%;
+  background: rgba(255, 255, 255, .05); color: #F0C999;
+}
+.lock-emblem svg { width: 26px; height: 26px; }
+.lock-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  border: 1px solid rgba(226, 190, 128, .4);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: #E4D2AE;
+}
+.lock-screen h2 {
+  margin: 12px 0 6px;
+  font-family: var(--serif); font-size: 22px; line-height: 1.35; font-weight: 700;
+  word-break: keep-all;
+}
+.lock-desc { margin: 0; font-size: 13px; color: #D9C9A8; word-break: keep-all; }
+.lock-in {
+  width: 100%; margin: 18px 0 10px; padding: 13px 14px;
+  border: 1.5px solid rgba(240, 220, 180, .4); border-radius: 12px;
+  background: #FBF6E9; color: #1E2B3D;
+  font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; letter-spacing: .05em;
+}
+.lock-in:focus { outline: none; border-color: #F0A273; }
+.lock-err { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: #FFB7A3; }
+.lock-btn {
+  width: 100%; min-height: 50px; border: 0; border-radius: 12px;
+  background: #C05A36; color: #FFF4E6;
+  font-size: 15.5px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+.lock-btn:active { background: #A64A29; }
+.lock-credit { color: var(--muted); }
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 620px) {
+  .syll ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  :root { --pad: 24px; }
+  .wrap { padding-top: 22px; }
+  .cover { padding: 24px 28px 22px calc(28px + 14px); }
+  .cover h1 { font-size: 36px; }
+  .cover-sub { font-size: 13.5px; }
+  .week { padding: 20px 20px 6px; }
+  .week-title, .books-title { font-size: 22px; }
+  .books { padding: 20px 20px 10px; }
+  .filters { padding-top: 12px; padding-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 잠금 화면 -->
+<div id="lockScreen" class="wrap hidden">
+  <div class="lock-screen">
+    <div class="lock-emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10.5" width="14" height="10" rx="2.2"></rect>
+        <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path>
+        <circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+    <span class="lock-badge">책먹는아이들 · 세계사 스터디 전용</span>
+    <h2>1일1독해 세계사<br />44일 학습 노트</h2>
+    <p class="lock-desc">안내받으신 입장 비밀번호를 입력하면 학습이 시작돼요.</p>
+    <input id="pwInput" class="lock-in" type="password" placeholder="비밀번호 입력" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="입장 비밀번호" />
+    <div id="pwErr" class="lock-err hidden" role="alert">비밀번호가 맞지 않아요. 다시 확인해 주세요.</div>
+    <button id="pwBtn" type="button" class="lock-btn">입장하기</button>
+  </div>
+  <p class="credit lock-credit"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
+</div>
+
+<!-- 학습 노트 본문 -->
+<div id="appWrap" class="wrap hidden">
+  <header class="cover">
+    <div class="cover-top">
+      <span class="imprint">책먹는아이들 · 세계사 스터디</span>
+      <button id="relockBtn" type="button" class="relock">잠금</button>
+    </div>
+    <h1>1일1독해 <em>세계사</em></h1>
+    <p class="cover-sub">2026. 11. 2 ~ 12. 31 · 9주 · 44일 학습 노트</p>
+    <div class="prog-row">
+      <div class="prog-bar" id="progBar" role="progressbar" aria-label="44일 중 완료한 날" aria-valuemin="0" aria-valuemax="44" aria-valuenow="0"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-txt" id="progTxt">0 / 44일 · 0%</div>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="주차별 보기">
+    <button class="chip active" type="button" data-filter="all">전체</button>
+    <button class="chip" type="button" data-filter="w1">1주차</button>
+    <button class="chip" type="button" data-filter="w2">2주차</button>
+    <button class="chip" type="button" data-filter="w3">3주차</button>
+    <button class="chip" type="button" data-filter="w4">4주차</button>
+    <button class="chip" type="button" data-filter="w5">5주차</button>
+    <button class="chip" type="button" data-filter="w6">6주차</button>
+    <button class="chip" type="button" data-filter="w7">7주차</button>
+    <button class="chip" type="button" data-filter="w8">8주차</button>
+    <button class="chip" type="button" data-filter="w9">9주차</button>
+    <button class="chip" type="button" data-filter="todo">미완료</button>
+    <button class="chip" type="button" data-filter="books">참고 도서</button>
+  </nav>
+
+  <main>
+    <div id="weeks"></div>
+
+    <div class="future" id="futureNote">10~13주차는 추후 업데이트 예정입니다.</div>
+
+    <section class="books" id="booksSection" aria-labelledby="booksTitle">
+      <h2 class="books-title" id="booksTitle">참고 도서<span>5권</span></h2>
+      <ul class="book-list" id="bookList"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button id="resetBtn" type="button" class="reset">체크 기록 초기화</button>
+    <p class="credit"><span class="credit-label">출처</span> @sjpak0804 책먹는아이들 · 무단 복제·재배포 금지</p>
+  </footer>
+</div>
+
+<!-- 초기화 확인 모달 -->
+<div id="resetModal" class="modal-bg" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <h3 id="resetTitle">체크 기록을 초기화할까요?</h3>
+    <p>이 기기에 저장된 44일 완료 체크만 지워요.<br />입장 비밀번호는 그대로 유지돼요.</p>
+    <div class="modal-actions">
+      <button id="resetCancel" type="button" class="m-cancel">취소</button>
+      <button id="resetConfirm" type="button" class="m-ok">기록 초기화</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DATA = {"total": 44, "weeks": [{"n": 1, "range": "11월 2일 ~ 11월 6일", "title": "4대 문명과 고대 인도", "days": [{"id": "1102", "date": "11/2", "wd": "월", "title": "메소포타미아 문명", "sub": "지구상에서 문명이 처음 발생한 곳", "note": "", "kind": "영상", "url": "https://youtu.be/W9Yamk_39cU?si=0MQBAiZ-jHIUSDl3"}, {"id": "1103", "date": "11/3", "wd": "화", "title": "이집트 문명", "sub": "개방적인 메소포타미아와 폐쇄적인 이집트 비교", "note": "", "kind": "영상", "url": "https://youtu.be/p9s5JPrBYd8?si=Hjea0gv6v5YliX4j"}, {"id": "1104", "date": "11/4", "wd": "수", "title": "인도 문명과 중국 문명", "sub": "4대 문명 정리", "note": "강 이름, 문자, 대표 유물", "kind": "영상", "url": "https://youtu.be/Sj8Kb2MX5kE?si=tPnL3CqamKrZBUv5&t=117"}, {"id": "1105", "date": "11/5", "wd": "목", "title": "함무라비 법전", "sub": "‘눈에는 눈, 이에는 이’와 보복주의", "note": "", "kind": "영상", "url": "https://youtu.be/oKRO1guZWm8?si=m1nQUdUYgGeHKTKP"}, {"id": "1106", "date": "11/6", "wd": "금", "title": "인도의 카스트 제도", "sub": "태어난 신분에 따라 달라지는 삶", "note": "", "kind": "영상", "url": "https://youtu.be/6TZkMUkiBpU?si=YWowB8eADSfQ3hMq"}], "syll": {"label": "1권 1강~10강", "items": [["01강", "아프리카에 등장한 인류의 조상"], ["02강", "인류 최초의 문명, 메소포타미아 문명"], ["03강", "나일강가에 꽃핀 이집트 문명"], ["04강", "이집트 왕의 무덤, 피라미드"], ["05강", "인더스강 유역에서 일어난 인도 문명"], ["06강", "황하강에서 시작된 중국 문명"], ["07강", "아메리카 대륙의 고대 문명"], ["08강", "눈에는 눈, 이에는 이! 함무라비 법전"], ["09강", "알파벳의 기원이 된 페니키아 문자"], ["10강", "인도의 엄격한 신분 제도, 카스트제"]]}}, {"n": 2, "range": "11월 9일 ~ 11월 13일", "title": "그리스·알렉산드로스·중국 춘추전국과 진", "days": [{"id": "1109", "date": "11/9", "wd": "월", "title": "그리스의 도시국가 폴리스", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/WfYjfunHROI?si=LMsNkvKhOL3JTtba"}, {"id": "1110", "date": "11/10", "wd": "화", "title": "스파르타", "sub": "군사력이 강했던 폴리스", "note": "", "kind": "영상", "url": "https://youtu.be/u6EUBh4LtpE?si=F8TQp63wHj_Sf1pC"}, {"id": "1111", "date": "11/11", "wd": "수", "title": "알렉산드로스 대왕", "sub": "대제국 건설", "note": "", "kind": "영상", "url": "https://youtu.be/XF9Biyga_9U?si=yaLP1iH8kvXrTdlK"}, {"id": "1112", "date": "11/12", "wd": "목", "title": "춘추전국시대", "sub": "역사송으로 만나기, 제자백가 등장", "note": "", "kind": "영상", "url": "https://youtu.be/ctmycaqHhX0?si=RCwMhVfSzr3cxE9y"}, {"id": "1113", "date": "11/13", "wd": "금", "title": "진나라", "sub": "중국 최초 통일, 진시황의 도량형·문자·도로 통일", "note": "14분부터 진나라", "kind": "영상", "url": "https://youtu.be/coFeJS0YqFY?si=RyMwnDqDtHbErj2E"}], "syll": {"label": "1권 11강~20강", "items": [["11강", "서아시아를 통일한 페르시아 제국"], ["12강", "하나라고 생각한 그리스의 도시 국가들"], ["13강", "가장 강한 군대를 가진 폴리스, 스파르타"], ["14강", "그리스의 철학을 이끈 철학자들"], ["15강", "세계 제국을 꿈꾼 알렉산드로스"], ["16강", "그리스 문화와 동방 문화의 만남, 헬레니즘 문화"], ["17강", "인도에서 탄생한 불교"], ["18강", "어지러운 세상에 등장한 사상가, 공자와 노자"], ["19강", "최초로 중국을 통일한 시황제"], ["20강", "중국 문화의 뿌리가 된 한나라"]]}}, {"n": 3, "range": "11월 16일 ~ 11월 20일", "title": "로마·힌두교·마야", "days": [{"id": "1116", "date": "11/16", "wd": "월", "title": "고대 로마 공화정", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/AcK655d2V5A?si=fQmliw3xWuCsj9Bn"}, {"id": "1117", "date": "11/17", "wd": "화", "title": "카이사르와 《갈리아 원정기》", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/ZZH7Dzo5ajY?si=4Ie5wi7P60x__qP7"}, {"id": "1118", "date": "11/18", "wd": "수", "title": "로마", "sub": "옥타비아누스와 아우구스투스, 한니발과 로마", "note": "1권 25강·2권 1강", "kind": "영상", "url": "https://youtu.be/rBmcTvBfAl0?si=mSJHEtD-Qhzsd7tM"}, {"id": "1119", "date": "11/19", "wd": "목", "title": "힌두교", "sub": "굽타왕조와 함께 꽃피운 힌두교 문화", "note": "", "kind": "영상", "url": "https://youtu.be/bOdOfr0HSlM?si=ZdkOn8JvrfkzM9LZ"}, {"id": "1120", "date": "11/20", "wd": "금", "title": "마야 문명과 중남미 문명", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/ep3ChquUhQI?si=ehyRL6G3ijOzfJ-u"}], "syll": {"label": "1권 21강~25강 · 2권 1강~5강", "items": [["21강", "동서를 잇는 무역로, 비단길"], ["22강", "로마 제국의 탄생과 발전"], ["23강", "원로원 귀족들에게 막힌 카이사르의 꿈"], ["24강", "크리스트교의 탄생과 박해"], ["25강", "로마 제국의 최대 전성기, 로마의 평화!"], ["2권 01강", "게르만족의 대대적인 이동"], ["2권 02강", "동서로 갈라진 로마 제국"], ["2권 03강", "힌두교가 생겨난 인도의 굽타 왕조"], ["2권 04강", "아메리카의 거대한 고대 도시, 테오티우아칸"], ["2권 05강", "열대 우림 속에서 피어난 마야 문명"]]}}, {"n": 4, "range": "11월 23일 ~ 11월 27일", "title": "수·당, 이슬람, 카롤루스, 비잔티움, 봉건제", "days": [{"id": "1123", "date": "11/23", "wd": "월", "title": "중국의 수나라와 당나라", "sub": "공통점과 차이점", "note": "", "kind": "영상", "url": "https://youtu.be/ZEg26VgIy1w?si=L_gG2qe2b90rIsIY"}, {"id": "1124", "date": "11/24", "wd": "화", "title": "이슬람교", "sub": "세계 3대 종교, 약 20억 명이 믿는 종교", "note": "", "kind": "영상", "url": "https://youtu.be/N3K79Q7cU80?si=qBzVJ7tqKQp3u_ch&t=84"}, {"id": "1125", "date": "11/25", "wd": "수", "title": "카롤루스 대제", "sub": "서로마 멸망 뒤 게르만족 출신으로 ‘서로마 황제’ 칭호", "note": "", "kind": "영상", "url": "https://youtu.be/mqkOco5zr1Y?si=tPMZtKwW_C963tkm"}, {"id": "1126", "date": "11/26", "wd": "목", "title": "동로마 제국(비잔티움 제국)과 콘스탄티노폴리스", "sub": "", "note": "12분 41초까지 시청", "kind": "영상", "url": "https://youtu.be/_xS8kL3MSKo?t=0&si=PDJMXTS8MUjB0f5Q"}, {"id": "1127", "date": "11/27", "wd": "금", "title": "중세 서유럽의 봉건제", "sub": "각 계층의 관계", "note": "", "kind": "영상", "url": "https://youtu.be/Gzwgc4xD7lw?si=vwwn_s2biQVWGnwM"}], "syll": {"label": "2권 06강~15강", "items": [["06강", "중국을 다시 통일한 수나라와 당나라"], ["07강", "중국의 유일한 여황제, 측천무후"], ["08강", "이슬람교를 만든 무함마드"], ["09강", "영토를 넓혀 가는 이슬람 제국"], ["10강", "일본의 고대 국가들"], ["11강", "프랑크 왕국과 카롤루스 대제"], ["12강", "로마 제국의 전통을 이은 비잔티움 제국"], ["13강", "온 유럽을 공포에 떨게 한 노르만족"], ["14강", "중세 서유럽의 봉건 제도"], ["15강", "앙코르 와트를 지은 앙코르 왕조"]]}}, {"n": 5, "range": "11월 30일 ~ 12월 4일", "title": "송나라, 카노사의 굴욕, 십자군, 몽골, 백년전쟁", "days": [{"id": "1130", "date": "11/30", "wd": "월", "title": "송나라", "sub": "무신 반란을 막기 위해 문신 우대", "note": "", "kind": "영상", "url": "https://youtu.be/MDWI0XtXpVI?si=wVCBWAQ7YbXq75Px"}, {"id": "1201", "date": "12/1", "wd": "화", "title": "카노사의 굴욕", "sub": "황제 하인리히 4세가 교황 앞에서 3일 동안 용서를 빎", "note": "", "kind": "영상", "url": "https://youtu.be/T-clXQF1MJU?si=T4ZoDDmljh1Zv1OY"}, {"id": "1202", "date": "12/2", "wd": "수", "title": "십자군 전쟁", "sub": "예루살렘을 되찾기 위한 크리스트교 유럽과 이슬람 세력의 전쟁", "note": "", "kind": "영상", "url": "https://youtu.be/1IG6GtFLQ_Q?si=xElkcpoWt3MYtUoL"}, {"id": "1203", "date": "12/3", "wd": "목", "title": "몽골 제국과 칭기즈 칸", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/WBGXIEU70C0?si=d3bN_wuJE33nEYNK"}, {"id": "1204", "date": "12/4", "wd": "금", "title": "백년 전쟁", "sub": "프랑스와 영국, 왕위 계승·영토 다툼, 잔다르크", "note": "", "kind": "영상", "url": "https://youtu.be/NiIMOokuBcU?si=Vqki977LhUW8Zuj7"}], "syll": {"label": "2권 16강~25강", "items": [["16강", "학문을 중시한 송나라"], ["17강", "이슬람 세계의 새 주인공, 셀주크 튀르크"], ["18강", "교황과 황제의 권력 다툼"], ["19강", "예루살렘을 되찾기 위한 싸움, 십자군 전쟁"], ["20강", "무사들이 지배한 일본"], ["21강", "아시아와 유럽을 정복한 몽골 제국"], ["22강", "몽골 사람이 중국에 세운 원나라"], ["23강", "서양에 원나라를 소개한 《동방견문록》"], ["24강", "영국과 프랑스의 기나긴 싸움, 백년 전쟁"], ["25강", "유럽을 휩쓸어 버린 흑사병"]]}}, {"n": 6, "range": "12월 7일 ~ 12월 11일", "title": "르네상스, 지동설, 대항해, 아즈테카·잉카", "days": [{"id": "1207", "date": "12/7", "wd": "월", "title": "르네상스", "sub": "신 중심에서 인간 중심으로, 다 빈치·미켈란젤로", "note": "", "kind": "영상", "url": "https://youtu.be/51HXYH67Mm0?si=aiGbvld7kk9HbDRf"}, {"id": "1208", "date": "12/8", "wd": "화", "title": "르네상스의 영향으로 발달한 과학", "sub": "지동설을 주장한 과학자들", "note": "", "kind": "영상", "url": "https://youtu.be/InERaJIjyhw?si=thbVs2eke0UamH_m"}, {"id": "1209", "date": "12/9", "wd": "수", "title": "대항해 시대의 시작", "sub": "콜럼버스", "note": "", "kind": "영상", "url": "https://youtu.be/hIM-iCDCx3M?si=xyx3Xv76kzZD03LD&t=854"}, {"id": "1210", "date": "12/10", "wd": "목", "title": "아즈테카 문명", "sub": "피라미드와 제사", "note": "", "kind": "영상", "url": "https://youtu.be/RZTwtSS3FaA?si=ywT6ozfWZouQP6Ek"}, {"id": "1211", "date": "12/11", "wd": "금", "title": "잉카 문명", "sub": "안데스 산맥, 높은 산의 도시와 농사", "note": "", "kind": "자료", "url": "https://naver.me/5pOKMlao"}], "syll": {"label": "3권 01강~10강", "items": [["01강", "그리스·로마 문화의 부활, 르네상스"], ["02강", "이탈리아의 천재 예술가, 레오나르도 다 빈치"], ["03강", "지동설을 주장한 과학자들"], ["04강", "소아시아를 중심으로 번성한 오스만 제국"], ["05강", "인도로 가는 새 바닷길을 찾아 나선 포르투갈"], ["06강", "아메리카 대륙을 인도로 착각한 콜럼버스"], ["07강", "중앙아메리카를 차지한 아스테카 제국"], ["08강", "안데스 지방을 지배한 잉카 제국"], ["09강", "에스파냐에 무너진 아스테카 제국과 잉카 제국"], ["10강", "아프리카 원주민의 비극"]]}}, {"n": 7, "range": "12월 14일 ~ 12월 18일", "title": "종교개혁, 명, 에도 막부, 무굴, 엘리자베스 1세", "days": [{"id": "1214", "date": "12/14", "wd": "월", "title": "종교개혁", "sub": "마틴 루터의 95개조 반박문", "note": "", "kind": "영상", "url": "https://youtu.be/brrfltiLslg?si=8U0uDgCUvheGFwL9"}, {"id": "1215", "date": "12/15", "wd": "화", "title": "명나라", "sub": "홍무제, 영락제, 정화의 대항해", "note": "", "kind": "영상", "url": "https://youtu.be/kIOffo_mhmk?si=_Lk4yLbrX8_tQ6Kc"}, {"id": "1216", "date": "12/16", "wd": "수", "title": "도쿠가와 이에야스와 에도 막부", "sub": "다이묘 통치", "note": "", "kind": "영상", "url": "https://youtu.be/E1OTFoyOyDo?si=flLJU_3qmYWcQge8"}, {"id": "1217", "date": "12/17", "wd": "목", "title": "무굴 제국", "sub": "바부르, 아크바르 대제", "note": "시간을 달리는 세계사 두 편 중 앞 한 편만", "kind": "영상", "url": "https://youtu.be/qmwuFOqHB8g?t=0&si=f7wTNZSv2JYsAHaR"}, {"id": "1218", "date": "12/18", "wd": "금", "title": "엘리자베스 1세", "sub": "영국을 세계 강국으로 이끈 여왕", "note": "", "kind": "영상", "url": "https://youtu.be/2Alf0LrnGqw?t=0&si=7FooNfExAF4zPtlF"}], "syll": null}, {"n": 8, "range": "12월 21일 ~ 12월 25일", "title": "청, 청교도 혁명, 프리드리히 2세, 보스턴 차 사건, 프랑스 혁명", "days": [{"id": "1221", "date": "12/21", "wd": "월", "title": "청나라", "sub": "만주족이 세운 중국 마지막 왕조, 신해혁명으로 멸망", "note": "", "kind": "영상", "url": "https://youtu.be/D2clFSaskg0?si=iS6DXWjmmjHG8WQv"}, {"id": "1222", "date": "12/22", "wd": "화", "title": "청교도 혁명", "sub": "찰스 1세 재판·처형과 공화정 시작", "note": "", "kind": "영상", "url": "https://youtu.be/2Alf0LrnGqw?t=830&si=ttQvqjZZlB-9j9QW"}, {"id": "1223", "date": "12/23", "wd": "수", "title": "프리드리히 2세", "sub": "프로이센 왕, 계몽 군주", "note": "", "kind": "영상", "url": "https://youtu.be/pQli50SNkhQ?t=764&si=pJGvi0TzwTysMswQ"}, {"id": "1224", "date": "12/24", "wd": "목", "title": "보스턴 차 사건", "sub": "미국 독립전쟁의 시작점", "note": "", "kind": "영상", "url": "https://youtu.be/jqXKGeM4jP4?si=yNSxtzTGkEfUt7Kp"}, {"id": "1225", "date": "12/25", "wd": "금", "title": "프랑스 혁명", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/FZv8uaKRuNU?t=0&si=ug5h1QNvu2TBkbPh"}], "syll": null}, {"n": 9, "range": "12월 28일 ~ 12월 31일", "title": "나폴레옹, 아편전쟁, 세포이 항쟁, 남북전쟁", "days": [{"id": "1228", "date": "12/28", "wd": "월", "title": "나폴레옹과 리더십", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/FZv8uaKRuNU?t=864&si=qnyQVaiGGWKVBC46"}, {"id": "1229", "date": "12/29", "wd": "화", "title": "아편전쟁", "sub": "중국과 영국", "note": "", "kind": "영상", "url": "https://youtu.be/cQljg8_4Z2E?t=0&si=T7bytIFVYW0-kX1m"}, {"id": "1230", "date": "12/30", "wd": "수", "title": "세포이 항쟁", "sub": "영국 식민 지배에 맞선 인도 민중의 저항", "note": "", "kind": "영상", "url": "https://youtu.be/M3ZlWMnKaDQ?si=IIrE_rWS1tmvDYQO"}, {"id": "1231", "date": "12/31", "wd": "목", "title": "미국 남북전쟁", "sub": "", "note": "", "kind": "영상", "url": "https://youtu.be/BSHeLTJgZNQ?si=gmTHbA-KoqqAWZPn"}], "syll": null}], "books": [{"tag": "공통", "title": "개념연결 초등 세계사 사전", "note": "", "url": "https://aladin.kr/p/Bqjje"}, {"tag": "1주차", "title": "신화로 만나는 세계 문명", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=229525625"}, {"tag": "1주차", "title": "초등학생 지식습관 고대 이집트 30", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=306638265"}, {"tag": "1주차", "title": "개념연결 초등 지정학 사전", "note": "중 에티오피아와 이집트의 갈등", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=400197957"}, {"tag": "4주차", "title": "꼬리에 꼬리를 무는 이슬람 이야기", "note": "", "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=368068733"}]};
+  var TOTAL = DATA.total;
+  var PW_EXPECTED = 'Book27';
+  var K_UNLOCK = 'wh_unlock_ok';
+  var K_DONE = 'wh_done_';
+  var K_FILTER = 'wh_filter';
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var lockScreen = document.getElementById('lockScreen');
+  var appWrap = document.getElementById('appWrap');
+  var pwInput = document.getElementById('pwInput');
+  var pwErr = document.getElementById('pwErr');
+  var pwBtn = document.getElementById('pwBtn');
+  var relockBtn = document.getElementById('relockBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  /* ---------- 완료 상태 ---------- */
+  var done = {};
+  DATA.weeks.forEach(function (w) {
+    w.days.forEach(function (d) { if (lsGet(K_DONE + d.id) === '1') done[d.id] = true; });
+  });
+
+  var state = { filter: 'all' };
+  var savedFilter = ssGet(K_FILTER);
+  if (savedFilter && isValidFilter(savedFilter)) state.filter = savedFilter;
+  function isValidFilter(f) {
+    if (f === 'all' || f === 'todo' || f === 'books') return true;
+    return /^w[1-9]$/.test(f);
+  }
+
+  /* ---------- 잠금 ---------- */
+  function checkGate() {
+    var ok = lsGet(K_UNLOCK) === '1';
+    lockScreen.classList.toggle('hidden', ok);
+    appWrap.classList.toggle('hidden', !ok);
+  }
+  function tryUnlock() {
+    if ((pwInput.value || '').trim() === PW_EXPECTED) {
+      lsSet(K_UNLOCK, '1');
+      pwErr.classList.add('hidden');
+      pwInput.value = '';
+      checkGate();
+    } else {
+      pwErr.classList.remove('hidden');
+      pwInput.select && pwInput.select();
+    }
+  }
+  pwBtn.addEventListener('click', tryUnlock);
+  pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); } });
+  relockBtn.addEventListener('click', function () {
+    lsDel(K_UNLOCK);
+    pwErr.classList.add('hidden');
+    checkGate();
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- 진도 ---------- */
+  var progFill = document.getElementById('progFill');
+  var progTxt = document.getElementById('progTxt');
+  var progBar = document.getElementById('progBar');
+  function doneCount() {
+    var n = 0;
+    for (var k in done) { if (done[k]) n++; }
+    return n;
+  }
+  function updateProgress() {
+    var n = doneCount();
+    var pct = TOTAL ? Math.round(n / TOTAL * 100) : 0;
+    progFill.style.width = pct + '%';
+    progTxt.textContent = n + ' / ' + TOTAL + '일 · ' + pct + '%';
+    progBar.setAttribute('aria-valuenow', String(n));
+    progBar.setAttribute('aria-valuemax', String(TOTAL));
+  }
+  function weekDoneCount(w) {
+    var n = 0;
+    w.days.forEach(function (d) { if (done[d.id]) n++; });
+    return n;
+  }
+
+  /* ---------- 렌더 ---------- */
+  var weeksEl = document.getElementById('weeks');
+  var futureNote = document.getElementById('futureNote');
+  var booksSection = document.getElementById('booksSection');
+  var bookList = document.getElementById('bookList');
+  var filtersEl = document.getElementById('filters');
+
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"></path></svg>';
+
+  function syllHtml(w) {
+    if (!w.syll) return '';
+    var lis = w.syll.items.map(function (it) {
+      return '<li><span class="cn">' + esc(it[0]) + '</span><span>' + esc(it[1]) + '</span></li>';
+    }).join('');
+    return '<div class="syll" id="syll-' + w.n + '" hidden><ol>' + lis + '</ol></div>';
+  }
+
+  function dayHtml(d) {
+    var isDone = !!done[d.id];
+    var badge = d.note ? '<span class="badge">' + esc(d.note) + '</span>' : '';
+    var sub = d.sub ? '<div class="sub">' + esc(d.sub) + '</div>' : '';
+    var ico = d.kind === '영상' ? '▶' : '↗';
+    return '<li class="day' + (isDone ? ' done' : '') + '" data-id="' + d.id + '">' +
+      '<button class="tick" type="button" role="checkbox" aria-checked="' + (isDone ? 'true' : 'false') + '" aria-label="' + esc(d.date) + ' ' + esc(d.title) + ' 완료 체크">' + CHECK_SVG + '</button>' +
+      '<div class="day-body">' +
+        '<div class="day-top">' +
+          '<span class="date">' + esc(d.date) + '<small>' + esc(d.wd) + '</small></span>' +
+          badge +
+          '<a class="go" data-kind="' + esc(d.kind) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener"><span class="ico">' + ico + '</span>' + esc(d.kind) + ' 보기</a>' +
+        '</div>' +
+        '<div class="topic">' + esc(d.title) + '</div>' +
+        sub +
+      '</div>' +
+    '</li>';
+  }
+
+  function weekHtml(w, days) {
+    var dc = weekDoneCount(w);
+    var head = '<header class="week-head">' +
+      '<h2 class="week-title"><span class="wn">' + w.n + '주차</span> · ' + esc(w.title) + '</h2>' +
+      '<div class="week-meta"><span>' + esc(w.range) + '</span><span class="sep" aria-hidden="true">·</span><span class="week-count" data-wc="' + w.n + '">' + dc + '/' + w.days.length + ' 완료</span></div>';
+    if (w.syll) {
+      head += '<button class="syll-btn" type="button" aria-expanded="false" aria-controls="syll-' + w.n + '">' +
+        '<span class="sl-txt">진도표 강차례 보기</span><span class="sl-range">' + esc(w.syll.label) + '</span><span class="chev" aria-hidden="true">▼</span></button>';
+    } else {
+      head += '<div class="syll-note">영상 기준 정리 · 진도표 추후 추가</div>';
+    }
+    head += '</header>';
+    var body = days.map(dayHtml).join('');
+    return '<section class="week" data-week="' + w.n + '">' + head + syllHtml(w) + '<ol class="days">' + body + '</ol></section>';
+  }
+
+  function renderWeeks() {
+    var f = state.filter;
+    weeksEl.classList.toggle('hidden', f === 'books');
+    futureNote.classList.toggle('hidden', f !== 'all');
+    booksSection.classList.toggle('hidden', !(f === 'all' || f === 'books'));
+
+    if (f === 'books') { weeksEl.innerHTML = ''; return; }
+
+    var out = [];
+    DATA.weeks.forEach(function (w) {
+      if (f !== 'all' && f !== 'todo' && f !== 'w' + w.n) return;
+      var days = f === 'todo' ? w.days.filter(function (d) { return !done[d.id]; }) : w.days;
+      if (f === 'todo' && days.length === 0) return;
+      out.push(weekHtml(w, days));
+    });
+
+    if (f === 'todo' && out.length === 0) {
+      var allDone = doneCount() >= TOTAL;
+      weeksEl.innerHTML = '<div class="empty"><div class="e-t">' + (allDone ? '44일을 모두 마쳤어요' : '미완료가 없어요') + '</div><div class="e-s">' + (allDone ? '체크한 기록은 그대로 남아 있어요.' : '다른 주차를 골라 보세요.') + '</div></div>';
+      return;
+    }
+    weeksEl.innerHTML = out.join('');
+  }
+
+  function renderBooks() {
+    bookList.innerHTML = DATA.books.map(function (b) {
+      var note = b.note ? '<div class="bnote">' + esc(b.note) + '</div>' : '';
+      var link = b.url ? '<a class="blink" href="' + esc(b.url) + '" target="_blank" rel="noopener">알라딘에서 보기 ↗</a>' : '';
+      return '<li class="book"><span class="btag">' + esc(b.tag) + '</span><div><div class="btitle">《' + esc(b.title) + '》</div>' + note + link + '</div></li>';
+    }).join('');
+  }
+
+  function syncChips() {
+    var chips = filtersEl.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('active', chips[i].getAttribute('data-filter') === state.filter);
+    }
+  }
+
+  /* ---------- 완료 체크 ---------- */
+  function toggleDay(id) {
+    var turningOn = !done[id];
+    if (turningOn) { done[id] = true; lsSet(K_DONE + id, '1'); }
+    else { delete done[id]; lsDel(K_DONE + id); }
+
+    if (state.filter === 'todo' && turningOn) {
+      updateProgress();
+      renderWeeks();
+      return;
+    }
+    // 제자리에서 갱신
+    var el = weeksEl.querySelector('.day[data-id="' + id + '"]');
+    if (el) {
+      el.classList.toggle('done', turningOn);
+      var tick = el.querySelector('.tick');
+      if (tick) tick.setAttribute('aria-checked', turningOn ? 'true' : 'false');
+      if (turningOn) {
+        el.classList.remove('just');
+        void el.offsetWidth;
+        el.classList.add('just');
+        setTimeout(function () { el.classList.remove('just'); }, 420);
+      }
+      var sec = el.closest ? el.closest('.week') : null;
+      if (sec) {
+        var wn = sec.getAttribute('data-week');
+        var w = null;
+        DATA.weeks.forEach(function (x) { if (String(x.n) === wn) w = x; });
+        var wc = sec.querySelector('.week-count');
+        if (w && wc) wc.textContent = weekDoneCount(w) + '/' + w.days.length + ' 완료';
+      }
+    }
+    updateProgress();
+  }
+
+  weeksEl.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a.go')) return; // 링크는 그대로 연다
+    var syllBtn = e.target.closest ? e.target.closest('.syll-btn') : null;
+    if (syllBtn) { toggleSyll(syllBtn); return; }
+    var day = e.target.closest ? e.target.closest('.day') : null;
+    if (day) toggleDay(day.getAttribute('data-id'));
+  });
+  weeksEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('tick')) {
+      var day = t.closest('.day');
+      if (day) { e.preventDefault(); toggleDay(day.getAttribute('data-id')); }
+    }
+  });
+
+  function toggleSyll(btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    panel.hidden = open;
+    var lab = btn.querySelector('.sl-txt');
+    if (lab) lab.textContent = open ? '진도표 강차례 보기' : '진도표 강차례 접기';
+  }
+
+  /* ---------- 필터 ---------- */
+  filtersEl.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    ssSet(K_FILTER, state.filter);
+    syncChips();
+    renderWeeks();
+    var y = filtersEl.getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > y + 2) window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+  /* ---------- 초기화 모달 ---------- */
+  var modal = document.getElementById('resetModal');
+  var modalOk = document.getElementById('resetConfirm');
+  var modalCancel = document.getElementById('resetCancel');
+  function openModal() { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); modalCancel.focus(); }
+  function closeModal() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); resetBtn.focus(); }
+  resetBtn.addEventListener('click', openModal);
+  modalCancel.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  modalOk.addEventListener('click', function () {
+    DATA.weeks.forEach(function (w) { w.days.forEach(function (d) { lsDel(K_DONE + d.id); }); });
+    done = {};
+    closeModal();
+    renderWeeks();
+    updateProgress();
+  });
+
+  /* ---------- 시작 ---------- */
+  renderBooks();
+  syncChips();
+  renderWeeks();
+  updateProgress();
+  checkGate();
+})();
+</script>
+</body>
+</html>
