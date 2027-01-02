@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>대한검정회 준4급 (5급+준4급 300자) · 교과 어휘 28일 완성</title>
+<title>대한검정회 준4급 (5급+준4급 300자) · 교과 어휘 28일 완성 · 채이용</title>
 <style>
   :root {
     --bg: #F6F7F9;
@@ -231,13 +231,20 @@
     border: 1px solid var(--line); background: var(--card); color: var(--navy);
     font-size: 12px; font-weight: 800; letter-spacing: .02em; vertical-align: 1px;
   }
+  .who-chip {
+    display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+    padding: 4px 11px; border-radius: 999px; background: var(--navy); color: #fff; line-height: 1.45;
+  }
+  .hero .who-chip { background: #fff; color: var(--navy); }
+  .lock-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .lock-badges .hero-badge { margin-bottom: 0; }
 </style>
 </head>
 <body>
 <div id="lockScreen" class="wrap hidden">
   <div class="lock-screen">
     <div class="lock-icon">🔒</div>
-    <div class="hero-badge" style="background:var(--navy-soft);color:var(--navy);">책먹는아이들 · 유료 스터디 전용</div>
+    <div class="lock-badges"><div class="hero-badge" style="background:var(--navy-soft);color:var(--navy);">책먹는아이들 · 유료 스터디 전용</div><span class="who-chip">채이용</span></div>
     <h2 style="margin:6px 0 8px;font-size:21px;font-weight:800;color:var(--navy);line-height:1.35;">대한검정회 준4급 (300자) · 28일 완성</h2>
     <p class="muted" style="margin:0;">안내받으신 입장 비밀번호를 입력하면 학습이 시작돼요.</p>
     <input id="pwInput" type="password" class="lock-in" placeholder="비밀번호 입력" autocomplete="off" />
@@ -248,7 +255,7 @@
 </div>
 <div class="wrap" id="appWrap">
   <div class="hero">
-    <div style="display:flex;justify-content:space-between;align-items:center;"><div class="hero-badge" style="margin-bottom:0;">책먹는아이들 · 대한검정회 준4급</div><button id="relockBtn" type="button" class="btn small" style="background:rgba(255,255,255,0.16);color:#fff;border:0;">🔒 잠금</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;"><div class="hero-badge" style="margin-bottom:0;">책먹는아이들 · 대한검정회 준4급</div><span class="who-chip">채이용</span></div><button id="relockBtn" type="button" class="btn small" style="background:rgba(255,255,255,0.16);color:#fff;border:0;flex-shrink:0;">🔒 잠금</button></div>
     <h1>신출한자 150자 · 교과 어휘 28일 완성</h1>
     <p>5급 150자 + 준4급 150자 = 총 300자 (하루 12~13자 · 양 2배 28일 완성)</p>
     <div class="prog-row">
